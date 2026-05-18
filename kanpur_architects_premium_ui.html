@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanpur Architects — Premium Architecture Platform</title>
+</head>
+
+<body>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --charcoal: #111111;
+      --graphite: #1E1E1E;
+      --ivory: #F5F3EE;
+      --beige: #D8CFC4;
+      --lime: #C7D84F;
+      --bronze: #B78B5A;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.12);
+    }
+
+    body {
+      background: var(--charcoal);
+      color: var(--ivory);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: calc(100% - 48px);
+      max-width: 850px;
+      background: rgba(17, 17, 17, 0.72);
+      backdrop-filter: blur(20px);
+      border: 0.5px solid var(--glass-border);
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--ivory);
+    }
+
+    .nav-logo span {
+      color: var(--lime);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(245, 243, 238, 0.6);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ivory);
+    }
+
+    .nav-cta {
+      background: var(--lime);
+      color: var(--charcoal);
+      border: none;
+      border-radius: 50px;
+      padding: 9px 22px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.85;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #0d0d0d 0%, #1a1612 50%, #0f0e0b 100%);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg-image {
+      position: absolute;
+      inset: -20% 0 -20% 0;
+      background: url('vecteezy_luxurious-modern-duplex-architecture-displayed-in-exquisite_53286044.jpg') center/cover no-repeat;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .hero-bg-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 64px;
+      max-width: 1400px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-left {
+      flex: 1;
+      max-width: 700px;
+    }
+
+    .hero-right {
+      flex: 1;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0.5px solid rgba(199, 216, 79, 0.3);
+      border-radius: 50px;
+      padding: 6px 16px;
+      margin-bottom: 32px;
+      transform: translateY(120px);
+    }
+
+    .hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lime);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    .hero-tag span {
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .hero-h1 {
+      margin-top: 100px;
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: clamp(40px, 5vw, 70px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: var(--ivory);
+      margin-bottom: 20px;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--bronze);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(245, 243, 238, 0.55);
+      line-height: 1.75;
+      max-width: 440px;
+      margin-top: 350px;
+      margin-left: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-left: 80px;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: var(--charcoal);
+      border: none;
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.85;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+      border: 0.5px solid rgba(245, 243, 238, 0.3);
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ivory);
+    }
+
+    .hero-search {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      max-width: 520px;
+    }
+
+    .hero-search input {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--ivory);
+      font-size: 13px;
+      flex: 1;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .hero-search input::placeholder {
+      color: rgba(245, 243, 238, 0.3);
+    }
+
+    .search-btn {
+      background: var(--lime);
+      color: var(--charcoal);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+    }
+
+    .hero-stats {
+      position: absolute;
+      right: 64px;
+      bottom: 60px;
+      display: flex;
+      gap: 40px;
+      z-index: 2;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .hero-stat-label {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(245, 243, 238, 0.4);
+      margin-top: 2px;
+    }
+
+    /* LOGO BANNER */
+    .logo-banner-section {
+      background: var(--graphite);
+      border-top: 0.5px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.07);
+      padding: 30px 0;
+      overflow: hidden;
+      position: relative;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-banner-section::before,
+    .logo-banner-section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 150px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .logo-banner-section::before {
+      left: 0;
+      background: linear-gradient(to right, var(--graphite), transparent);
+    }
+
+    .logo-banner-section::after {
+      right: 0;
+      background: linear-gradient(to left, var(--graphite), transparent);
+    }
+
+    /* Light theme variant */
+    .logo-banner-section.logo-banner-light {
+      background: var(--ivory);
+      border-top: 1px solid rgba(17, 17, 17, 0.08);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+    }
+
+    .logo-banner-section.logo-banner-light::before {
+      background: linear-gradient(to right, var(--ivory), transparent);
+    }
+
+    .logo-banner-section.logo-banner-light::after {
+      background: linear-gradient(to left, var(--ivory), transparent);
+    }
+
+    .logo-banner-track {
+      display: inline-block;
+      animation: scroll-left 25s linear infinite;
+    }
+
+    .logo-banner-logos {
+      display: inline-flex;
+      gap: 80px;
+      padding-right: 80px;
+      align-items: center;
+    }
+
+    .logo-item {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+
+    .logo-item:hover {
+      opacity: 1;
+    }
+
+    @keyframes scroll-left {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-25%);
+      }
+    }
+
+    /* SECTION COMMONS */
+    section {
+      padding: 100px 64px;
+    }
+
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .section-h2 {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: clamp(36px, 4vw, 58px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--ivory);
+    }
+
+    .section-h2.dark {
+      color: var(--charcoal);
+    }
+
+    .section-sub {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(245, 243, 238, 0.5);
+      line-height: 1.8;
+      max-width: 420px;
+      margin-top: 14px;
+    }
+
+    .section-sub.dark {
+      color: rgba(17, 17, 17, 0.5);
+    }
+
+    /* ABOUT BANNER */
+    .about-banner {
+      background: var(--charcoal);
+      padding: 80px 64px;
+      overflow: hidden;
+    }
+
+    .about-banner-inner {
+      background: var(--graphite);
+      border-radius: 28px;
+      border: 0.5px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      min-height: 420px;
+    }
+
+    .about-banner-text {
+      flex: 1;
+      padding: 60px 56px;
+      z-index: 2;
+    }
+
+    .about-banner-text .about-tag {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .about-banner-text h2 {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 400;
+      color: var(--ivory);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .about-banner-text p {
+      font-size: 14px;
+      color: rgba(245, 243, 238, 0.55);
+      line-height: 1.85;
+      max-width: 460px;
+      margin-bottom: 32px;
+    }
+
+    .about-banner-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 12px;
+    }
+
+    .about-banner-stat {
+      text-align: left;
+    }
+
+    .about-banner-stat .stat-val {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--ivory);
+    }
+
+    .about-banner-stat .stat-val span {
+      color: var(--lime);
+    }
+
+    .about-banner-stat .stat-lbl {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(245, 243, 238, 0.4);
+      margin-top: 4px;
+    }
+
+    .about-banner-img {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 40px 0 0;
+      position: relative;
+    }
+
+    .about-banner-img img {
+      max-height: 420px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.4));
+      transition: transform 0.4s ease;
+    }
+
+    .about-banner-inner:hover .about-banner-img img {
+      transform: translateY(-8px);
+    }
+
+    .featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .arch-card {
+      background: var(--graphite);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 0.5px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+    }
+
+    .arch-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(199, 216, 79, 0.3);
+    }
+
+    .arch-card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #2a2520, #1a1a14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arch-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2a2218 0%, #1e1a10 100%);
+      position: relative;
+    }
+
+    .arch-img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='20' y='80' width='60' height='100' fill='%23B78B5A' opacity='0.15'/%3E%3Crect x='90' y='50' width='80' height='130' fill='%23B78B5A' opacity='0.1'/%3E%3Crect x='30' y='120' width='20' height='60' fill='%23C7D84F' opacity='0.12'/%3E%3C/svg%3E") center/cover;
+    }
+
+    .arch-card-body {
+      padding: 20px;
+    }
+
+    .arch-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bronze), #8a5e2a);
+      border: 2px solid var(--graphite);
+      margin-top: -34px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 12px;
+    }
+
+    .arch-name {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .arch-studio {
+      font-size: 11px;
+      color: var(--bronze);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .arch-meta {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .arch-meta-item {
+      font-size: 10px;
+      color: rgba(245, 243, 238, 0.4);
+      letter-spacing: 0.5px;
+    }
+
+    .arch-meta-item strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ivory);
+      font-weight: 500;
+    }
+
+    .arch-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .arch-tag {
+      border: 0.5px solid rgba(199, 216, 79, 0.25);
+      border-radius: 50px;
+      padding: 4px 10px;
+      font-size: 10px;
+      color: var(--lime);
+      letter-spacing: 0.5px;
+    }
+
+    .arch-card-btn {
+      width: 100%;
+      background: rgba(199, 216, 79, 0.08);
+      border: 0.5px solid rgba(199, 216, 79, 0.2);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--lime);
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background 0.2s;
+    }
+
+    .arch-card-btn:hover {
+      background: rgba(199, 216, 79, 0.15);
+    }
+
+    /* CATEGORIES */
+    .categories {
+      background: var(--ivory);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .cat-card {
+      background: white;
+      border-radius: 18px;
+      padding: 28px 24px;
+      border: 0.5px solid rgba(17, 17, 17, 0.08);
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(17, 17, 17, 0.1);
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .cat-icon-inner {
+      font-size: 20px;
+    }
+
+    .cat-name {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .cat-count {
+      font-size: 11px;
+      color: rgba(17, 17, 17, 0.4);
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .cat-arrow {
+      font-size: 18px;
+      color: var(--bronze);
+      margin-top: 20px;
+      display: block;
+    }
+
+    /* STATS */
+    .stats-section {
+      background: var(--graphite);
+      padding: 80px 64px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 40px 20px;
+      border-right: 0.5px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 64px;
+      font-weight: 300;
+      color: var(--ivory);
+      line-height: 1;
+    }
+
+    .stat-accent {
+      color: var(--lime);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(245, 243, 238, 0.35);
+      margin-top: 10px;
+    }
+
+    /* UPCOMING EVENTS TIMELINE */
+    .events-timeline {
+      background: var(--charcoal);
+    }
+
+    .timeline-wrapper {
+      margin-top: 60px;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 28px;
+      left: 60px;
+      right: 60px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .timeline-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(to right, var(--lime), var(--bronze));
+      border-radius: 2px;
+    }
+
+    .timeline-items {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .timeline-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .timeline-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--graphite);
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 28px;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .timeline-dot::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: transparent;
+      transition: background 0.3s;
+    }
+
+    .timeline-item:hover .timeline-dot,
+    .timeline-item.active .timeline-dot {
+      background: var(--lime);
+      border-color: var(--lime);
+      box-shadow: 0 0 20px rgba(199, 216, 79, 0.3);
+    }
+
+    .timeline-date {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(245, 243, 238, 0.35);
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+
+    .timeline-item:hover .timeline-date,
+    .timeline-item.active .timeline-date {
+      color: var(--lime);
+    }
+
+    .timeline-card {
+      background: var(--graphite);
+      border: 0.5px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      max-width: 200px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .timeline-item:hover .timeline-card {
+      transform: translateY(-6px);
+      border-color: rgba(199, 216, 79, 0.25);
+    }
+
+    .timeline-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(199, 216, 79, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 14px;
+    }
+
+    .timeline-card-title {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .timeline-card-desc {
+      font-size: 12px;
+      color: rgba(245, 243, 238, 0.45);
+      line-height: 1.6;
+    }
+
+    .timeline-card-venue {
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-top: 10px;
+    }
+
+    /* CTA BANNER */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--bronze) 0%, #8a5e2a 100%);
+      margin: 0 64px 80px;
+      border-radius: 28px;
+      padding: 72px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .cta-banner-text h2 {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: white;
+      line-height: 1.1;
+    }
+
+    .cta-banner-text p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 10px;
+      max-width: 380px;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--bronze);
+      border: none;
+      border-radius: 50px;
+      padding: 16px 36px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-white:hover {
+      opacity: 0.9;
+    }
+
+    /* DIRECTORY PAGE */
+    .directory-hero {
+      padding: 10px 64px 60px;
+      background: var(--ivory);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .directory-hero .section-tag {
+      color: var(--bronze);
+    }
+
+    .directory-hero .section-h2 {
+      color: var(--charcoal);
+    }
+
+    .directory-hero .section-sub {
+      color: rgba(17, 17, 17, 0.5);
+    }
+
+    .directory-hero-content {
+      flex: 1.2;
+    }
+
+    .directory-hero-img {
+      flex: 0.8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .directory-hero-img img {
+      max-height: 1000px;
+      width: auto;
+      transform: translate(10%, 10%);
+      max-width: 150%;
+      object-fit: contain;
+      filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.15));
+      transition: transform 0.5s ease, z-index 0s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .directory-hero-img img:hover {
+      transform: translate(10%, 10%) scale(1.02) translateY(-10px);
+      z-index: 20;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .filter-select {
+      background: rgba(17, 17, 17, 0.04);
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 12px;
+      color: var(--charcoal);
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      appearance: none;
+    }
+
+    .filter-select option {
+      background: white;
+    }
+
+    .search-input-full {
+      flex: 1;
+      background: rgba(17, 17, 17, 0.04);
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-size: 13px;
+      color: var(--charcoal);
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      min-width: 200px;
+    }
+
+    .search-input-full::placeholder {
+      color: rgba(17, 17, 17, 0.3);
+    }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 60px 64px;
+      background: var(--ivory);
+    }
+
+    .dir-grid .arch-card {
+      background: white;
+      border-color: rgba(17, 17, 17, 0.08);
+    }
+
+    .dir-grid .arch-name {
+      color: var(--charcoal);
+    }
+
+    .dir-grid .arch-tag {
+      color: var(--bronze);
+      border-color: rgba(183, 139, 90, 0.3);
+    }
+
+    .dir-grid .arch-meta {
+      border-color: rgba(17, 17, 17, 0.08);
+    }
+
+    .dir-grid .arch-meta-item {
+      color: rgba(17, 17, 17, 0.4);
+    }
+
+    .dir-grid .arch-meta-item strong {
+      color: var(--charcoal);
+    }
+
+    .dir-grid .arch-card-btn {
+      background: rgba(183, 139, 90, 0.1);
+      border-color: rgba(183, 139, 90, 0.25);
+      color: var(--bronze);
+    }
+
+    #page-directory .footer-unified {
+      border-radius: 0;
+    }
+
+    /* PROFILE PAGE */
+    .profile-hero {
+      height: 480px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1410, #0f0e0b);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 64px 52px;
+    }
+
+    .profile-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17, 17, 17, 0.95) 0%, rgba(17, 17, 17, 0.3) 60%, transparent 100%);
+    }
+
+    .profile-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect x='0' y='100' width='150' height='200' fill='%23B78B5A' opacity='0.1'/%3E%3Crect x='160' y='60' width='180' height='240' fill='%23B78B5A' opacity='0.08'/%3E%3Crect x='350' y='120' width='50' height='180' fill='%23C7D84F' opacity='0.06'/%3E%3C/svg%3E") center/cover;
+    }
+
+    .profile-hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+    }
+
+    .profile-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bronze), #6b4a20);
+      border: 3px solid var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--ivory);
+      flex-shrink: 0;
+    }
+
+    .profile-info h1 {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 44px;
+      font-weight: 300;
+      color: var(--ivory);
+      line-height: 1.1;
+    }
+
+    .profile-info .studio {
+      font-size: 13px;
+      color: var(--bronze);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(199, 216, 79, 0.15);
+      border: 0.5px solid rgba(199, 216, 79, 0.3);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 10px;
+      color: var(--lime);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .profile-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 12px;
+    }
+
+    .profile-body {
+      padding: 60px 64px;
+      background: var(--charcoal);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+
+    .profile-about {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(245, 243, 238, 0.65);
+      line-height: 1.9;
+    }
+
+    .profile-sidebar-card {
+      background: var(--graphite);
+      border-radius: 20px;
+      padding: 28px;
+      border: 0.5px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 20px;
+    }
+
+    .sidebar-title {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(245, 243, 238, 0.35);
+      margin-bottom: 18px;
+    }
+
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .expertise-tag {
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 11px;
+      color: rgba(245, 243, 238, 0.65);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 48px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 4/3;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2a2218, #1a1510);
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover .gallery-placeholder {
+      transform: scale(1.05);
+    }
+
+    .gallery-placeholder:nth-child(1) {
+      background: linear-gradient(135deg, #2a2218, #1a1510);
+    }
+
+    /* BLOG PAGE */
+    .blog-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 180px 64px 100px;
+    }
+
+    .blog-hero-bg-image {
+      position: absolute;
+      inset: -20% 0 -20% 0;
+      background: url('NewTechArchitecturalDesign-scaled.jpeg') center/cover no-repeat;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .blog-hero-bg-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .blog-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding: 60px 64px 100px;
+      background: var(--charcoal);
+    }
+
+    .blog-card {
+      background: var(--graphite);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 0.5px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(199, 216, 79, 0.3);
+    }
+
+    .blog-card-img {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #2a2218, #1a1510);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-card-img .blog-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--lime);
+      color: var(--charcoal);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    .blog-card-body {
+      padding: 24px;
+    }
+
+    .blog-card-date {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 12px;
+    }
+
+    .blog-card-title {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .blog-card-excerpt {
+      font-size: 13px;
+      color: rgba(245, 243, 238, 0.5);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .blog-read-more {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--lime);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .blog-read-more:hover {
+      opacity: 0.7;
+    }
+
+    /* EVENTS PAGE */
+    .events-hero {
+      padding: 60px 64px 40px;
+      background: var(--charcoal);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .events-hero-content {
+      max-width: 800px;
+    }
+
+    .events-hero-img {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .events-hero-img img {
+      max-width: 130%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 40px rgba(255, 255, 255, 0.151));
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .events-hero-img img:hover {
+      transform: scale(1.02) translateY(-10px);
+    }
+
+    .events-tabs {
+      display: flex;
+      gap: 30px;
+      padding: 0 64px 30px;
+      background: var(--charcoal);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .events-tab-btn {
+      background: transparent;
+      border: none;
+      color: rgba(245, 243, 238, 0.4);
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      padding-bottom: 12px;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .events-tab-btn:hover {
+      color: rgba(245, 243, 238, 0.8);
+    }
+
+    .events-tab-btn.active {
+      color: var(--lime);
+    }
+
+    .events-tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--lime);
+      transition: width 0.3s;
+    }
+
+    .events-tab-btn.active::after {
+      width: 100%;
+    }
+
+    .events-tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .events-tab-content.active {
+      display: block;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 60px 64px;
+    }
+
+    .event-card {
+      background: var(--graphite);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 0.5px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.25s;
+      cursor: pointer;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .event-banner {
+      height: 180px;
+      position: relative;
+      background: linear-gradient(135deg, #1c2014, #0f1208);
+    }
+
+    .calendar-wrapper {
+      padding: 40px 64px 60px;
+    }
+
+    .cal-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .cal-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cal-nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ivory);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .cal-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .cal-month-title {
+      font-family: 'Bruno Ace SC', sans-serif;
+      font-size: 22px;
+      color: var(--ivory);
+      min-width: 220px;
+      text-align: center;
+    }
+
+    .cal-today-btn {
+      background: var(--lime);
+      color: var(--charcoal);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s;
+    }
+
+    .cal-today-btn:hover {
+      opacity: 0.85;
+    }
+
+    .cal-year-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 20px;
+      padding-left: 20px;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cal-year-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(245, 243, 238, 0.6);
+      min-width: 50px;
+      text-align: center;
+    }
+
+    .cal-year-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(245, 243, 238, 0.5);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .cal-year-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+    }
+
+    .monthly-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .monthly-grid .day-header {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(245, 243, 238, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .monthly-grid .day-header:last-child {
+      border-right: none;
+    }
+
+    .monthly-grid .day-cell {
+      min-height: 110px;
+      padding: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .monthly-grid .day-cell:nth-child(7n) {
+      border-right: none;
+    }
+
+    .monthly-grid .day-cell:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .monthly-grid .day-cell.other-month {
+      opacity: 0.25;
+    }
+
+    .monthly-grid .day-cell.today {
+      background: rgba(183, 139, 90, 0.08);
+      box-shadow: inset 0 0 0 1px var(--bronze);
+    }
+
+    .day-num {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 6px;
+    }
+
+    .day-cell.today .day-num {
+      background: var(--bronze);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-event-dot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: transform 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-event-dot:hover {
+      transform: translateX(2px);
+    }
+
+    .day-event-dot.upcoming {
+      background: rgba(207, 233, 128, 0.15);
+      color: var(--lime);
+      border-left: 3px solid var(--lime);
+    }
+
+    .day-event-dot.past {
+      background: rgba(183, 139, 90, 0.12);
+      color: var(--bronze);
+      border-left: 3px solid var(--bronze);
+    }
+
+    .event-banner-2 {
+      background: linear-gradient(135deg, #0e1e14, #1a2a1a);
+    }
+
+    .event-banner-3 {
+      background: linear-gradient(135deg, #1a1020, #0e0e1e);
+    }
+
+    .event-date-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--lime);
+      color: var(--charcoal);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+    }
+
+    .event-date-day {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .event-date-mon {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .event-type {
+      border: 0.5px solid rgba(199, 216, 79, 0.3);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 10px;
+      color: var(--lime);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .event-body {
+      padding: 24px;
+    }
+
+    .event-title {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .event-meta {
+      font-size: 11px;
+      color: rgba(245, 243, 238, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .event-register {
+      width: 100%;
+      background: rgba(199, 216, 79, 0.08);
+      border: 0.5px solid rgba(199, 216, 79, 0.2);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--lime);
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.2s;
+    }
+
+    .event-register:hover {
+      background: rgba(199, 216, 79, 0.16);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+
+    .footer-unified {
+      background: var(--ivory);
+      border-radius: 40px 40px 0 0;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 64px 40px;
+    }
+
+    .footer-bg-sketch {
+      position: absolute;
+      left: -40px;
+      top: -20px;
+      width: 45%;
+      height: 120%;
+      object-fit: cover;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .footer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      margin-bottom: 40px;
+    }
+
+    .footer-header-text h2 {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 400;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+
+    .footer-header-text h2 em {
+      font-style: italic;
+      color: var(--bronze);
+    }
+
+    .footer-header-text p {
+      font-size: 13px;
+      color: rgba(17, 17, 17, 0.45);
+      margin-top: 10px;
+      max-width: 380px;
+      line-height: 1.7;
+    }
+
+    .footer-header-sketch {
+      max-height: 140px;
+      width: auto;
+      opacity: 0.2;
+      filter: grayscale(1);
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 50px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h3 {
+      font-family: "Bruno Ace SC", sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .footer-brand h3 span {
+      color: var(--bronze);
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: rgba(17, 17, 17, 0.4);
+      line-height: 1.8;
+      margin-top: 12px;
+      max-width: 240px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .footer-social-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(17, 17, 17, 0.05);
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(17, 17, 17, 0.4);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .footer-social-icon:hover {
+      background: var(--charcoal);
+      color: var(--ivory);
+      border-color: var(--charcoal);
+    }
+
+    .footer-col h4 {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(17, 17, 17, 0.35);
+      margin-bottom: 18px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: rgba(17, 17, 17, 0.55);
+      text-decoration: none;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--charcoal);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(17, 17, 17, 0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-bottom p {
+      font-size: 12px;
+      color: rgba(17, 17, 17, 0.25);
+    }
+
+    /* SCROLL ANIM */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.7s ease forwards;
+    }
+  </style>
+
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Kanpur Architects — Premium
+    Architecture Discovery Platform UI Design</h2>
+
+  <nav id="mainNav">
+    <div class="nav-logo">Kanpur<span>.</span>Architects</div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+      <a onclick="showPage('directory')" id="nav-directory">Membership</a>
+      <!-- <a onclick="showPage('blog')" id="nav-blog">Blog</a> -->
+      <a onclick="showPage('events')" id="nav-events">Events</a>
+    </div>
+    <button class="nav-cta" onclick="showPage('contact')">Contact</button>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-bg-image"></div>
+      <div class="hero-content fade-up">
+        <div class="hero-left">
+          <div class="hero-tag">
+            <div class="hero-tag-dot"></div>
+            <span>Kanpur's Premier Architecture Platform</span>
+          </div>
+          <h1 class="hero-h1">Discover Kanpur's <em>Finest</em> Architects</h1>
+          <div class="hero-search">
+            <input type="text" placeholder="Search architects, studios, specialties...">
+            <button class="search-btn">Search</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <p class="hero-sub">Explore visionary architects, studios, and modern design experts shaping Kanpur's skyline.
+          </p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="showPage('directory')">Explore Architects</button>
+            <button class="btn-outline" onclick="showPage('events')">View Events</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <!-- <div class="hero-stat">
+        <div class="hero-stat-num">150<span style="color:var(--lime)">+</span></div>
+        <div class="hero-stat-label">Architects</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">500<span style="color:var(--lime)">+</span></div>
+        <div class="hero-stat-label">Projects</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10K<span style="color:var(--lime)">+</span></div>
+        <div class="hero-stat-label">Visitors</div>
+      </div> -->
+      </div>
+    </div>
+
+    <!-- LOGO BANNER -->
+    <div class="logo-banner-section logo-banner-light">
+      <div class="logo-banner-track">
+        <div class="logo-banner-logos">
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+          <!-- Duplicated 2 -->
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+          <!-- Duplicated 3 -->
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+          <!-- Duplicated 4 -->
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT BANNER -->
+    <section class="about-banner">
+      <div class="about-banner-inner">
+        <div class="about-banner-text">
+          <span class="about-tag">Welcome to Kanpur Architects</span>
+          <h2>Discover Your Dream <em style="font-style:italic;color:var(--bronze)">Architecture</em></h2>
+          <p>We connect you with Kanpur's finest architects, studios, and design experts. Whether you're planning a
+            luxury
+            home, commercial space, or sustainable project — find the perfect architect to bring your vision to life.
+          </p>
+
+        </div>
+        <div class="about-banner-img">
+          <img src="—Pngtree—modern luxury house with pool_19242224.png" alt="Modern luxury house with pool">
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">150<span class="stat-accent">+</span></div>
+          <div class="stat-label">Verified Architects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">500<span class="stat-accent">+</span></div>
+          <div class="stat-label">Completed Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">50<span class="stat-accent">+</span></div>
+          <div class="stat-label">Events Hosted</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">10K<span class="stat-accent">+</span></div>
+          <div class="stat-label">Monthly Visitors</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISIONARY ARCHITECTS -->
+    <section class="visionary-section" style="background:var(--ivory);padding:100px 64px;">
+      <div class="featured-header">
+        <div>
+          <span class="section-tag" style="color:var(--bronze)">Featured Talent</span>
+          <h2 class="section-h2 dark">Visionary <em style="font-style:italic;color:var(--bronze)">Architects</em></h2>
+        </div>
+        <button class="btn-outline"
+          style="font-size:11px;padding:12px 24px;color:var(--charcoal);border-color:rgba(17,17,17,0.2);"
+          onclick="showPage('directory')">View All
+          →</button>
+      </div>
+      <div class="arch-grid">
+        <div class="arch-card" style="background:white;border-color:rgba(17,17,17,0.08);">
+          <div class="arch-card-img">
+            <div class="arch-img-placeholder" style="background:linear-gradient(135deg,#2a1e14,#1a1208)"></div>
+          </div>
+          <div class="arch-card-body">
+            <div class="arch-avatar">RV</div>
+            <div class="arch-name" style="color:var(--charcoal)">Rajiv Varma</div>
+            <div class="arch-studio">Varma Design Studio</div>
+            <div class="arch-tags">
+              <span class="arch-tag" style="color:var(--bronze);border-color:rgba(183,139,90,0.3);">Residential</span>
+              <span class="arch-tag" style="color:var(--bronze);border-color:rgba(183,139,90,0.3);">Luxury</span>
+            </div>
+            <div class="arch-meta" style="border-color:rgba(17,17,17,0.08);">
+              <div class="arch-meta-item" style="color:rgba(17,17,17,0.4);"><strong style="color:var(--charcoal);">4.9
+                  ★</strong>Rating</div>
+              <div class="arch-meta-item" style="color:rgba(17,17,17,0.4);"><strong style="color:var(--charcoal);">18
+                  Yrs</strong>Experience</div>
+              <div class="arch-meta-item" style="color:rgba(17,17,17,0.4);"><strong
+                  style="color:var(--charcoal);">62</strong>Projects</div>
+            </div>
+            <button class="arch-card-btn"
+              style="background:rgba(183,139,90,0.1);border-color:rgba(183,139,90,0.25);color:var(--bronze);"
+              onclick="showPage('profile')">View Profile →</button>
+          </div>
+        </div>
+        <div class="arch-card" style="background:white;border-color:rgba(17,17,17,0.08);">
+          <div class="arch-card-img">
+            <div class="arch-img-placeholder" style="background:linear-gradient(135deg,#1a2018,#101a10)"></div>
+          </div>
+          <div class="arch-card-body">
+            <div class="arch-avatar" style="background:linear-gradient(135deg,#4a7a5a,#2a4a3a)">PK</div>
+            <div class="arch-name" style="color:var(--charcoal)">Priya Khandelwal</div>
+            <div class="arch-studio">Green Arc Studio</div>
+            <div class="arch-tags">
+              <span class="arch-tag" style="color:var(--bronze);border-color:rgba(183,139,90,0.3);">Sustainable</span>
+              <span class="arch-tag" style="color:var(--bronze);border-color:rgba(183,139,90,0.3);">Urban</span>
+            </div>
+            <div class="arch-meta" style="border-color:rgba(17,17,17,0.08);">
+              <div class="arch-meta-item" style="color:rgba(17,17,17,0.4);"><strong style="color:var(--charcoal);">4.8
+                  ★</strong>Rating</div>
+              <div class="arch-meta-item" style="color:rgba(17,17,17,0.4);"><strong style="color:var(--charcoal);">12
+                  Yrs</strong>Experience</div>
+              <div class="arch-meta-item" style="color:rgba(17,17,17,0.4);"><strong
+                  style="color:var(--charcoal);">41</strong>Projects</div>
+            </div>
+            <button class="arch-card-btn"
+              style="background:rgba(183,139,90,0.1);border-color:rgba(183,139,90,0.25);color:var(--bronze);"
+              onclick="showPage('profile')">View Profile →</button>
+          </div>
+        </div>
+        <div class="arch-card" style="background:white;border-color:rgba(17,17,17,0.08);">
+          <div class="arch-card-img">
+            <div class="arch-img-placeholder" style="background:linear-gradient(135deg,#1a1424,#10101a)"></div>
+          </div>
+          <div class="arch-card-body">
+            <div class="arch-avatar" style="background:linear-gradient(135deg,#5a4a7a,#3a2a5a)">AS</div>
+            <div class="arch-name" style="color:var(--charcoal)">Ankit Sharma</div>
+            <div class="arch-studio">AS Architecture</div>
+            <div class="arch-tags">
+              <span class="arch-tag" style="color:var(--bronze);border-color:rgba(183,139,90,0.3);">Commercial</span>
+              <span class="arch-tag" style="color:var(--bronze);border-color:rgba(183,139,90,0.3);">Interior</span>
+            </div>
+            <div class="arch-meta" style="border-color:rgba(17,17,17,0.08);">
+              <div class="arch-meta-item" style="color:rgba(17,17,17,0.4);"><strong style="color:var(--charcoal);">4.7
+                  ★</strong>Rating</div>
+              <div class="arch-meta-item" style="color:rgba(17,17,17,0.4);"><strong style="color:var(--charcoal);">9
+                  Yrs</strong>Experience</div>
+              <div class="arch-meta-item" style="color:rgba(17,17,17,0.4);"><strong
+                  style="color:var(--charcoal);">28</strong>Projects</div>
+            </div>
+            <button class="arch-card-btn"
+              style="background:rgba(183,139,90,0.1);border-color:rgba(183,139,90,0.25);color:var(--bronze);"
+              onclick="showPage('profile')">View Profile →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPCOMING EVENTS TIMELINE -->
+    <section class="events-timeline">
+      <span class="section-tag">What's Coming</span>
+      <h2 class="section-h2">Upcoming <em style="font-style:italic;color:var(--bronze)">Events</em></h2>
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+        <div class="timeline-items">
+          <div class="timeline-item active">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Jun 8, 2026</div>
+            <div class="timeline-card">
+              <div class="timeline-card-icon">🏠</div>
+              <div class="timeline-card-title">Residential Design Summit</div>
+              <div class="timeline-card-desc">Exploring innovative approaches to modern residential architecture in
+                Kanpur.</div>
+              <div class="timeline-card-venue">IIT Kanpur Campus</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Jul 15, 2026</div>
+            <div class="timeline-card">
+              <div class="timeline-card-icon">🌿</div>
+              <div class="timeline-card-title">Green Building Workshop</div>
+              <div class="timeline-card-desc">Hands-on workshop on sustainable materials and eco-friendly construction
+                methods.</div>
+              <div class="timeline-card-venue">CSJM University Hall</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Aug 22, 2026</div>
+            <div class="timeline-card">
+              <div class="timeline-card-icon">🎨</div>
+              <div class="timeline-card-title">Interior Trends Expo</div>
+              <div class="timeline-card-desc">Exhibition showcasing the latest interior design trends from top Kanpur
+                studios.</div>
+              <div class="timeline-card-venue">Landmark Hotel</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Sep 10, 2026</div>
+            <div class="timeline-card">
+              <div class="timeline-card-icon">🏗️</div>
+              <div class="timeline-card-title">Urban Planning Forum</div>
+              <div class="timeline-card-desc">Forum on smart city planning and the future of Kanpur's urban development.
+              </div>
+              <div class="timeline-card-venue">KDA Convention Center</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Oct 5, 2026</div>
+            <div class="timeline-card">
+              <div class="timeline-card-icon">🏆</div>
+              <div class="timeline-card-title">Architecture Awards 2026</div>
+              <div class="timeline-card-desc">Annual awards celebrating the best architectural projects and talent in
+                the city.</div>
+              <div class="timeline-card-venue">Kanpur Club</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <div class="cta-banner">
+      <div class="cta-banner-text">
+        <h2>Are You an Architect?</h2>
+        <p>Join Kanpur's leading architecture community and showcase your work to thousands of potential clients.</p>
+      </div>
+      <button class="btn-white">Get Featured →</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-unified">
+        <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-bg-sketch">
+        <div class="footer-header">
+          <div class="footer-header-text">
+            <h2>Architecture<br><em>Design</em> Excellence</h2>
+            <p>Connecting visionary architects with clients who demand nothing less than extraordinary craftsmanship.
+            </p>
+          </div>
+          <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-header-sketch">
+        </div>
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <h3>Kanpur<span>.</span>Architects</h3>
+            <p>Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.</p>
+            <div class="footer-socials">
+              <div class="footer-social-icon">✱</div>
+              <div class="footer-social-icon">○</div>
+              <div class="footer-social-icon">▷</div>
+              <div class="footer-social-icon">☆</div>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Platform</h4><a onclick="showPage('directory')">Find Architects</a><a
+              onclick="showPage('events')">Events</a><a>Portfolio</a><a onclick="showPage('blog')">Blog</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4><a onclick="showPage('blog')">Blog</a><a>Careers</a><a>Press</a><a>Partners</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4><a>hello@kanpurarchitects.in</a><a>+91 512 XXX XXXX</a><a>Kanpur, UP 208001</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Kanpur Architects. All rights reserved.</p>
+          <p>Crafted with ✦ in Kanpur</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DIRECTORY PAGE -->
+  <div class="page" id="page-directory">
+    <div class="directory-hero">
+      <div class="directory-hero-content">
+        <span class="section-tag">231 Professionals Listed</span>
+        <h1 class="section-h2" style="font-size:clamp(44px,5vw,72px)">Explore <em
+            style="font-style:italic;color:var(--bronze)">Architects</em></h1>
+        <p class="section-sub">Discover Kanpur's finest architectural minds — verified, experienced, and ready to bring
+          your
+          vision to life.</p>
+        <div class="filter-bar" style="margin-top:36px">
+          <input class="search-input-full" type="text" placeholder="Search by name, studio, specialty...">
+
+          <select class="filter-select">
+            <option>All Locations</option>
+            <option>Civil Lines</option>
+            <option>Kidwai Nagar</option>
+            <option>Swaroop Nagar</option>
+            <option>Kakadeo</option>
+          </select>
+          <select class="filter-select">
+            <option>Any Experience</option>
+            <option>0–5 Years</option>
+            <option>5–10 Years</option>
+            <option>10–20 Years</option>
+            <option>20+ Years</option>
+          </select>
+
+        </div>
+      </div>
+      <div class="directory-hero-img">
+        <img src="imgbin_e67288ce8a039d8fb8cae9c4a029f567.png" alt="Modern dream home architecture">
+      </div>
+    </div>
+    <!-- LOGO BANNER -->
+    <div class="logo-banner-section">
+      <div class="logo-banner-track">
+        <div class="logo-banner-logos">
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+        </div>
+      </div>
+    </div>
+    <div class="dir-grid">
+      <div class="arch-card">
+        <div class="arch-card-img">
+          <div class="arch-img-placeholder" style="background:linear-gradient(135deg,#2a1e14,#1a1208)"></div>
+        </div>
+        <div class="arch-card-body">
+          <div class="arch-avatar">RV</div>
+          <div class="arch-name">Rajiv Varma</div>
+          <div class="arch-studio">Varma Design Studio</div>
+          <div class="arch-tags"><span class="arch-tag">Residential</span><span class="arch-tag">Luxury</span></div>
+          <div class="arch-meta">
+            <div class="arch-meta-item"><strong>4.9 ★</strong>Rating</div>
+            <div class="arch-meta-item"><strong>18 Yrs</strong>Experience</div>
+            <div class="arch-meta-item"><strong>62</strong>Projects</div>
+          </div><button class="arch-card-btn" onclick="showPage('profile')">View Profile →</button>
+        </div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-img">
+          <div class="arch-img-placeholder" style="background:linear-gradient(135deg,#1a2018,#101a10)"></div>
+        </div>
+        <div class="arch-card-body">
+          <div class="arch-avatar" style="background:linear-gradient(135deg,#4a7a5a,#2a4a3a)">PK</div>
+          <div class="arch-name">Priya Khandelwal</div>
+          <div class="arch-studio">Green Arc Studio</div>
+          <div class="arch-tags"><span class="arch-tag">Sustainable</span><span class="arch-tag">Urban</span></div>
+          <div class="arch-meta">
+            <div class="arch-meta-item"><strong>4.8 ★</strong>Rating</div>
+            <div class="arch-meta-item"><strong>12 Yrs</strong>Experience</div>
+            <div class="arch-meta-item"><strong>41</strong>Projects</div>
+          </div><button class="arch-card-btn" onclick="showPage('profile')">View Profile →</button>
+        </div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-img">
+          <div class="arch-img-placeholder" style="background:linear-gradient(135deg,#1a1424,#10101a)"></div>
+        </div>
+        <div class="arch-card-body">
+          <div class="arch-avatar" style="background:linear-gradient(135deg,#5a4a7a,#3a2a5a)">AS</div>
+          <div class="arch-name">Ankit Sharma</div>
+          <div class="arch-studio">AS Architecture</div>
+          <div class="arch-tags"><span class="arch-tag">Commercial</span><span class="arch-tag">Interior</span></div>
+          <div class="arch-meta">
+            <div class="arch-meta-item"><strong>4.7 ★</strong>Rating</div>
+            <div class="arch-meta-item"><strong>9 Yrs</strong>Experience</div>
+            <div class="arch-meta-item"><strong>28</strong>Projects</div>
+          </div><button class="arch-card-btn" onclick="showPage('profile')">View Profile →</button>
+        </div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-img">
+          <div class="arch-img-placeholder" style="background:linear-gradient(135deg,#201818,#1a0e0e)"></div>
+        </div>
+        <div class="arch-card-body">
+          <div class="arch-avatar" style="background:linear-gradient(135deg,#7a4a4a,#4a2020)">MJ</div>
+          <div class="arch-name">Meera Joshi</div>
+          <div class="arch-studio">Joshi Interior Works</div>
+          <div class="arch-tags"><span class="arch-tag">Interior</span><span class="arch-tag">Renovation</span></div>
+          <div class="arch-meta">
+            <div class="arch-meta-item"><strong>4.6 ★</strong>Rating</div>
+            <div class="arch-meta-item"><strong>7 Yrs</strong>Experience</div>
+            <div class="arch-meta-item"><strong>35</strong>Projects</div>
+          </div><button class="arch-card-btn" onclick="showPage('profile')">View Profile →</button>
+        </div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-img">
+          <div class="arch-img-placeholder" style="background:linear-gradient(135deg,#181820,#10101a)"></div>
+        </div>
+        <div class="arch-card-body">
+          <div class="arch-avatar" style="background:linear-gradient(135deg,#3a4a6a,#1a2a4a)">VK</div>
+          <div class="arch-name">Vikram Kumar</div>
+          <div class="arch-studio">Skyline Planners</div>
+          <div class="arch-tags"><span class="arch-tag">Urban Planning</span></div>
+          <div class="arch-meta">
+            <div class="arch-meta-item"><strong>4.5 ★</strong>Rating</div>
+            <div class="arch-meta-item"><strong>14 Yrs</strong>Experience</div>
+            <div class="arch-meta-item"><strong>20</strong>Projects</div>
+          </div><button class="arch-card-btn" onclick="showPage('profile')">View Profile →</button>
+        </div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-img">
+          <div class="arch-img-placeholder" style="background:linear-gradient(135deg,#181e14,#10180c)"></div>
+        </div>
+        <div class="arch-card-body">
+          <div class="arch-avatar" style="background:linear-gradient(135deg,#4a6a3a,#2a4a1a)">DS</div>
+          <div class="arch-name">Divya Singh</div>
+          <div class="arch-studio">Earthscape Design</div>
+          <div class="arch-tags"><span class="arch-tag">Landscape</span><span class="arch-tag">Sustainable</span></div>
+          <div class="arch-meta">
+            <div class="arch-meta-item"><strong>4.8 ★</strong>Rating</div>
+            <div class="arch-meta-item"><strong>11 Yrs</strong>Experience</div>
+            <div class="arch-meta-item"><strong>44</strong>Projects</div>
+          </div><button class="arch-card-btn" onclick="showPage('profile')">View Profile →</button>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="footer-unified">
+        <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-bg-sketch">
+        <div class="footer-header">
+          <div class="footer-header-text">
+            <h2>Architecture<br><em>Design</em> Excellence</h2>
+            <p>Connecting visionary architects with clients who demand nothing less than extraordinary craftsmanship.
+            </p>
+          </div>
+          <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-header-sketch">
+        </div>
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <h3>Kanpur<span>.</span>Architects</h3>
+            <p>Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.</p>
+            <div class="footer-socials">
+              <div class="footer-social-icon">✱</div>
+              <div class="footer-social-icon">○</div>
+              <div class="footer-social-icon">▷</div>
+              <div class="footer-social-icon">☆</div>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Platform</h4><a onclick="showPage('directory')">Find Architects</a><a
+              onclick="showPage('events')">Events</a><a>Portfolio</a><a onclick="showPage('blog')">Blog</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4><a onclick="showPage('blog')">Blog</a><a>Careers</a><a>Press</a><a>Partners</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4><a>hello@kanpurarchitects.in</a><a>+91 512 XXX XXXX</a><a>Kanpur, UP 208001</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Kanpur Architects. All rights reserved.</p>
+          <p>Crafted with ✦ in Kanpur</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PROFILE PAGE -->
+  <div class="page" id="page-profile">
+    <div style="padding-top:72px">
+      <div class="profile-hero">
+        <div class="profile-hero-bg"></div>
+        <div class="profile-hero-content">
+          <div class="profile-avatar">RV</div>
+          <div class="profile-info">
+            <h1>Rajiv Varma</h1>
+            <div class="studio">Varma Design Studio · Civil Lines, Kanpur</div>
+            <div class="verified-badge">✦ Verified Architect</div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn-outline" style="font-size:11px;padding:11px 22px">WhatsApp</button>
+            <button class="btn-primary" style="font-size:11px;padding:11px 22px">Contact</button>
+          </div>
+        </div>
+      </div>
+      <div class="profile-body">
+        <div class="profile-grid">
+          <div>
+            <span class="section-tag">About</span>
+            <h2 class="section-h2" style="font-size:36px;margin-bottom:24px">A Legacy of <em
+                style="font-style:italic;color:var(--bronze)">Architectural Excellence</em></h2>
+            <p class="profile-about">With over 18 years of experience shaping Kanpur's residential and luxury landscape,
+              Rajiv Varma brings an unparalleled depth of craft and vision to every project. His studio, Varma Design
+              Studio, is renowned for blending contemporary minimalism with the rich cultural heritage of Uttar Pradesh.
+            </p>
+            <p class="profile-about" style="margin-top:16px">Rajiv's philosophy centers on architecture that serves both
+              function and emotion — spaces that breathe, inspire, and endure. From intimate bungalows to multi-storey
+              residences, each project is a statement of thoughtful design excellence.</p>
+            <div class="gallery-grid" style="margin-top:44px">
+              <div class="gallery-item">
+                <div class="gallery-placeholder" style="background:linear-gradient(135deg,#2a1e14,#1a1208)"></div>
+              </div>
+              <div class="gallery-item">
+                <div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a1420,#0e0c18)"></div>
+              </div>
+              <div class="gallery-item">
+                <div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a2018,#0e180e)"></div>
+              </div>
+              <div class="gallery-item">
+                <div class="gallery-placeholder" style="background:linear-gradient(135deg,#201a14,#18120c)"></div>
+              </div>
+              <div class="gallery-item">
+                <div class="gallery-placeholder" style="background:linear-gradient(135deg,#141820,#0c1018)"></div>
+              </div>
+              <div class="gallery-item">
+                <div class="gallery-placeholder" style="background:linear-gradient(135deg,#201818,#180e0e)"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="profile-sidebar-card">
+              <div class="sidebar-title">Quick Stats</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.03);border-radius:12px">
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--ivory)">
+                    4.9</div>
+                  <div
+                    style="font-size:10px;color:rgba(245,243,238,0.35);letter-spacing:0.8px;text-transform:uppercase;margin-top:4px">
+                    Rating</div>
+                </div>
+                <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.03);border-radius:12px">
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--ivory)">
+                    62
+                  </div>
+                  <div
+                    style="font-size:10px;color:rgba(245,243,238,0.35);letter-spacing:0.8px;text-transform:uppercase;margin-top:4px">
+                    Projects</div>
+                </div>
+                <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.03);border-radius:12px">
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--ivory)">
+                    18
+                  </div>
+                  <div
+                    style="font-size:10px;color:rgba(245,243,238,0.35);letter-spacing:0.8px;text-transform:uppercase;margin-top:4px">
+                    Years</div>
+                </div>
+                <div style="text-align:center;padding:14px;background:rgba(255,255,255,0.03);border-radius:12px">
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--lime)">
+                    12
+                  </div>
+                  <div
+                    style="font-size:10px;color:rgba(245,243,238,0.35);letter-spacing:0.8px;text-transform:uppercase;margin-top:4px">
+                    Awards</div>
+                </div>
+              </div>
+            </div>
+            <div class="profile-sidebar-card">
+              <div class="sidebar-title">Expertise</div>
+              <div class="expertise-tags">
+                <span class="expertise-tag">Luxury Residential</span>
+                <span class="expertise-tag">Villa Design</span>
+                <span class="expertise-tag">Bungalows</span>
+                <span class="expertise-tag">Modern Minimalism</span>
+                <span class="expertise-tag">3D Visualization</span>
+                <span class="expertise-tag">Interior Coordination</span>
+              </div>
+            </div>
+            <div class="profile-sidebar-card">
+              <div class="sidebar-title">Contact</div>
+              <button class="btn-primary"
+                style="width:100%;margin-bottom:10px;font-size:11px;padding:13px;border-radius:12px">Send
+                Enquiry</button>
+              <button class="btn-outline" style="width:100%;font-size:11px;padding:12px;border-radius:12px">WhatsApp
+                Chat</button>
+              <div
+                style="margin-top:16px;padding-top:14px;border-top:0.5px solid rgba(255,255,255,0.07);font-size:12px;color:rgba(245,243,238,0.35);line-height:1.8">
+                <div>📍 Civil Lines, Kanpur</div>
+                <div style="margin-top:6px">🕐 Typically replies in 2–4 hours</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="footer-unified">
+        <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-bg-sketch">
+        <div class="footer-header">
+          <div class="footer-header-text">
+            <h2>Architecture<br><em>Design</em> Excellence</h2>
+            <p>Connecting visionary architects with clients who demand nothing less than extraordinary craftsmanship.
+            </p>
+          </div>
+          <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-header-sketch">
+        </div>
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <h3>Kanpur<span>.</span>Architects</h3>
+            <p>Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.</p>
+            <div class="footer-socials">
+              <div class="footer-social-icon">✱</div>
+              <div class="footer-social-icon">○</div>
+              <div class="footer-social-icon">▷</div>
+              <div class="footer-social-icon">☆</div>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Platform</h4><a onclick="showPage('directory')">Find Architects</a><a
+              onclick="showPage('events')">Events</a><a>Portfolio</a><a onclick="showPage('blog')">Blog</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4><a onclick="showPage('blog')">Blog</a><a>Careers</a><a>Press</a><a>Partners</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4><a>hello@kanpurarchitects.in</a><a>+91 512 XXX XXXX</a><a>Kanpur, UP 208001</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Kanpur Architects. All rights reserved.</p>
+          <p>Crafted with ✦ in Kanpur</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Blog PAGE -->
+  <div class="page" id="page-blog">
+    <div class="blog-hero">
+      <div class="blog-hero-bg-image"></div>
+      <div class="blog-hero-content">
+        <span class="section-tag">Insights & Inspiration</span>
+        <h1 class="section-h2" style="font-size:clamp(48px,6vw,80px);max-width:700px">Architecture <em
+            style="font-style:italic;color:var(--bronze)">Blog</em></h1>
+        <p class="section-sub" style="max-width:520px;font-size:15px;margin-top:20px">Stories, trends, and expert insights
+          from Kanpur's leading architects and the world of modern design.</p>
+      </div>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,#2a2520,#1a1a14)">
+          <span class="blog-tag">Trends</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-date">May 12, 2026</div>
+          <div class="blog-card-title">Sustainable Materials Reshaping Modern Architecture</div>
+          <p class="blog-card-excerpt">How eco-friendly building materials are transforming the way architects approach
+            residential and commercial projects in India.</p>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,#1e2a20,#141a14)">
+          <span class="blog-tag">Interior</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-date">May 5, 2026</div>
+          <div class="blog-card-title">Biophilic Design: Bringing Nature Indoors</div>
+          <p class="blog-card-excerpt">Explore how Kanpur's top designers are integrating natural elements into urban
+            living spaces for wellness and beauty.</p>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,#2a2030,#1a1420)">
+          <span class="blog-tag">Spotlight</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-date">Apr 28, 2026</div>
+          <div class="blog-card-title">Architect Spotlight: Rajiv Varma's Vision for Luxury Living</div>
+          <p class="blog-card-excerpt">A deep dive into the design philosophy and signature projects of one of Kanpur's
+            most celebrated architects.</p>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,#2a2818,#1a1c10)">
+          <span class="blog-tag">Guide</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-date">Apr 20, 2026</div>
+          <div class="blog-card-title">How to Choose the Right Architect for Your Dream Home</div>
+          <p class="blog-card-excerpt">A comprehensive guide to evaluating portfolios, understanding design styles, and
+            finding the perfect match for your project.</p>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,#20252a,#14181a)">
+          <span class="blog-tag">Technology</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-date">Apr 14, 2026</div>
+          <div class="blog-card-title">How AI and 3D Printing Are Revolutionizing Construction</div>
+          <p class="blog-card-excerpt">From generative design to additive manufacturing — the technologies reshaping how
+            buildings are conceived and built.</p>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card-img" style="background:linear-gradient(135deg,#2a2020,#1a1414)">
+          <span class="blog-tag">Heritage</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-date">Apr 8, 2026</div>
+          <div class="blog-card-title">Preserving Kanpur's Architectural Heritage in a Modern Era</div>
+          <p class="blog-card-excerpt">How local architects are balancing preservation with progress to honor the city's
+            historic structures and districts.</p>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="footer-unified">
+        <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-bg-sketch">
+        <div class="footer-header">
+          <div class="footer-header-text">
+            <h2>Architecture<br><em>Design</em> Excellence</h2>
+            <p>Connecting visionary architects with clients who demand nothing less than extraordinary craftsmanship.
+            </p>
+          </div>
+          <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-header-sketch">
+        </div>
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <h3>Kanpur<span>.</span>Architects</h3>
+            <p>Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.</p>
+            <div class="footer-socials">
+              <div class="footer-social-icon">✱</div>
+              <div class="footer-social-icon">○</div>
+              <div class="footer-social-icon">▷</div>
+              <div class="footer-social-icon">☆</div>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Platform</h4><a onclick="showPage('directory')">Find Architects</a><a
+              onclick="showPage('events')">Events</a><a>Portfolio</a><a onclick="showPage('blog')">Blog</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4><a onclick="showPage('blog')">Blog</a><a>Careers</a><a>Press</a><a>Partners</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4><a>hello@kanpurarchitects.in</a><a>+91 512 XXX XXXX</a><a>Kanpur, UP 208001</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Kanpur Architects. All rights reserved.</p>
+          <p>Crafted with ✦ in Kanpur</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- EVENTS PAGE -->
+  <div class="page" id="page-events">
+    <div class="events-hero">
+      <div class="events-hero-content">
+        <span class="section-tag">What's On</span>
+        <h1 class="section-h2" style="font-size:clamp(44px,5vw,72px)">Architecture <em
+            style="font-style:italic;color:var(--bronze)">Events</em> in Kanpur</h1>
+        <p class="section-sub">Workshops, exhibitions, competitions, and meetups for Kanpur's thriving design community.
+        </p>
+        <div class="filter-bar" style="margin-top:32px">
+          <select class="filter-select">
+            <option>All Events</option>
+            <option>Workshop</option>
+            <option>Exhibition</option>
+            <option>Meetup</option>
+            <option>Competition</option>
+          </select>
+          <select class="filter-select">
+            <option>This Month</option>
+            <option>June 2026</option>
+            <option>July 2026</option>
+            <option>August 2026</option>
+          </select>
+        </div>
+      </div>
+      <div class="events-hero-img">
+        <img src="—Pngtree—creating your dream home modern_16055230.png" alt="Architecture Events">
+      </div>
+    </div>
+    <!-- LOGO BANNER -->
+    <div class="logo-banner-section logo-banner-light" style="margin-bottom: 40px;">
+      <div class="logo-banner-track">
+        <div class="logo-banner-logos">
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+          <div class="logo-item" style="color: #ae3f67;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M12 2L2 22h20L12 2zm0 4.2L17.5 19h-11L12 6.2z" />
+            </svg> AXIS BANK</div>
+          <div class="logo-item" style="color: #4b4478;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
+            </svg> lenskart</div>
+          <div class="logo-item" style="color: #f38f31;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+            </svg> Justdial</div>
+          <div class="logo-item" style="color: #636262;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z" />
+            </svg> digitide</div>
+          <div class="logo-item" style="color: #6d82b4;"><svg width="24" height="24" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21.5 5.5l-4 4-2-2 1.5-1.5L12 1 2.5 10.5 4 12l2-2 4 4 1.5-1.5L8 9l4-4 9.5 9.5 1.5-1.5-4-4z" />
+            </svg> paytm</div>
+        </div>
+      </div>
+    </div>
+    <div class="events-tabs">
+      <button class="events-tab-btn active" data-tab="upcoming">Upcoming Events</button>
+      <button class="events-tab-btn" data-tab="past">Past Events</button>
+      <button class="events-tab-btn" data-tab="calendar">Events Calendar</button>
+    </div>
+
+    <div id="events-upcoming" class="events-tab-content active">
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-banner">
+            <div class="event-date-badge">
+              <div class="event-date-day">12</div>
+              <div class="event-date-mon">Jun</div>
+            </div>
+            <span class="event-type">Workshop</span>
+          </div>
+          <div class="event-body">
+            <div class="event-title">Sustainable Architecture Masterclass</div>
+            <div class="event-meta"><span>📍 HBTU Kanpur Campus</span><span>🕐 10:00 AM – 4:00 PM</span><span>👤 By
+                Priya
+                Khandelwal</span></div>
+            <button class="event-register">Register Now →</button>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-banner event-banner-2">
+            <div class="event-date-badge">
+              <div class="event-date-day">24</div>
+              <div class="event-date-mon">Jun</div>
+            </div>
+            <span class="event-type">Exhibition</span>
+          </div>
+          <div class="event-body">
+            <div class="event-title">Kanpur Design Week 2026</div>
+            <div class="event-meta"><span>📍 Z Square Mall, Civil Lines</span><span>🕐 11:00 AM – 8:00 PM</span><span>👤
+                Kanpur Design Forum</span></div>
+            <button class="event-register">Register Now →</button>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-banner event-banner-3">
+            <div class="event-date-badge">
+              <div class="event-date-day">08</div>
+              <div class="event-date-mon">Jul</div>
+            </div>
+            <span class="event-type">Competition</span>
+          </div>
+          <div class="event-body">
+            <div class="event-title">Young Architect Award 2026</div>
+            <div class="event-meta"><span>📍 Kanpur Club</span><span>🕐 6:00 PM onwards</span><span>👤 Kanpur
+                Architects</span></div>
+            <button class="event-register">Register Now →</button>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-banner" style="background:linear-gradient(135deg,#1e1818,#180e08)">
+            <div class="event-date-badge">
+              <div class="event-date-day">19</div>
+              <div class="event-date-mon">Jul</div>
+            </div>
+            <span class="event-type">Meetup</span>
+          </div>
+          <div class="event-body">
+            <div class="event-title">Architects' Networking Evening</div>
+            <div class="event-meta"><span>📍 The Landmark Hotel</span><span>🕐 7:00 PM – 10:00 PM</span><span>👤
+                Community
+                Event</span></div>
+            <button class="event-register">Register Now →</button>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-banner" style="background:linear-gradient(135deg,#181e14,#0c1808)">
+            <div class="event-date-badge">
+              <div class="event-date-day">02</div>
+              <div class="event-date-mon">Aug</div>
+            </div>
+            <span class="event-type">Workshop</span>
+          </div>
+          <div class="event-body">
+            <div class="event-title">Revit & BIM for Beginners</div>
+            <div class="event-meta"><span>📍 The Design Hub, Swaroop Nagar</span><span>🕐 9:00 AM – 5:00
+                PM</span><span>👤
+                Ankit Sharma</span></div>
+            <button class="event-register">Register Now →</button>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-banner" style="background:linear-gradient(135deg,#1e1420,#14081a)">
+            <div class="event-date-badge">
+              <div class="event-date-day">15</div>
+              <div class="event-date-mon">Aug</div>
+            </div>
+            <span class="event-type">Exhibition</span>
+          </div>
+          <div class="event-body">
+            <div class="event-title">Future Skylines: Kanpur 2040</div>
+            <div class="event-meta"><span>📍 IIT Kanpur Gallery</span><span>🕐 10:00 AM – 6:00 PM</span><span>👤 Urban
+                Design Collective</span></div>
+            <button class="event-register">Register Now →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="events-past" class="events-tab-content">
+      <div class="events-grid">
+        <div class="event-card" style="opacity: 0.6; filter: grayscale(0.8);">
+          <div class="event-banner" style="background:linear-gradient(135deg,#1c2014,#0f1208)">
+            <div class="event-date-badge">
+              <div class="event-date-day">05</div>
+              <div class="event-date-mon">May</div>
+            </div>
+            <span class="event-type" style="background:rgba(255,255,255,0.1);color:var(--ivory)">Conference</span>
+          </div>
+          <div class="event-body">
+            <div class="event-title">Annual Architecture Summit</div>
+            <div class="event-meta"><span>📍 Landmark Hotel</span><span>👤 300+ Attendees</span></div>
+            <button class="event-register" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.5)">View
+              Recording</button>
+          </div>
+        </div>
+        <div class="event-card" style="opacity: 0.6; filter: grayscale(0.8);">
+          <div class="event-banner" style="background:linear-gradient(135deg,#1a1a1a,#0a0a0a)">
+            <div class="event-date-badge">
+              <div class="event-date-day">22</div>
+              <div class="event-date-mon">Apr</div>
+            </div>
+            <span class="event-type" style="background:rgba(255,255,255,0.1);color:var(--ivory)">Workshop</span>
+          </div>
+          <div class="event-body">
+            <div class="event-title">Sustainable Materials Expo</div>
+            <div class="event-meta"><span>📍 Green Park Stadium</span><span>👤 150+ Attendees</span></div>
+            <button class="event-register" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.5)">Read
+              Summary</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="events-calendar" class="events-tab-content">
+      <div class="calendar-wrapper">
+        <div class="cal-nav">
+          <div class="cal-nav-left">
+            <button class="cal-nav-btn" id="cal-prev">&lsaquo;</button>
+            <h3 class="cal-month-title" id="cal-month-title"></h3>
+            <button class="cal-nav-btn" id="cal-next">&rsaquo;</button>
+            <div class="cal-year-nav">
+              <button class="cal-year-btn" id="cal-year-prev">&lsaquo;</button>
+              <span class="cal-year-label" id="cal-year-label"></span>
+              <button class="cal-year-btn" id="cal-year-next">&rsaquo;</button>
+            </div>
+          </div>
+          <button class="cal-today-btn" id="cal-today-btn">TODAY</button>
+        </div>
+        <div class="monthly-grid" id="monthly-grid"></div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-unified">
+        <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-bg-sketch">
+        <div class="footer-header">
+          <div class="footer-header-text">
+            <h2>Architecture<br><em>Design</em> Excellence</h2>
+            <p>Connecting visionary architects with clients who demand nothing less than extraordinary craftsmanship.
+            </p>
+          </div>
+          <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-header-sketch">
+        </div>
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <h3>Kanpur<span>.</span>Architects</h3>
+            <p>Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.</p>
+            <div class="footer-socials">
+              <div class="footer-social-icon">✱</div>
+              <div class="footer-social-icon">○</div>
+              <div class="footer-social-icon">▷</div>
+              <div class="footer-social-icon">☆</div>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Platform</h4><a onclick="showPage('directory')">Find Architects</a><a
+              onclick="showPage('events')">Events</a><a>Portfolio</a><a onclick="showPage('blog')">Blog</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4><a onclick="showPage('blog')">Blog</a><a>Careers</a><a>Press</a><a>Partners</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4><a>hello@kanpurarchitects.in</a><a>+91 512 XXX XXXX</a><a>Kanpur, UP 208001</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Kanpur Architects. All rights reserved.</p>
+          <p>Crafted with ✦ in Kanpur</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div class="page" id="page-contact">
+    <div style="padding:160px 64px 80px;min-height:100vh">
+      <span class="section-tag">Get In Touch</span>
+      <h1 class="section-h2" style="font-size:clamp(44px,5vw,72px);margin-bottom:60px">Let's <em
+          style="font-style:italic;color:var(--bronze)">Connect</em></h1>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1000px">
+        <div>
+          <p style="font-size:14px;color:rgba(245,243,238,0.5);line-height:1.9;margin-bottom:40px">Whether you're an
+            architect looking to get listed, a client seeking design expertise, or a partner interested in collaboration
+            —
+            we'd love to hear from you.</p>
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <div style="display:flex;gap:16px;align-items:center">
+              <div
+                style="width:44px;height:44px;border-radius:12px;background:rgba(199,216,79,0.1);border:0.5px solid rgba(199,216,79,0.2);display:flex;align-items:center;justify-content:center;font-size:18px">
+                📍</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--ivory)">Kanpur, Uttar Pradesh 208001</div>
+                <div style="font-size:11px;color:rgba(245,243,238,0.35);margin-top:2px">India</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:center">
+              <div
+                style="width:44px;height:44px;border-radius:12px;background:rgba(199,216,79,0.1);border:0.5px solid rgba(199,216,79,0.2);display:flex;align-items:center;justify-content:center;font-size:18px">
+                ✉️</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--ivory)">hello@kanpurarchitects.in</div>
+                <div style="font-size:11px;color:rgba(245,243,238,0.35);margin-top:2px">Typically replies in 24 hours
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:center">
+              <div
+                style="width:44px;height:44px;border-radius:12px;background:rgba(199,216,79,0.1);border:0.5px solid rgba(199,216,79,0.2);display:flex;align-items:center;justify-content:center;font-size:18px">
+                📞</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;color:var(--ivory)">+91 512 XXX XXXX</div>
+                <div style="font-size:11px;color:rgba(245,243,238,0.35);margin-top:2px">Mon–Sat, 10AM–6PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          style="background:var(--graphite);border-radius:24px;padding:36px;border:0.5px solid rgba(255,255,255,0.07)">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div><label
+                style="font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(245,243,238,0.4);display:block;margin-bottom:8px">Your
+                Name</label><input type="text" placeholder="Rahul Sharma"
+                style="width:100%;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:13px 16px;font-size:13px;color:var(--ivory);font-family:'Poppins',sans-serif;outline:none">
+            </div>
+            <div><label
+                style="font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(245,243,238,0.4);display:block;margin-bottom:8px">Email
+                Address</label><input type="email" placeholder="you@email.com"
+                style="width:100%;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:13px 16px;font-size:13px;color:var(--ivory);font-family:'Poppins',sans-serif;outline:none">
+            </div>
+            <div><label
+                style="font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(245,243,238,0.4);display:block;margin-bottom:8px">I
+                am a</label><select
+                style="width:100%;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:13px 16px;font-size:13px;color:var(--ivory);font-family:'Poppins',sans-serif;outline:none;appearance:none">
+                <option>Homeowner / Client</option>
+                <option>Architect / Designer</option>
+                <option>Studio / Agency</option>
+                <option>Event Organizer</option>
+                <option>Partner / Investor</option>
+              </select></div>
+            <div><label
+                style="font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(245,243,238,0.4);display:block;margin-bottom:8px">Message</label><textarea
+                rows="4" placeholder="Tell us how we can help..."
+                style="width:100%;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:13px 16px;font-size:13px;color:var(--ivory);font-family:'Poppins',sans-serif;outline:none;resize:none"></textarea>
+            </div>
+            <button class="btn-primary" style="width:100%;font-size:12px;padding:15px;border-radius:12px">Send Message
+              →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="footer-unified">
+        <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-bg-sketch">
+        <div class="footer-header">
+          <div class="footer-header-text">
+            <h2>Architecture<br><em>Design</em> Excellence</h2>
+            <p>Connecting visionary architects with clients who demand nothing less than extraordinary craftsmanship.
+            </p>
+          </div>
+          <img src="imgbin_94ef81cca9ceee2b858d233389f6faf1.png" alt="Architecture sketch" class="footer-header-sketch">
+        </div>
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <h3>Kanpur<span>.</span>Architects</h3>
+            <p>Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.</p>
+            <div class="footer-socials">
+              <div class="footer-social-icon">✱</div>
+              <div class="footer-social-icon">○</div>
+              <div class="footer-social-icon">▷</div>
+              <div class="footer-social-icon">☆</div>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Platform</h4><a onclick="showPage('directory')">Find Architects</a><a
+              onclick="showPage('events')">Events</a><a>Portfolio</a><a onclick="showPage('blog')">Blog</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4><a onclick="showPage('blog')">Blog</a><a>Careers</a><a>Press</a><a>Partners</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4><a>hello@kanpurarchitects.in</a><a>+91 512 XXX XXXX</a><a>Kanpur, UP 208001</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Kanpur Architects. All rights reserved.</p>
+          <p>Crafted with ✦ in Kanpur</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const navEl = document.getElementById('nav-' + id);
+      if (navEl) navEl.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // Parallax effect for hero background
+    (function () {
+      const heroBg = document.querySelector('.hero-bg-image');
+      if (!heroBg) return;
+      let ticking = false;
+      window.addEventListener('scroll', function () {
+        const scroll = window.pageYOffset;
+        const navbar = document.getElementById('mainNav');
+        if (scroll > 100) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+
+        // Parallax effect on all hero sections
+        const activePage = document.querySelector('.page.active');
+        if (activePage) {
+          const activeHero = activePage.querySelector('.hero, .directory-hero, .events-hero, .blog-hero');
+          if (activeHero) {
+            const rect = activeHero.getBoundingClientRect();
+            if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+              const yPos = -rect.top;
+
+              // Home Hero Parallax
+              const homeBg = activeHero.querySelector('.hero-bg-image');
+              if (homeBg) homeBg.style.transform = `translateY(${yPos * 0.4}px)`;
+              const homeContent = activeHero.querySelector('.hero-content');
+              if (homeContent) homeContent.style.transform = `translateY(${yPos * 0.15}px)`;
+
+
+
+
+              // Blog Hero Parallax
+              const blogBg = activeHero.querySelector('.blog-hero-bg-image');
+              if (blogBg && activeHero.classList.contains('blog-hero')) blogBg.style.transform = `translateY(${blogBg.dataset.disabled === "true" ? 0 : yPos * 0.4}px)`;
+              const blogH2 = activeHero.querySelector('.section-h2');
+              if (blogH2 && activeHero.classList.contains('blog-hero')) blogH2.style.transform = `translateY(${yPos * 0.15}px)`;
+              const blogSub = activeHero.querySelector('.section-sub');
+              if (blogSub && activeHero.classList.contains('blog-hero')) blogSub.style.transform = `translateY(${yPos * 0.25}px)`;
+            }
+          }
+        }
+
+        // Infinite horizontal scroll effect for directory
+        const scrollTrack = document.querySelector('.directory-scroll-track');
+        if (scrollTrack) {
+          const rect = scrollTrack.getBoundingClientRect();
+          if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+            const xPos = -(rect.top * 0.2);
+            scrollTrack.style.transform = `translateX(${xPos}px)`;
+          }
+        }
+
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+
+      // Events Tab Switching Logic
+      const tabButtons = document.querySelectorAll('.events-tab-btn');
+      const tabContents = document.querySelectorAll('.events-tab-content');
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach(b => b.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          const tabId = btn.getAttribute('data-tab');
+          const target = document.getElementById('events-' + tabId);
+          if (target) target.classList.add('active');
+        });
+      });
+
+      // ========== FUNCTIONAL MONTHLY CALENDAR ==========
+      const calendarEvents = [
+        // Upcoming Events (from the cards)
+        { date: '2026-06-12', title: 'Sustainable Architecture Masterclass', type: 'upcoming' },
+        { date: '2026-06-24', title: 'Residential Design Summit', type: 'upcoming' },
+        { date: '2026-07-08', title: 'Heritage Walk: Old Kanpur', type: 'upcoming' },
+        { date: '2026-07-18', title: 'Smart Homes & IoT Workshop', type: 'upcoming' },
+        { date: '2026-08-02', title: 'Revit & BIM for Beginners', type: 'upcoming' },
+        { date: '2026-08-15', title: 'Future Skylines: Kanpur 2040', type: 'upcoming' },
+        // Past Events
+        { date: '2026-05-05', title: 'Annual Architecture Summit', type: 'past' },
+        { date: '2026-04-22', title: 'Sustainable Materials Expo', type: 'past' },
+        { date: '2026-03-15', title: 'Urban Planning Conference', type: 'past' },
+        { date: '2026-02-10', title: 'Design Thinking Workshop', type: 'past' },
+      ];
+
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const today = new Date();
+      let calMonth = 5; // June (0-indexed)
+      let calYear = 2026;
+
+      function renderCalendar() {
+        const grid = document.getElementById('monthly-grid');
+        const titleEl = document.getElementById('cal-month-title');
+        if (!grid || !titleEl) return;
+
+        titleEl.textContent = monthNames[calMonth];
+        const yearLabel = document.getElementById('cal-year-label');
+        if (yearLabel) yearLabel.textContent = calYear;
+
+        // Clear grid
+        grid.innerHTML = '';
+
+        // Day headers
+        dayNames.forEach(d => {
+          const hdr = document.createElement('div');
+          hdr.className = 'day-header';
+          hdr.textContent = d;
+          grid.appendChild(hdr);
+        });
+
+        // First day of month & total days
+        const firstDay = new Date(calYear, calMonth, 1).getDay(); // 0=Sun
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const prevMonthDays = new Date(calYear, calMonth, 0).getDate();
+
+        // Pad previous month
+        for (let i = firstDay - 1; i >= 0; i--) {
+          const cell = createDayCell(prevMonthDays - i, true, calYear, calMonth - 1);
+          grid.appendChild(cell);
+        }
+
+        // Current month days
+        for (let d = 1; d <= daysInMonth; d++) {
+          const isToday = (d === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear());
+          const cell = createDayCell(d, false, calYear, calMonth, isToday);
+          grid.appendChild(cell);
+        }
+
+        // Pad next month
+        const totalCells = firstDay + daysInMonth;
+        const remaining = (7 - (totalCells % 7)) % 7;
+        for (let i = 1; i <= remaining; i++) {
+          const cell = createDayCell(i, true, calYear, calMonth + 1);
+          grid.appendChild(cell);
+        }
+      }
+
+      function createDayCell(day, isOther, year, month, isToday) {
+        const cell = document.createElement('div');
+        cell.className = 'day-cell' + (isOther ? ' other-month' : '') + (isToday ? ' today' : '');
+
+        const num = document.createElement('div');
+        num.className = 'day-num';
+        num.textContent = day;
+        cell.appendChild(num);
+
+        // Find events for this date
+        if (!isOther) {
+          const dateStr = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+          const dayEvents = calendarEvents.filter(e => e.date === dateStr);
+          dayEvents.forEach(evt => {
+            const dot = document.createElement('div');
+            dot.className = 'day-event-dot ' + evt.type;
+            dot.textContent = evt.title;
+            cell.appendChild(dot);
+          });
+        }
+
+        return cell;
+      }
+
+      // Navigation
+      document.getElementById('cal-prev').addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        renderCalendar();
+      });
+
+      document.getElementById('cal-next').addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderCalendar();
+      });
+
+      document.getElementById('cal-today-btn').addEventListener('click', () => {
+        calMonth = today.getMonth();
+        calYear = today.getFullYear();
+        renderCalendar();
+      });
+
+      document.getElementById('cal-year-prev').addEventListener('click', () => {
+        calYear--;
+        renderCalendar();
+      });
+
+      document.getElementById('cal-year-next').addEventListener('click', () => {
+        calYear++;
+        renderCalendar();
+      });
+
+      // Initial render
+      renderCalendar();
+    })();
+  </script>
+</body>
+
+</html>
