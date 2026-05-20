@@ -26,7 +26,7 @@ const leaders = [
 
 export function LeadershipShowcase() {
   return (
-    <section className="bg-ivory py-20 md:py-28 w-full">
+    <section className="bg-ivory py-12 md:py-16 w-full">
       <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 lg:px-16">
 
         {/* Section Header */}
