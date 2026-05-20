@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen bg-charcoal flex items-center justify-center overflow-hidden w-full">
+    <section className="relative min-h-screen bg-charcoal flex items-center justify-center overflow-hidden w-full pt-28">
       {/* Full-bleed Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -39,42 +39,37 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: "easeOut", delay: 0.3 }}
-          className="text-[#B78B5A] text-[13px] md:text-[15px] lg:text-[17px] font-light tracking-[0.4em] uppercase mb-6 md:mb-8"
+          className="text-[#B78B5A] text-[13px] md:text-[15px] lg:text-[17px] font-light tracking-[0.4em] uppercase mb-2"
         >
           Welcome to
         </motion.p>
 
-        {/* "Kanpur Architects" */}
-        <div className="overflow-hidden mb-2 md:mb-3">
-          <motion.h1
-            initial={{ y: "110%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
-            className="font-display text-[48px] md:text-[80px] lg:text-[110px] xl:text-[130px] leading-[0.95] uppercase text-white tracking-[0.04em]"
-          >
-            Kanpur
-          </motion.h1>
-        </div>
+        {/* Huge Central Logo */}
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+          className="relative w-[200px] h-[200px] md:w-[280px] md:h-[280px] lg:w-[320px] lg:h-[320px] mb-2 mx-auto drop-shadow-[0_0_40px_rgba(255,255,255,0.4)]"
+        >
+          <Image
+            src="/Logo.png"
+            alt="Kanpur Architects Logo"
+            fill
+            sizes="(max-width: 768px) 200px, (max-width: 1024px) 280px, 320px"
+            className="object-contain"
+            priority
+          />
+        </motion.div>
 
-        <div className="overflow-hidden mb-2 md:mb-3">
+        {/* "Kanpur Architects Association" */}
+        <div className="overflow-hidden mb-4 md:mb-6">
           <motion.h1
             initial={{ y: "110%" }}
             animate={{ y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.65 }}
-            className="font-display text-[48px] md:text-[80px] lg:text-[110px] xl:text-[130px] leading-[0.95] uppercase tracking-[0.04em]"
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.7 }}
+            className="font-display text-[40px] md:text-[60px] lg:text-[80px] leading-[1.1] uppercase tracking-[0.04em] text-white"
           >
-            <span className="text-[#B78B5A] italic">Architects</span>
-          </motion.h1>
-        </div>
-
-        <div className="overflow-hidden mb-10 md:mb-14">
-          <motion.h1
-            initial={{ y: "110%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
-            className="font-display text-[48px] md:text-[80px] lg:text-[110px] xl:text-[130px] leading-[0.95] uppercase text-white tracking-[0.04em]"
-          >
-            Association
+            Kanpur <span className="text-[#B78B5A] italic">Architects</span> <br className="hidden md:block" /> Association
           </motion.h1>
         </div>
 

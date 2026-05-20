@@ -104,6 +104,7 @@ export function Header() {
                 src="/Logo.png"
                 alt="Kanpur Architects Logo"
                 fill
+                sizes="(max-width: 768px) 64px, 80px"
                 className={`object-contain transition-all duration-300 ${!useDarkText ? 'drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'drop-shadow-sm'}`}
                 priority
               />
