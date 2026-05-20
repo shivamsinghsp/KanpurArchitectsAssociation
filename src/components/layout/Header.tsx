@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -8,16 +8,54 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const lastScrollY = useRef(0);
+  const scrollThreshold = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const currentScrollY = window.scrollY;
+      
+      setIsScrolled(currentScrollY > 20);
+
+      // Don't hide navbar when mobile menu is open
+      if (mobileMenuOpen) {
+        lastScrollY.current = currentScrollY;
+        return;
+      }
+
+      // At the very top, always show
+      if (currentScrollY < 80) {
+        setIsVisible(true);
+        lastScrollY.current = currentScrollY;
+        scrollThreshold.current = 0;
+        return;
+      }
+
+      const scrollDelta = currentScrollY - lastScrollY.current;
+
+      if (scrollDelta > 0) {
+        // Scrolling DOWN — accumulate threshold to hide
+        scrollThreshold.current += scrollDelta;
+        if (scrollThreshold.current > 60) {
+          setIsVisible(false);
+        }
+      } else {
+        // Scrolling UP — even a tiny scroll up reveals navbar
+        scrollThreshold.current = 0;
+        if (scrollDelta < -5) {
+          setIsVisible(true);
+        }
+      }
+
+      lastScrollY.current = currentScrollY;
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [mobileMenuOpen]);
 
   if (pathname?.startsWith('/admin')) {
     return null;
@@ -27,36 +65,73 @@ export function Header() {
     { name: 'HOME', href: '/' },
     { name: 'MEMBERSHIP', href: '/membership' },
     { name: 'EVENTS', href: '/events' },
-    // { name: 'CONTACT', href: '/contact' }, // Removed — Login replaces this
   ];
+
+  // Only use transparent/white navbar on homepage (dark hero background)
+  const isHomePage = pathname === '/';
+  const useDarkText = !isHomePage || isScrolled;
+
+  const handleLogoClick = () => {
+    if (pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <>
-      <header className="fixed top-4 md:top-6 left-0 right-0 z-50 px-4 md:px-0 flex justify-center w-full transition-all duration-300">
-        <div className={`transition-all duration-500 w-full max-w-5xl rounded-[2rem] flex items-center justify-between px-6 py-3 md:px-8 md:py-3.5 ${
-          isScrolled 
-            ? 'bg-white/70 backdrop-blur-2xl border border-white/60 shadow-[0_8px_32px_rgba(0,0,0,0.06)]' 
-            : 'bg-white/40 backdrop-blur-md border border-white/40 shadow-[0_4px_16px_rgba(0,0,0,0.02)]'
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isVisible ? 'translate-y-0' : '-translate-y-full'
+        }`}
+      >
+        <div className={`transition-all duration-500 w-full flex items-center justify-between px-6 py-3 md:px-12 lg:px-16 ${
+          useDarkText 
+            ? 'bg-white/85 backdrop-blur-2xl border-b border-white/60 shadow-[0_4px_30px_rgba(0,0,0,0.08)]' 
+            : 'bg-transparent'
         }`}>
-          {/* Logo */}
-          <Link href="/" className="flex-shrink-0 relative w-[160px] h-[36px] md:w-[200px] md:h-[42px] transition-transform hover:opacity-90">
-            <Image
-              src="/Logo.png"
-              alt="Kanpur Architects Logo"
-              fill
-              className="object-contain object-left"
-              priority
-            />
+          {/* Logo & Title */}
+          <Link 
+            href="/" 
+            onClick={handleLogoClick}
+            className="flex items-center gap-4 transition-all duration-300 hover:opacity-90 group"
+          >
+            <div className={`relative transition-all duration-500 shrink-0 ${
+              isScrolled 
+                ? 'w-[52px] h-[52px] md:w-[60px] md:h-[60px]' 
+                : 'w-[64px] h-[64px] md:w-[80px] md:h-[80px]'
+            }`}>
+              <Image
+                src="/Logo.png"
+                alt="Kanpur Architects Logo"
+                fill
+                className={`object-contain transition-all duration-300 ${!useDarkText ? 'drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'drop-shadow-sm'}`}
+                priority
+              />
+            </div>
+            <div className="hidden sm:flex flex-col justify-center">
+              <span className={`font-display font-bold leading-tight group-hover:text-[#B78B5A] transition-all duration-300 ${
+                useDarkText ? 'text-charcoal text-[16px] md:text-[19px]' : 'text-white text-[18px] md:text-[22px]'
+              }`}>
+                Kanpur Architects
+              </span>
+              <span className={`font-sans text-[10px] md:text-[11px] tracking-[0.2em] uppercase font-semibold transition-colors duration-300 ${
+                useDarkText ? 'text-[#867C7D]' : 'text-white/70'
+              }`}>
+                Association
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-10">
+          <nav className="hidden lg:flex items-center gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className={`text-[11px] md:text-xs font-bold tracking-[0.15em] transition-all duration-300 ${
-                  pathname === link.href ? 'text-[#B78B5A] scale-105' : 'text-[#958B8C]/80 hover:text-[#B78B5A]'
+                className={`relative text-[11px] md:text-xs font-bold tracking-[0.15em] transition-all duration-300 ${
+                  pathname === link.href 
+                    ? 'text-[#B78B5A]' 
+                    : useDarkText ? 'text-charcoal hover:text-[#B78B5A]' : 'text-white/90 hover:text-white'
                 }`}
               >
                 {link.name}
@@ -65,16 +140,22 @@ export function Header() {
           </nav>
 
           {/* Login Button & Mobile Toggle */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 md:gap-6">
             <Link
               href="/dashboard"
-              className="hidden md:flex px-8 py-2.5 rounded-full bg-gradient-to-r from-[#958B8C] to-[#A89E9F] text-white text-sm font-bold tracking-wide hover:shadow-[0_4px_14px_rgba(149,139,140,0.4)] transition-all duration-300 hover:scale-105 active:scale-95"
+              className={`hidden md:flex px-8 py-3 rounded-[50px] text-[11px] font-bold tracking-[0.15em] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 ${
+                useDarkText 
+                  ? 'bg-charcoal text-white hover:bg-[#867C7D]' 
+                  : 'bg-white/10 text-white border border-white/20 hover:bg-white hover:text-charcoal backdrop-blur-md'
+              }`}
             >
               LOGIN
             </Link>
             
             <button
-              className="md:hidden text-[#958B8C] focus:outline-none p-2 relative z-50"
+              className={`lg:hidden focus:outline-none p-2 relative z-50 hover:text-[#B78B5A] transition-colors ${
+                useDarkText ? 'text-charcoal' : 'text-white'
+              }`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -93,14 +174,14 @@ export function Header() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-2xl pt-32 px-6 md:hidden flex flex-col"
+            className="fixed inset-0 z-40 bg-ivory/98 backdrop-blur-3xl pt-32 px-6 lg:hidden flex flex-col"
           >
             <nav className="flex flex-col gap-8 items-center">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-xl font-bold tracking-widest text-[#958B8C] hover:text-[#B78B5A] transition-colors"
+                  className="font-display text-2xl font-bold tracking-wide text-charcoal hover:text-[#B78B5A] transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.name}
@@ -108,7 +189,7 @@ export function Header() {
               ))}
               <Link
                 href="/dashboard"
-                className="mt-6 px-10 py-3.5 rounded-full bg-gradient-to-r from-[#958B8C] to-[#A89E9F] text-white font-bold tracking-wide w-full max-w-xs text-center shadow-lg"
+                className="mt-8 px-10 py-4 rounded-[50px] bg-charcoal text-white font-bold tracking-[0.15em] w-full max-w-xs text-center shadow-lg text-sm"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 LOGIN

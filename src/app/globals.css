@@ -32,12 +32,12 @@
   --radius: 0.5rem;
   
   /* Kanpur Architects — Warm Neutral Palette */
-  --charcoal: #958B8C;
-  --graphite: #958B8C;
-  --ivory: #ffffff;
-  --beige: #F5F0EB;
-  --lime: #C7D84F;
-  --bronze: #B78B5A;
+  --charcoal: #4A4646; /* Muted charcoal */
+  --graphite: #867C7D; /* Primary requested */
+  --ivory: #FAFAF8; /* Warm white */
+  --beige: #F5F0EB; /* Soft beige */
+  --stone: #E5E4E2; /* Light stone gray */
+  --bronze: #B78B5A; /* Accent */
 }
 
 .dark {
@@ -92,7 +92,7 @@
   --color-graphite: var(--graphite);
   --color-ivory: var(--ivory);
   --color-beige: var(--beige);
-  --color-lime: var(--lime);
+  --color-stone: var(--stone);
   --color-bronze: var(--bronze);
   
   --font-sans: var(--font-sans), sans-serif;
@@ -127,4 +127,9 @@
 .animate-marquee {
   animation: marquee 40s linear infinite;
   width: max-content;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

@@ -247,8 +247,8 @@ export function EventsCalendar({ standalone = false }: { standalone?: boolean })
   
   if (standalone) {
     return (
-      <section className="bg-[#F5F0EB] py-16 md:py-20 px-6 md:px-12 w-full">
-        <div className="max-w-[1200px] mx-auto">
+      <section className="bg-[#F5F0EB] py-16 md:py-20 w-full">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-16">
           <div className="mb-12">
             <h2 className="text-charcoal font-display text-3xl md:text-4xl uppercase tracking-wide">
               Events Calendar
@@ -271,8 +271,8 @@ export function EventsGrid() {
   const currentEvents = activeTab === "Upcoming Events" ? upcomingEvents : activeTab === "Past Events" ? pastEvents : [];
 
   return (
-    <section className="bg-[#F5F0EB] py-16 md:py-20 px-6 md:px-12 w-full">
-      <div className="max-w-[1200px] mx-auto">
+    <section className="bg-[#F5F0EB] py-16 md:py-20 w-full">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-16">
 
         {/* Tabs */}
         <div className="flex gap-6 md:gap-8 mb-12 border-b border-[#867C7D]/10 pb-4 overflow-x-auto">
