@@ -39,7 +39,7 @@ export function StatsSection() {
       <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center divide-y md:divide-y-0 md:divide-x divide-white/5 border-y border-white/5 py-12">
         {stats.map((stat, index) => (
           <div key={index} className="flex-1 w-full flex flex-col items-center justify-center py-8 md:py-0">
-            <div className="flex items-baseline font-['Bruno_Ace_SC',sans-serif] text-[56px] text-[#F5F3EE] mb-2 tracking-wide leading-none">
+            <div className="flex items-baseline font-display text-[56px] text-[#F5F3EE] mb-2 tracking-wide leading-none">
               <Counter from={0} to={stat.value} duration={2.5} suffix={stat.suffix} />
               <span className="text-[#C7D84F] ml-1">+</span>
             </div>

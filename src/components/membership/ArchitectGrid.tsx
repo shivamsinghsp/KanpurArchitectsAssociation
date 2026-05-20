@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface Architect {
   id: string;
@@ -101,20 +102,26 @@ export function ArchitectGrid() {
             <div key={architect.id} className="bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col border border-black/5">
               
               {/* Cover Image Placeholder */}
-              <div className={`h-[220px] w-full relative ${architect.coverGradient} flex items-center justify-center overflow-hidden`}>
-                 <div className="absolute w-[40%] h-[60%] bg-black/20 bottom-0 left-[20%]"></div>
-                 <div className="absolute w-[30%] h-[100%] bg-black/10 right-[15%]"></div>
+              <div className={`h-[220px] w-full relative bg-gray-100 flex items-center justify-center overflow-hidden`}>
+                <Image 
+                  src="/modern-luxury-house.png" 
+                  alt="Architect Cover" 
+                  fill 
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover opacity-90 transition-transform duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-0"></div>
               </div>
 
               {/* Content area */}
               <div className="p-8 pt-10 relative flex flex-col flex-grow bg-white">
                 {/* Avatar */}
-                <div className={`absolute -top-[24px] left-8 w-[48px] h-[48px] rounded-full ${architect.avatarColor} border-[3px] border-white flex items-center justify-center text-white font-['Bruno_Ace_SC',sans-serif] text-sm z-10 shadow-sm`}>
+                <div className={`absolute -top-[24px] left-8 w-[48px] h-[48px] rounded-full ${architect.avatarColor} border-[3px] border-white flex items-center justify-center text-white font-display text-sm z-10 shadow-sm`}>
                   {architect.initials}
                 </div>
 
                 <div className="mb-4">
-                  <h3 className="text-[#111111] font-['Bruno_Ace_SC',sans-serif] text-[20px] tracking-wide mb-[2px] uppercase">
+                  <h3 className="text-charcoal font-display text-[20px] tracking-wide mb-[2px] uppercase">
                     {architect.name}
                   </h3>
                   <p className="text-[#B78B5A] text-[9px] tracking-[1.5px] uppercase font-bold">
@@ -134,17 +141,17 @@ export function ArchitectGrid() {
                 {/* Stats */}
                 <div className="flex justify-between items-center mb-8 border-t border-[rgba(0,0,0,0.04)] pt-6 mt-auto">
                   <div className="flex flex-col">
-                    <span className="text-[#111111] text-[13px] font-bold flex items-center gap-[2px]">
+                    <span className="text-charcoal text-[13px] font-bold flex items-center gap-[2px]">
                       {architect.rating} <span className="text-[10px]">★</span>
                     </span>
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Rating</span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <span className="text-[#111111] text-[13px] font-bold">{architect.experience} Yrs</span>
+                    <span className="text-charcoal text-[13px] font-bold">{architect.experience} Yrs</span>
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Experience</span>
                   </div>
                   <div className="flex flex-col items-end">
-                    <span className="text-[#111111] text-[13px] font-bold">{architect.projects}</span>
+                    <span className="text-charcoal text-[13px] font-bold">{architect.projects}</span>
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Projects</span>
                   </div>
                 </div>
@@ -160,7 +167,7 @@ export function ArchitectGrid() {
         
         {/* Pagination / Load More */}
         <div className="mt-16 text-center">
-            <button className="border border-black/10 rounded-[50px] px-10 py-[12px] text-[11px] font-bold tracking-[1.5px] uppercase text-[#111111] hover:bg-white transition-colors duration-200 shadow-sm">
+            <button className="border border-black/10 rounded-[50px] px-10 py-[12px] text-[11px] font-bold tracking-[1.5px] uppercase text-charcoal hover:bg-white transition-colors duration-200 shadow-sm">
               Load More Architects
             </button>
         </div>

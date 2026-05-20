@@ -32,12 +32,12 @@
   --radius: 0.5rem;
   
   /* Kanpur Architects — Warm Neutral Palette */
-  --charcoal: #3D3638;
-  --graphite: #867C7D;
-  --ivory: #F5F0EB;
-  --beige: #EDE8E3;
-  --lime: #867C7D;
-  --bronze: #A89292;
+  --charcoal: #958B8C;
+  --graphite: #958B8C;
+  --ivory: #ffffff;
+  --beige: #F5F0EB;
+  --lime: #C7D84F;
+  --bronze: #B78B5A;
 }
 
 .dark {
@@ -95,9 +95,9 @@
   --color-lime: var(--lime);
   --color-bronze: var(--bronze);
   
-  --font-sans: var(--font-poppins), var(--font-sans);
-  --font-display: var(--font-bruno), var(--font-sans);
-  --font-serif: var(--font-cormorant), var(--font-serif);
+  --font-sans: var(--font-sans), sans-serif;
+  --font-display: var(--font-display), serif;
+  --font-serif: var(--font-serif), serif;
 }
 
 @layer base {
@@ -106,7 +106,7 @@
   }
   body {
     @apply bg-ivory text-charcoal antialiased min-h-screen overflow-x-hidden scroll-smooth;
-    font-family: var(--font-poppins), sans-serif;
+    font-family: var(--font-sans);
   }
   
   h1, h2, h3, h4, h5, h6 {

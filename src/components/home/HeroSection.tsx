@@ -3,80 +3,84 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden flex items-center bg-black">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/vecteezy_luxurious-modern-duplex-architecture-displayed-in-exquisite_53286044.jpg"
-          alt="Modern architectural building"
-          fill
-          sizes="100vw"
-          className="object-cover"
-          priority
-        />
-        {/* Subtle dark gradient only for white text readability, no muddy colors */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
-      </div>
+    <section className="relative min-h-screen bg-[#F5F0EB] pt-32 pb-20 flex items-center justify-center overflow-hidden">
+      <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 lg:px-16">
 
-      {/* Hero Content */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="relative z-10 px-6 md:px-12 lg:px-16 max-w-[1400px] w-full mx-auto flex flex-col md:flex-row items-start md:items-center gap-12 md:gap-16 pt-32 md:pt-0"
-      >
-        {/* Left Side */}
-        <div className="flex-1 max-w-[700px]">
-          <div className="inline-flex items-center gap-2 border-[0.5px] border-white/30 rounded-full px-4 py-1.5 mb-8">
-            <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-            <span className="text-[11px] tracking-[1.2px] uppercase text-white/90">
-              Kanpur&apos;s Premier Architecture Platform
-            </span>
-          </div>
-
-          <h1 className="mb-5 font-['Bruno_Ace_SC',sans-serif] text-[clamp(32px,5vw,70px)] font-light leading-[1.05] tracking-[-1px] text-white">
-            Discover Kanpur&apos;s <em className="italic text-[#EDE8E3]">Finest</em> Architects
-          </h1>
-
-          <div className="bg-white/10 backdrop-blur-[16px] border-[0.5px] border-white/20 rounded-2xl py-4 px-5 flex gap-3 items-center max-w-[520px]">
-            <input
-              type="text"
-              placeholder="Search architects, studios, specialties..."
-              aria-label="Search architects"
-              className="bg-transparent border-none outline-none text-white text-[13px] flex-1 font-['Poppins',sans-serif] placeholder:text-white/40"
-            />
-            <button className="bg-white text-[#867C7D] border-none rounded-[10px] px-[18px] py-2 text-[11px] font-semibold uppercase tracking-[0.6px] cursor-pointer hover:bg-white/90 transition-colors">
-              Search
-            </button>
-          </div>
-        </div>
-
-        {/* Right Side */}
-        <div className="flex-1 max-w-[480px] flex flex-col justify-center">
-          <p className="text-[15px] font-light text-white/60 leading-[1.75] max-w-[440px] mb-7">
-            Explore visionary architects, studios, and modern design experts shaping Kanpur&apos;s skyline.
+        {/* Intro text */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12 md:mb-20"
+        >
+          <p className="text-[#B78B5A] text-[10px] md:text-[12px] font-bold tracking-[3px] uppercase mb-4">
+            Welcome to Kanpur Architects Association
           </p>
+          {/* <h1 className="font-display text-[36px] md:text-[56px] lg:text-[70px] leading-[1.1] uppercase text-[#958B8C] tracking-wide">
+            Meet Our <span className="text-[#B78B5A] italic">Leadership</span>
+          </h1> */}
+        </motion.div>
 
-          <div className="flex flex-wrap gap-3.5 items-center">
-            <Link
-              href="/membership"
-              className="bg-white text-[#867C7D] border-none rounded-full px-8 py-3.5 text-[12px] font-semibold tracking-[0.8px] uppercase transition-all duration-200 hover:bg-white/90 hover:scale-105 text-center"
-            >
-              Explore Architects
-            </Link>
-            <Link
-              href="/events"
-              className="bg-transparent text-white border-[0.5px] border-white/40 rounded-full px-8 py-3.5 text-[12px] font-normal tracking-[0.8px] uppercase transition-colors duration-200 hover:border-white hover:bg-white/10 text-center"
-            >
-              View Events
-            </Link>
-          </div>
+        {/* 2-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
+
+          {/* President */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="group flex flex-col items-center bg-white rounded-[24px] p-6 md:p-10 border border-[#867C7D]/10 shadow-[0_8px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_60px_rgba(0,0,0,0.08)] transition-all duration-500"
+          >
+            <div className="relative w-full aspect-[4/5] max-w-[400px] mb-8 overflow-hidden rounded-[16px] bg-[#F5F0EB]">
+              <Image
+                src="/OIP.jpg"
+                alt="Ar. Anil Verma, President of Kanpur Architects Association"
+                fill
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                priority
+              />
+            </div>
+            <div className="text-center">
+              <h2 className="font-display text-[24px] md:text-[32px] text-charcoal uppercase tracking-wide mb-2 group-hover:text-[#B78B5A] transition-colors duration-300">
+                Ar. Anil Verma
+              </h2>
+              <p className="text-[#867C7D] text-[11px] md:text-[13px] font-bold tracking-[2px] uppercase">
+                President, Kanpur Architects Association
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Secretary */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
+            className="group flex flex-col items-center bg-white rounded-[24px] p-6 md:p-10 border border-[#867C7D]/10 shadow-[0_8px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_60px_rgba(0,0,0,0.08)] transition-all duration-500"
+          >
+            <div className="relative w-full aspect-[4/5] max-w-[400px] mb-8 overflow-hidden rounded-[16px] bg-[#F5F0EB]">
+              <Image
+                src="/Ar.-Dhirendra-Mishra-Secretary.png"
+                alt="Ar. Dhirendra Mishra, General Secretary"
+                fill
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                priority
+              />
+            </div>
+            <div className="text-center">
+              <h2 className="font-display text-[24px] md:text-[32px] text-charcoal uppercase tracking-wide mb-2 group-hover:text-[#B78B5A] transition-colors duration-300">
+                Ar. Dhirendra Mishra
+              </h2>
+              <p className="text-[#867C7D] text-[11px] md:text-[13px] font-bold tracking-[2px] uppercase">
+                General Secretary
+              </p>
+            </div>
+          </motion.div>
+
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
