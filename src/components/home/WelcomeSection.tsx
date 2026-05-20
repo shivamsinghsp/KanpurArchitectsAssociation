@@ -6,13 +6,13 @@ import { motion } from "framer-motion";
 
 export function WelcomeSection() {
   return (
-    <section className="bg-[#EDE8E3] py-16 px-6 md:px-12 flex justify-center w-full">
+    <section className="bg-[#F5F0EB] py-16 px-6 md:px-12 flex justify-center w-full">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="w-full max-w-[1400px] bg-white rounded-[24px] overflow-hidden flex flex-col md:flex-row items-center border border-[#867C7D]/10 shadow-2xl relative"
+        className="w-full max-w-[1400px] bg-white rounded-[24px] overflow-hidden flex flex-col md:flex-row items-center border border-[#867C7D]/10 shadow-[0_8px_40px_rgba(0,0,0,0.04)] relative"
       >
         {/* Left Side Content */}
         <div className="flex-1 p-10 md:p-20 z-10">
@@ -20,10 +20,10 @@ export function WelcomeSection() {
             About Kanpur Architects Association
           </p>
           
-          <h2 className="text-[#3D3638] font-['Bruno_Ace_SC',sans-serif] text-4xl md:text-5xl lg:text-6xl uppercase leading-[1.1] mb-2 tracking-wide">
+          <h2 className="text-charcoal font-display text-4xl md:text-5xl lg:text-6xl uppercase leading-[1.1] mb-2 tracking-wide">
             Discover Your Dream
           </h2>
-          <h2 className="text-[#A89292] font-['Bruno_Ace_SC',sans-serif] text-4xl md:text-5xl lg:text-6xl uppercase leading-[1.1] mb-8 italic tracking-wide">
+          <h2 className="text-[#A89292] font-display text-4xl md:text-5xl lg:text-6xl uppercase leading-[1.1] mb-8 italic tracking-wide">
             Architecture
           </h2>
           

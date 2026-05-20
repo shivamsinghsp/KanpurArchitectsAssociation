@@ -31,11 +31,11 @@ export function Footer() {
         {/* Large Architectural Sketch — Left / Behind Heading Only */}
         <div className="absolute left-0 top-0 w-[60%] md:w-[38%] h-full pointer-events-none z-[1]">
           <Image
-            src="/europeana-oNCJ0hCmXVw-unsplash.jpg"
+            src="/building.png"
             alt="Building Sketch Left"
             fill
             sizes="(max-width: 768px) 60vw, 38vw"
-            className="object-cover object-left-top opacity-[0.25] md:opacity-[0.20]"
+            className="object-cover object-left-top invert opacity-[0.15]"
           />
           {/* Fade out on the right edge so it doesn't bleed into links */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#F5F0EB]"></div>
@@ -45,11 +45,11 @@ export function Footer() {
         {/* Elegant Architectural Sketch — Top Right Corner */}
         <div className="absolute right-0 top-0 w-[200px] h-[200px] md:w-[320px] md:h-[320px] pointer-events-none z-[1]" style={{ transform: 'translate(5%, -5%)' }}>
           <Image
-            src="/footer-bg.png"
+            src="/building.png"
             alt="Building Sketch Right"
             fill
             sizes="(max-width: 768px) 200px, 320px"
-            className="object-contain object-right-top opacity-[0.10] md:opacity-[0.15]"
+            className="object-contain object-right-top invert opacity-[0.15]"
           />
         </div>
 
@@ -57,10 +57,10 @@ export function Footer() {
 
           {/* Top Section */}
           <div className="mb-8">
-            <h2 className="font-['Bruno_Ace_SC',sans-serif] text-[28px] md:text-[36px] lg:text-[42px] leading-[1.1] text-[#3D3638] uppercase tracking-wide">
+            <h2 className="font-display text-[28px] md:text-[36px] lg:text-[42px] leading-[1.1] text-charcoal uppercase tracking-wide">
               Architecture
             </h2>
-            <h2 className="font-['Bruno_Ace_SC',sans-serif] text-[28px] md:text-[36px] lg:text-[42px] leading-[1.1] text-[#A89292] uppercase tracking-wide mb-3">
+            <h2 className="font-display text-[28px] md:text-[36px] lg:text-[42px] leading-[1.1] text-[#A89292] uppercase tracking-wide mb-3">
               <span className="italic">Design</span> Excellence
             </h2>
             <p className="text-[#7A7275] text-[12px] md:text-[13px] max-w-[480px] font-light leading-[1.6]">
@@ -75,7 +75,7 @@ export function Footer() {
 
             {/* Logo and Social */}
             <div className="md:col-span-4 pr-0 md:pr-6">
-              <h3 className="font-['Bruno_Ace_SC',sans-serif] text-[18px] text-[#3D3638] mb-4 tracking-wider">
+              <h3 className="font-display text-[18px] text-charcoal mb-4 tracking-wider">
                 KANPUR<span className="text-[#A89292]">.</span>ARCHITECTS
               </h3>
               <p className="text-[#7A7275] text-[12px] mb-6 max-w-[280px] font-light leading-[1.6]">
@@ -98,7 +98,7 @@ export function Footer() {
                 <ul className="space-y-3">
                   {['Find Architects', 'Events', 'Portfolio', 'Blog'].map(link => (
                     <li key={link}>
-                      <Link href="#" className="text-[#3D3638]/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">{link}</Link>
+                      <Link href="#" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">{link}</Link>
                     </li>
                   ))}
                 </ul>
@@ -109,7 +109,7 @@ export function Footer() {
                 <ul className="space-y-3">
                   {['Blog', 'Careers', 'Press', 'Partners'].map(link => (
                     <li key={link}>
-                      <Link href="#" className="text-[#3D3638]/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">{link}</Link>
+                      <Link href="#" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">{link}</Link>
                     </li>
                   ))}
                 </ul>
@@ -117,7 +117,7 @@ export function Footer() {
 
               <div className="col-span-2 md:col-span-1">
                 <h4 className="text-[#867C7D] text-[9px] font-bold tracking-[2px] uppercase mb-4">Contact</h4>
-                <ul className="space-y-3 text-[#3D3638]/80 text-[12px] font-medium">
+                <ul className="space-y-3 text-charcoal/80 text-[12px] font-medium">
                   <li>hello@kanpurarchitects.in</li>
                   <li>+91 512 XXX XXXX</li>
                   <li>Kanpur, UP 208001</li>

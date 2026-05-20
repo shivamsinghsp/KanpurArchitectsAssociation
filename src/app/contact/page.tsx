@@ -63,7 +63,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F0EB] text-[#3D3638] relative overflow-hidden flex flex-col pt-32 pb-24">
+    <div className="min-h-screen bg-[#F5F0EB] text-charcoal relative overflow-hidden flex flex-col pt-32 pb-24">
       {/* Background Subtle Grid */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.05] z-0" style={{
         backgroundImage: `
@@ -92,7 +92,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-['Bruno_Ace_SC',sans-serif] text-[36px] md:text-[52px] lg:text-[60px] leading-[1.1] uppercase tracking-wide mb-6"
+            className="font-display text-[36px] md:text-[52px] lg:text-[60px] leading-[1.1] uppercase tracking-wide mb-6"
           >
             {fullText.slice(0, Math.min(typedIndex, 11))}
             {typedIndex > 11 && (
@@ -121,7 +121,7 @@ export default function ContactPage() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="lg:col-span-5 space-y-6"
           >
-            <h3 className="font-['Bruno_Ace_SC',sans-serif] text-[18px] md:text-[20px] text-[#3D3638] uppercase tracking-wider mb-6">
+            <h3 className="font-display text-[18px] md:text-[20px] text-charcoal uppercase tracking-wider mb-6">
               Contact Information
             </h3>
 
@@ -138,7 +138,7 @@ export default function ContactPage() {
                     <info.icon size={18} />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-[14px] font-semibold text-[#3D3638]">{info.title}</h4>
+                    <h4 className="text-[14px] font-semibold text-charcoal">{info.title}</h4>
                     <p className="text-[12px] md:text-[13px] text-[#7A7275] font-light leading-[1.6]">{info.details}</p>
                     {info.subText && (
                       <p className="text-[11px] text-[#A89292] font-light flex items-center gap-1.5 mt-1">
@@ -153,7 +153,7 @@ export default function ContactPage() {
 
             {/* Quick architectural note badge */}
             <div className="p-6 rounded-[20px] bg-white border border-[#867C7D]/10 mt-8 relative overflow-hidden shadow-sm">
-              <div className="absolute right-0 bottom-0 opacity-[0.03] text-[120px] font-extrabold font-serif pointer-events-none transform translate-x-8 translate-y-8 select-none text-[#3D3638]">
+              <div className="absolute right-0 bottom-0 opacity-[0.03] text-[120px] font-extrabold font-serif pointer-events-none transform translate-x-8 translate-y-8 select-none text-charcoal">
                 KA
               </div>
               <h4 className="text-[#867C7D] text-[11px] font-bold tracking-[2px] uppercase mb-2">Architect Partner Directory</h4>
@@ -171,7 +171,7 @@ export default function ContactPage() {
             className="lg:col-span-7 bg-white border border-[#867C7D]/10 rounded-[24px] p-6 md:p-8 shadow-xl relative overflow-hidden"
           >
             <div className="relative z-10">
-              <h3 className="font-['Bruno_Ace_SC',sans-serif] text-[18px] md:text-[20px] text-[#3D3638] uppercase tracking-wider mb-6 flex items-center gap-2">
+              <h3 className="font-display text-[18px] md:text-[20px] text-charcoal uppercase tracking-wider mb-6 flex items-center gap-2">
                 <MessageSquare size={18} className="text-[#867C7D]" />
                 Send A Message
               </h3>
@@ -187,13 +187,13 @@ export default function ContactPage() {
                     <div className="w-[64px] h-[64px] rounded-full bg-[#867C7D]/10 border border-[#867C7D]/30 flex items-center justify-center text-[#867C7D] mb-6">
                       <CheckCircle size={32} />
                     </div>
-                    <h4 className="text-[18px] font-bold text-[#3D3638] mb-2">Message Sent Successfully!</h4>
+                    <h4 className="text-[18px] font-bold text-charcoal mb-2">Message Sent Successfully!</h4>
                     <p className="text-[13px] text-[#7A7275] max-w-sm font-light leading-[1.6]">
                       Thank you for contacting Kanpur Architects. We have received your inquiry and our team will get back to you shortly.
                     </p>
                     <button
                       onClick={() => setStatus("idle")}
-                      className="mt-8 px-6 py-2.5 rounded-lg border border-[#867C7D]/20 text-[11px] font-bold tracking-[1.5px] uppercase text-[#3D3638] hover:bg-[#F5F0EB] transition-all"
+                      className="mt-8 px-6 py-2.5 rounded-lg border border-[#867C7D]/20 text-[11px] font-bold tracking-[1.5px] uppercase text-charcoal hover:bg-[#F5F0EB] transition-all"
                     >
                       Send Another Message
                     </button>
@@ -213,7 +213,7 @@ export default function ContactPage() {
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-[#3D3638] focus:border-[#867C7D] focus:outline-none transition-colors placeholder:text-[#A89292]"
+                          className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-charcoal focus:border-[#867C7D] focus:outline-none transition-colors placeholder:text-[#A89292]"
                           placeholder="e.g. Rahul Sharma"
                         />
                       </div>
@@ -224,7 +224,7 @@ export default function ContactPage() {
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-[#3D3638] focus:border-[#867C7D] focus:outline-none transition-colors placeholder:text-[#A89292]"
+                          className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-charcoal focus:border-[#867C7D] focus:outline-none transition-colors placeholder:text-[#A89292]"
                           placeholder="e.g. rahul@example.com"
                         />
                       </div>
@@ -237,7 +237,7 @@ export default function ContactPage() {
                         required
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-[#3D3638] focus:border-[#867C7D] focus:outline-none transition-colors placeholder:text-[#A89292]"
+                        className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-charcoal focus:border-[#867C7D] focus:outline-none transition-colors placeholder:text-[#A89292]"
                         placeholder="e.g. Project Consultation"
                       />
                     </div>
@@ -249,7 +249,7 @@ export default function ContactPage() {
                         rows={5}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-[#3D3638] focus:border-[#867C7D] focus:outline-none transition-colors resize-none placeholder:text-[#A89292]"
+                        className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-charcoal focus:border-[#867C7D] focus:outline-none transition-colors resize-none placeholder:text-[#A89292]"
                         placeholder="Please describe your requirements, timeline, or query here..."
                       ></textarea>
                     </div>

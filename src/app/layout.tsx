@@ -1,25 +1,24 @@
 import type { Metadata } from 'next';
-import { Poppins, Bruno_Ace_SC, Cormorant_Garamond } from 'next/font/google';
+import { Inter, Libre_Baskerville, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 
-const poppins = Poppins({
-  variable: '--font-poppins',
+const inter = Inter({
+  variable: '--font-sans',
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
 });
 
-const brunoAce = Bruno_Ace_SC({
-  variable: '--font-bruno',
+const libreBaskerville = Libre_Baskerville({
+  variable: '--font-serif',
   subsets: ['latin'],
-  weight: ['400'],
+  weight: ['400', '700'],
 });
 
 const cormorant = Cormorant_Garamond({
-  variable: '--font-cormorant',
+  variable: '--font-display',
   subsets: ['latin'],
-  weight: ['300', '400', '600'],
+  weight: ['300', '400', '500', '600', '700'],
   style: ['normal', 'italic'],
 });
 
@@ -34,9 +33,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${poppins.variable} ${brunoAce.variable} ${cormorant.variable} antialiased bg-ivory text-charcoal min-h-screen flex flex-col`}
+        suppressHydrationWarning
+        className={`${inter.variable} ${libreBaskerville.variable} ${cormorant.variable} antialiased bg-ivory text-charcoal min-h-screen flex flex-col font-sans`}
       >
         <Header />
         <main className="flex-grow">

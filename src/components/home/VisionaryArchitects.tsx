@@ -65,12 +65,12 @@ export function VisionaryArchitects() {
             <p className="text-[#B78B5A] text-[10px] md:text-[11px] font-bold tracking-[2px] uppercase mb-3">
               Featured Talent
             </p>
-            <h2 className="text-[#111111] font-['Bruno_Ace_SC',sans-serif] text-4xl md:text-5xl lg:text-[56px] uppercase leading-[1.1] tracking-wide flex flex-col md:flex-row gap-0 md:gap-4">
+            <h2 className="text-charcoal font-display text-4xl md:text-5xl lg:text-[56px] uppercase leading-[1.1] tracking-wide flex flex-col md:flex-row gap-0 md:gap-4">
               <span>Visionary</span>
               <span className="text-[#B78B5A] italic">Architects</span>
             </h2>
           </div>
-          <Link href="/architects" className="border border-black/10 rounded-[50px] px-8 py-[10px] text-[10px] font-bold tracking-[1.5px] uppercase text-[#111111] hover:bg-white transition-colors duration-200">
+          <Link href="/architects" className="border border-black/10 rounded-[50px] px-8 py-[10px] text-[10px] font-bold tracking-[1.5px] uppercase text-charcoal hover:bg-white transition-colors duration-200">
             View All &rarr;
           </Link>
         </div>
@@ -89,12 +89,12 @@ export function VisionaryArchitects() {
               {/* Content area */}
               <div className="p-8 pt-10 relative flex flex-col flex-grow bg-white">
                 {/* Avatar overlapping cover */}
-                <div className={`absolute -top-[24px] left-8 w-[48px] h-[48px] rounded-full ${architect.avatarColor} border-[3px] border-white flex items-center justify-center text-white font-['Bruno_Ace_SC',sans-serif] text-sm z-10 shadow-sm`}>
+                <div className={`absolute -top-[24px] left-8 w-[48px] h-[48px] rounded-full ${architect.avatarColor} border-[3px] border-white flex items-center justify-center text-white font-display text-sm z-10 shadow-sm`}>
                   {architect.initials}
                 </div>
 
                 <div className="mb-4">
-                  <h3 className="text-[#111111] font-['Bruno_Ace_SC',sans-serif] text-[20px] tracking-wide mb-[2px] uppercase">
+                  <h3 className="text-charcoal font-display text-[20px] tracking-wide mb-[2px] uppercase">
                     {architect.name}
                   </h3>
                   <p className="text-[#B78B5A] text-[9px] tracking-[1.5px] uppercase font-bold">
@@ -114,17 +114,17 @@ export function VisionaryArchitects() {
                 {/* Stats */}
                 <div className="flex justify-between items-center mb-8 border-t border-[rgba(0,0,0,0.04)] pt-6 mt-auto">
                   <div className="flex flex-col">
-                    <span className="text-[#111111] text-[13px] font-bold flex items-center gap-[2px]">
+                    <span className="text-charcoal text-[13px] font-bold flex items-center gap-[2px]">
                       {architect.rating} <span className="text-[10px]">★</span>
                     </span>
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Rating</span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <span className="text-[#111111] text-[13px] font-bold">{architect.experience} Yrs</span>
+                    <span className="text-charcoal text-[13px] font-bold">{architect.experience} Yrs</span>
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Experience</span>
                   </div>
                   <div className="flex flex-col items-end">
-                    <span className="text-[#111111] text-[13px] font-bold">{architect.projects}</span>
+                    <span className="text-charcoal text-[13px] font-bold">{architect.projects}</span>
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Projects</span>
                   </div>
                 </div>

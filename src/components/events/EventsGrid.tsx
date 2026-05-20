@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, Clock, User, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface EventCard {
@@ -170,28 +171,28 @@ export function EventsCalendar({ standalone = false }: { standalone?: boolean })
     <div className="w-full">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
         <div className="flex items-center gap-3">
-          <button onClick={prevMonth} className="w-8 h-8 rounded-lg border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-[#3D3638] hover:border-[#867C7D]/40 transition-colors bg-white">
+          <button onClick={prevMonth} className="w-8 h-8 rounded-lg border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-charcoal hover:border-[#867C7D]/40 transition-colors bg-white">
             <ChevronLeft size={16} />
           </button>
-          <span className="font-['Bruno_Ace_SC',sans-serif] text-[18px] md:text-[22px] text-[#3D3638] tracking-wide min-w-[140px] text-center uppercase">
+          <span className="font-display text-[18px] md:text-[22px] text-charcoal tracking-wide min-w-[140px] text-center uppercase">
             {monthNames[currentMonth]}
           </span>
-          <button onClick={nextMonth} className="w-8 h-8 rounded-lg border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-[#3D3638] hover:border-[#867C7D]/40 transition-colors bg-white">
+          <button onClick={nextMonth} className="w-8 h-8 rounded-lg border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-charcoal hover:border-[#867C7D]/40 transition-colors bg-white">
             <ChevronRight size={16} />
           </button>
 
           <div className="flex items-center gap-1 ml-4">
-            <button onClick={prevYear} className="w-6 h-6 rounded border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-[#3D3638] transition-colors bg-white">
+            <button onClick={prevYear} className="w-6 h-6 rounded border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-charcoal transition-colors bg-white">
               <ChevronLeft size={12} />
             </button>
-            <span className="text-[#3D3638] text-[14px] font-medium mx-1 min-w-[50px] text-center">{currentYear}</span>
-            <button onClick={nextYear} className="w-6 h-6 rounded border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-[#3D3638] transition-colors bg-white">
+            <span className="text-charcoal text-[14px] font-medium mx-1 min-w-[50px] text-center">{currentYear}</span>
+            <button onClick={nextYear} className="w-6 h-6 rounded border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-charcoal transition-colors bg-white">
               <ChevronRight size={12} />
             </button>
           </div>
         </div>
 
-        <button onClick={goToday} className="px-5 py-2 rounded-lg border border-[#867C7D]/20 bg-white text-[#3D3638] text-[11px] font-bold tracking-[1.5px] uppercase hover:bg-[#F5F0EB] transition-colors">
+        <button onClick={goToday} className="px-5 py-2 rounded-lg border border-[#867C7D]/20 bg-white text-charcoal text-[11px] font-bold tracking-[1.5px] uppercase hover:bg-[#F5F0EB] transition-colors">
           Today
         </button>
       </div>
@@ -221,7 +222,7 @@ export function EventsCalendar({ standalone = false }: { standalone?: boolean })
                   ? "text-[#A89292]"
                   : isToday
                     ? "text-[#867C7D] font-bold bg-[#F5F0EB] w-6 h-6 rounded-full flex items-center justify-center -ml-1 -mt-1"
-                    : "text-[#3D3638]"
+                    : "text-charcoal"
               }`}>
                 {cell.day}
               </span>
@@ -230,7 +231,7 @@ export function EventsCalendar({ standalone = false }: { standalone?: boolean })
                 {dayEvents.map((ev, i) => (
                   <Link href={`/events/${ev.slug}`} key={i}>
                     <div className="bg-[#867C7D]/10 border border-[#867C7D]/20 rounded px-1.5 py-[2px] cursor-pointer hover:bg-[#867C7D]/20 transition-colors">
-                      <span className="text-[#3D3638] text-[8px] md:text-[9px] font-medium leading-tight line-clamp-1 block">
+                      <span className="text-charcoal text-[8px] md:text-[9px] font-medium leading-tight line-clamp-1 block">
                         {ev.title}
                       </span>
                     </div>
@@ -249,7 +250,7 @@ export function EventsCalendar({ standalone = false }: { standalone?: boolean })
       <section className="bg-[#F5F0EB] py-16 md:py-20 px-6 md:px-12 w-full">
         <div className="max-w-[1200px] mx-auto">
           <div className="mb-12">
-            <h2 className="text-[#3D3638] font-['Bruno_Ace_SC',sans-serif] text-3xl md:text-4xl uppercase tracking-wide">
+            <h2 className="text-charcoal font-display text-3xl md:text-4xl uppercase tracking-wide">
               Events Calendar
             </h2>
             <p className="text-[#7A7275] text-sm mt-2">Discover upcoming architectural events and workshops in Kanpur.</p>
@@ -281,8 +282,8 @@ export function EventsGrid() {
               onClick={() => setActiveTab(tab)}
               className={`text-[12px] md:text-[14px] font-medium tracking-wide pb-2 transition-all relative whitespace-nowrap ${
                 activeTab === tab
-                  ? "text-[#3D3638] border-b-2 border-[#867C7D]"
-                  : "text-[#7A7275] hover:text-[#3D3638]"
+                  ? "text-charcoal border-b-2 border-[#867C7D]"
+                  : "text-[#7A7275] hover:text-charcoal"
               }`}
             >
               {tab}
@@ -298,25 +299,33 @@ export function EventsGrid() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {currentEvents.map((event) => (
               <Link href={`/events/${event.slug}`} key={event.slug} className="block group">
-                <div className="bg-white rounded-[20px] overflow-hidden border border-[#867C7D]/10 hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+                <div className="bg-white rounded-[20px] overflow-hidden border border-[#867C7D]/10 hover:shadow-[0_12px_40px_rgba(0,0,0,0.06)] transition-all duration-300 flex flex-col h-full">
 
                   {/* Cover Area */}
-                  <div className={`relative h-[180px] bg-gradient-to-br ${event.gradient} border-b border-[#867C7D]/5 flex items-end p-5`}>
+                  <div className={`relative h-[180px] bg-gradient-to-br ${event.gradient} border-b border-[#867C7D]/5 flex items-end p-5 overflow-hidden`}>
+                    <Image 
+                      src="/modern-luxury-house.png" 
+                      alt="Event Placeholder" 
+                      fill 
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent z-0"></div>
                     {/* Category Badge */}
-                    <span className={`absolute top-4 left-4 text-[8px] font-bold tracking-[1.5px] uppercase px-3 py-[5px] rounded-[4px] border bg-white shadow-sm ${categoryColors[event.category]}`}>
+                    <span className={`absolute z-10 top-4 left-4 text-[8px] font-bold tracking-[1.5px] uppercase px-3 py-[5px] rounded-[4px] border bg-white shadow-sm ${categoryColors[event.category]}`}>
                       {event.category}
                     </span>
 
                     {/* Date Badge */}
-                    <div className="absolute top-4 right-4 w-[48px] h-[48px] bg-white border border-[#867C7D]/10 rounded-[10px] flex flex-col items-center justify-center shadow-sm">
-                      <span className="text-[#3D3638] text-[16px] font-extrabold leading-none">{event.day}</span>
+                    <div className="absolute z-10 top-4 right-4 w-[48px] h-[48px] bg-white border border-[#867C7D]/10 rounded-[10px] flex flex-col items-center justify-center shadow-sm">
+                      <span className="text-charcoal text-[16px] font-extrabold leading-none">{event.day}</span>
                       <span className="text-[#867C7D] text-[8px] font-bold uppercase tracking-wide">{event.month}</span>
                     </div>
                   </div>
 
                   {/* Content */}
                   <div className="p-5 flex flex-col flex-grow">
-                    <h3 className="font-['Bruno_Ace_SC',sans-serif] text-[16px] md:text-[17px] text-[#3D3638] uppercase tracking-wide leading-[1.3] mb-4 group-hover:text-[#867C7D] transition-colors">
+                    <h3 className="font-display text-[16px] md:text-[17px] text-charcoal uppercase tracking-wide leading-[1.3] mb-4 group-hover:text-[#867C7D] transition-colors">
                       {event.title}
                     </h3>
 
@@ -336,7 +345,7 @@ export function EventsGrid() {
                     </div>
 
                     {/* Register Button */}
-                    <div className="w-full bg-[#F5F0EB] rounded-[8px] py-[10px] text-[10px] font-bold tracking-[1.5px] uppercase text-[#3D3638] text-center group-hover:bg-[#867C7D] group-hover:text-white transition-all duration-300 mt-auto">
+                    <div className="w-full bg-[#F5F0EB] rounded-[8px] py-[10px] text-[10px] font-bold tracking-[1.5px] uppercase text-charcoal text-center group-hover:bg-[#867C7D] group-hover:text-white transition-all duration-300 mt-auto">
                       Register Now &rarr;
                     </div>
                   </div>
