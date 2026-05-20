@@ -6,43 +6,59 @@ import { motion } from "framer-motion";
 
 export function WelcomeSection() {
   return (
-    <section className="bg-[#F5F0EB] py-16 px-6 md:px-12 flex justify-center w-full">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
+    <section className="bg-ivory py-24 w-full">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="w-full max-w-[1400px] bg-white rounded-[24px] overflow-hidden flex flex-col md:flex-row items-center border border-[#867C7D]/10 shadow-[0_8px_40px_rgba(0,0,0,0.04)] relative"
+        className="w-full max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16"
       >
-        {/* Left Side Content */}
-        <div className="flex-1 p-10 md:p-20 z-10">
-          <p className="text-[#867C7D] text-[11px] md:text-[13px] font-semibold tracking-[2px] uppercase mb-6">
-            About Kanpur Architects Association
-          </p>
-          
-          <h2 className="text-charcoal font-display text-4xl md:text-5xl lg:text-6xl uppercase leading-[1.1] mb-2 tracking-wide">
-            Discover Your Dream
-          </h2>
-          <h2 className="text-[#A89292] font-display text-4xl md:text-5xl lg:text-6xl uppercase leading-[1.1] mb-8 italic tracking-wide">
-            Architecture
-          </h2>
-          
-          <p className="text-[#7A7275] text-[15px] md:text-[17px] leading-[1.8] max-w-[500px] font-light">
-            We connect you with Kanpur's finest architects, studios, and design experts. Whether you're planning a luxury home, commercial space, or sustainable project — find the perfect architect to bring your vision to life.
-          </p>
-        </div>
+        <div className="w-full bg-white rounded-[32px] overflow-hidden flex flex-col lg:flex-row border border-charcoal/10 shadow-[0_10px_50px_rgba(0,0,0,0.03)] relative">
+          {/* Left Side Content */}
+          <div className="flex-1 p-10 md:p-16 lg:p-20 z-10 flex flex-col justify-center">
+            <p className="text-[#B78B5A] text-[11px] md:text-[12px] font-bold tracking-[0.25em] uppercase mb-6">
+              About The Kanpur Architects Association
+            </p>
 
-        {/* Right Side Image */}
-        <div className="flex-1 relative w-full min-h-[400px] md:min-h-[600px] flex items-center justify-center p-8 md:p-0">
-          <div className="relative w-full max-w-[600px] aspect-square transform hover:scale-105 transition-transform duration-700 ease-in-out">
-            <Image
-              src="/modern-luxury-house.png"
-              alt="Modern Luxury 3D House Model"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-contain filter drop-shadow-2xl"
-              priority
-            />
+
+
+            <div className="text-[#867C7D] text-[15px] md:text-[16px] leading-[1.8] font-light max-w-[600px] space-y-6">
+              <p>
+                The Kanpur Architects Association, established in 1984, is a distinguished professional body dedicated to the growth and advancement of architecture and urban development in Kanpur. Founded with the vision of bringing architects and design professionals onto a common platform, the association has consistently worked towards promoting architectural excellence, ethical practices, and sustainable development in the region.
+              </p>
+              <p>
+                Over the years, the association has played an important role in encouraging professional collaboration, organizing seminars and design discussions, and supporting initiatives that preserve Kanpur’s architectural identity while embracing modern development. Through its active community of professionals, the Kanpur Architects Association continues to inspire innovation, knowledge-sharing, and responsible architectural practices for a better urban future.
+              </p>
+            </div>
+
+            {/* Stats / Mini Cards */}
+            {/* <div className="grid grid-cols-2 gap-6 mt-12 pt-10 border-t border-charcoal/10">
+              <div>
+                <p className="font-display text-[32px] text-charcoal mb-1">150+</p>
+                <p className="text-[#867C7D] text-[11px] font-bold tracking-[0.1em] uppercase">Registered Members</p>
+              </div>
+              <div>
+                <p className="font-display text-[32px] text-charcoal mb-1">25+</p>
+                <p className="text-[#867C7D] text-[11px] font-bold tracking-[0.1em] uppercase">Years of Excellence</p>
+              </div>
+            </div> */}
+          </div>
+
+          {/* Right Side Image */}
+          <div className="flex-1 relative w-full min-h-[400px] lg:min-h-full flex items-center justify-center p-6 md:p-8 bg-[#F5F0EB]">
+            <div className="relative w-full h-full min-h-[400px] lg:min-h-[500px] rounded-[24px] overflow-hidden transform hover:scale-[1.02] transition-transform duration-700 ease-in-out shadow-xl border border-charcoal/5">
+              <Image
+                src="/modern-luxury-house.png"
+                alt="Modern Architectural Design"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+                priority
+              />
+              {/* Elegant overlay to integrate the image better with the premium feel */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10 mix-blend-multiply"></div>
+            </div>
           </div>
         </div>
       </motion.div>
