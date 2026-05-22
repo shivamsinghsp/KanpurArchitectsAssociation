@@ -1,63 +1,22 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
+import { connectToDatabase } from '@/lib/db';
+import Architect from '@/models/Architect';
 
-interface Architect {
-  id: string;
-  name: string;
-  studio: string;
-  tags: string[];
-  rating: number;
-  experience: number;
-  projects: number;
-  initials: string;
-  avatarColor: string;
-  coverGradient: string;
-}
+export const dynamic = 'force-dynamic';
 
-const architects: Architect[] = [
-  {
-    id: "rajiv-varma",
-    name: "Rajiv Varma",
-    studio: "VARMA DESIGN STUDIO",
-    tags: ["Residential", "Luxury"],
-    rating: 4.9,
-    experience: 18,
-    projects: 62,
-    initials: "RV",
-    avatarColor: "bg-[#8C6D46]", // bronze-ish
-    coverGradient: "bg-[#25201A]", // dark brown
-  },
-  {
-    id: "priya-khandelwal",
-    name: "Priya Khandelwal",
-    studio: "GREEN ARC STUDIO",
-    tags: ["Sustainable", "Urban"],
-    rating: 4.8,
-    experience: 12,
-    projects: 41,
-    initials: "PK",
-    avatarColor: "bg-[#2C4A3B]", // dark green
-    coverGradient: "bg-[#1E2521]", // dark slate green
-  },
-  {
-    id: "ankit-sharma",
-    name: "Ankit Sharma",
-    studio: "AS ARCHITECTURE",
-    tags: ["Commercial", "Interior"],
-    rating: 4.7,
-    experience: 9,
-    projects: 28,
-    initials: "AS",
-    avatarColor: "bg-[#433152]", // purple
-    coverGradient: "bg-[#1F1B24]", // dark purple-black
-  }
-];
+export async function VisionaryArchitects() {
+  await connectToDatabase();
+  const rawArchitects = await Architect.find({}).sort({ createdAt: -1 }).limit(6).lean();
+  
+  const architects = rawArchitects.map(doc => {
+    const arch = { ...doc } as any;
+    arch.id = arch._id.toString();
+    return arch;
+  });
 
-export function VisionaryArchitects() {
   return (
-    <section className="bg-[#F5F3EE] py-24 px-6 md:px-12 w-full">
+    <section id="visionaries" className="bg-[#F5F3EE] py-24 px-6 md:px-12 w-full">
       <div className="max-w-[1200px] mx-auto">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
@@ -70,7 +29,7 @@ export function VisionaryArchitects() {
               <span className="text-[#B78B5A] italic">Architects</span>
             </h2>
           </div>
-          <Link href="/architects" className="border border-black/10 rounded-[50px] px-8 py-[10px] text-[10px] font-bold tracking-[1.5px] uppercase text-charcoal hover:bg-white transition-colors duration-200">
+          <Link href="/membership" className="border border-black/10 rounded-[50px] px-8 py-[10px] text-[10px] font-bold tracking-[1.5px] uppercase text-charcoal hover:bg-white transition-colors duration-200">
             View All &rarr;
           </Link>
         </div>
@@ -81,15 +40,21 @@ export function VisionaryArchitects() {
             <div key={architect.id} className="bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col border border-black/5">
               
               {/* Cover Image Placeholder matching the abstract style */}
-              <div className={`h-[220px] w-full relative ${architect.coverGradient} flex items-center justify-center overflow-hidden`}>
-                 <div className="absolute w-[40%] h-[60%] bg-black/20 bottom-0 left-[20%]"></div>
-                 <div className="absolute w-[30%] h-[100%] bg-black/10 right-[15%]"></div>
+              <div className={`h-[220px] w-full relative ${architect.coverGradient || 'bg-charcoal'} flex items-center justify-center overflow-hidden`}>
+                 {architect.image ? (
+                   <img src={architect.image} alt={architect.name} className="w-full h-full object-cover object-top" />
+                 ) : (
+                   <>
+                     <div className="absolute w-[40%] h-[60%] bg-black/20 bottom-0 left-[20%]"></div>
+                     <div className="absolute w-[30%] h-[100%] bg-black/10 right-[15%]"></div>
+                   </>
+                 )}
               </div>
 
               {/* Content area */}
               <div className="p-8 pt-10 relative flex flex-col flex-grow bg-white">
                 {/* Avatar overlapping cover */}
-                <div className={`absolute -top-[24px] left-8 w-[48px] h-[48px] rounded-full ${architect.avatarColor} border-[3px] border-white flex items-center justify-center text-white font-display text-sm z-10 shadow-sm`}>
+                <div className={`absolute -top-[24px] left-8 w-[48px] h-[48px] rounded-full ${architect.avatarColor || 'bg-charcoal'} border-[3px] border-white flex items-center justify-center text-white font-display text-sm z-10 shadow-sm`}>
                   {architect.initials}
                 </div>
 
@@ -104,27 +69,21 @@ export function VisionaryArchitects() {
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-8">
-                  {architect.tags.map(tag => (
+                  {architect.tags?.filter((t: string) => t.trim() !== "").map((tag: string) => (
                     <span key={tag} className="border border-[rgba(0,0,0,0.1)] text-[#888888] rounded-[50px] px-[14px] py-[4px] text-[9px] font-medium tracking-[0.5px]">
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                {/* Stats */}
-                <div className="flex justify-between items-center mb-8 border-t border-[rgba(0,0,0,0.04)] pt-6 mt-auto">
-                  <div className="flex flex-col">
-                    <span className="text-charcoal text-[13px] font-bold flex items-center gap-[2px]">
-                      {architect.rating} <span className="text-[10px]">★</span>
-                    </span>
-                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Rating</span>
-                  </div>
+                {/* Stats (Rating Removed, Centered Exp and Projects) */}
+                <div className="flex justify-around items-center mb-8 border-t border-[rgba(0,0,0,0.04)] pt-6 mt-auto">
                   <div className="flex flex-col items-center">
-                    <span className="text-charcoal text-[13px] font-bold">{architect.experience} Yrs</span>
+                    <span className="text-charcoal text-[13px] font-bold">{architect.experience || 0} Yrs</span>
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Experience</span>
                   </div>
-                  <div className="flex flex-col items-end">
-                    <span className="text-charcoal text-[13px] font-bold">{architect.projects}</span>
+                  <div className="flex flex-col items-center">
+                    <span className="text-charcoal text-[13px] font-bold">{architect.projects || 0}</span>
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Projects</span>
                   </div>
                 </div>
@@ -136,6 +95,12 @@ export function VisionaryArchitects() {
               </div>
             </div>
           ))}
+
+          {architects.length === 0 && (
+            <div className="col-span-1 md:col-span-2 lg:col-span-3 text-center py-20 text-[#867C7D]">
+              <p>No verified architects have been added to the directory yet.</p>
+            </div>
+          )}
         </div>
       </div>
     </section>

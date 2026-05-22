@@ -1,11 +1,22 @@
-"use client";
-
 import React from 'react';
 import Image from 'next/image';
-import { BrandSlider } from '@/components/home/BrandSlider';
+import { AdBanner } from '@/components/home/AdBanner';
 import { EventsGrid } from '@/components/events/EventsGrid';
+import { connectToDatabase } from '@/lib/db';
+import Event from '@/models/Event';
+import { getActiveAdsForPage } from '@/app/actions/adActions';
 
-export default function EventsPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function EventsPage() {
+  await connectToDatabase();
+  const dbEvents = await Event.find().sort({ date: 1 }).lean();
+  
+  // Serialize Mongoose docs for Client Component
+  const serializedEvents = JSON.parse(JSON.stringify(dbEvents));
+  
+  const ads = await getActiveAdsForPage('events');
+
   return (
     <>
       {/* Hero Section — Full-screen light layout */}
@@ -47,11 +58,11 @@ export default function EventsPage() {
         </div>
       </div>
 
-      {/* Brand Slider */}
-      <BrandSlider />
+      {/* Ad Banner */}
+      <AdBanner ads={ads} />
 
       {/* Events Grid Section */}
-      <EventsGrid />
+      <EventsGrid events={serializedEvents} />
     </>
   );
 }

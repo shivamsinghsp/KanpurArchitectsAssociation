@@ -9,7 +9,7 @@ const leaders = [
   {
     name: "Ar. Anil Kumar Verma",
     designation: "President",
-    image: "/Anil%20Kumar%20Verma.jpg.jpeg",
+    image: "/Anil Kumar Verma.jpg.jpeg",
     quote:
       "Architecture is not just about building structures; it's about shaping the future of our communities and preserving the cultural essence of our city.",
     href: "/president",
@@ -17,7 +17,7 @@ const leaders = [
   {
     name: "Ar. Dhirendra K. Mishra",
     designation: "General Secretary",
-    image: "/Dhirendra%20Kumar%20Mishra.jpg.jpeg",
+    image: "/Dhirendra Kumar Mishra.jpg.jpeg",
     quote:
       "Fostering collaboration among architects is key to driving innovation. Together, we build a legacy of excellence for generations.",
     href: "/general-secretary",
@@ -26,7 +26,7 @@ const leaders = [
 
 export function LeadershipShowcase() {
   return (
-    <section className="bg-ivory py-12 md:py-16 w-full">
+    <section id="leadership" className="bg-ivory py-12 md:py-16 w-full">
       <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 lg:px-16">
 
         {/* Section Header */}
@@ -58,10 +58,11 @@ export function LeadershipShowcase() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: index * 0.15 }}
-              className="group h-full"
+              className="h-full"
             >
-              <div className="bg-white rounded-[24px] border border-charcoal/[0.06] shadow-[0_8px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_60px_rgba(0,0,0,0.08)] transition-all duration-500 flex flex-col h-full p-7 md:p-8 lg:p-10">
-                
+              <Link href={leader.href} prefetch={false} className="group block h-full">
+                <div className="bg-white rounded-[24px] border border-charcoal/[0.06] shadow-[0_8px_40px_rgba(0,0,0,0.04)] group-hover:shadow-[0_16px_60px_rgba(0,0,0,0.08)] transition-all duration-500 flex flex-col h-full p-7 md:p-8 lg:p-10">
+                  
                 {/* Header: Image + Name + Designation */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 mb-8">
                   <div className="relative w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden shadow-sm shrink-0 border-4 border-[#F5F0EB] group-hover:border-[#B78B5A]/20 transition-colors duration-500">
@@ -93,15 +94,15 @@ export function LeadershipShowcase() {
 
                 {/* Read Bio Link */}
                 <div className="mt-auto pt-4 border-t border-charcoal/5">
-                  <Link
-                    href={leader.href}
-                    className="inline-flex items-center gap-3 text-charcoal text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase group/link hover:text-[#B78B5A] transition-colors duration-300"
+                  <span
+                    className="inline-flex items-center gap-3 text-charcoal text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase group-hover:text-[#B78B5A] transition-colors duration-300"
                   >
                     Read Biography
-                    <span className="w-8 h-[1px] bg-[#B78B5A] block transition-all duration-300 group-hover/link:w-12"></span>
-                  </Link>
+                    <span className="w-8 h-[1px] bg-[#B78B5A] block transition-all duration-300 group-hover:w-12"></span>
+                  </span>
                 </div>
               </div>
+              </Link>
             </motion.div>
           ))}
         </div>

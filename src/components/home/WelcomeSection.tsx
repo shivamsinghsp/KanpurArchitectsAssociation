@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 export function WelcomeSection() {
   return (
-    <section className="bg-ivory py-24 w-full">
+    <section id="about-us" className="bg-ivory py-24 w-full">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}

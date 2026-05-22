@@ -44,7 +44,6 @@ export function ArchitectForm() {
   });
 
   function onSubmit(data: ArchitectFormValues) {
-    console.log("Submitting:", data);
     // TODO: Send to API
   }
 

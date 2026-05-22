@@ -53,7 +53,7 @@ export function HeroSection() {
         >
           <Image
             src="/Logo.png"
-            alt="Kanpur Architects Logo"
+            alt="Kanpur Architects Association Logo"
             fill
             sizes="(max-width: 768px) 200px, (max-width: 1024px) 280px, 320px"
             className="object-contain"
