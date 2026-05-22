@@ -47,8 +47,8 @@ export async function proxy(request: NextRequest) {
     const sessionToken = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
     
     if (!sessionToken) {
-      // Redirect to Google login if not authenticated
-      const signInUrl = new URL('/api/auth/signin/google', request.url);
+      // Redirect to custom login page if not authenticated
+      const signInUrl = new URL('/login', request.url);
       signInUrl.searchParams.set('callbackUrl', request.url);
       return NextResponse.redirect(signInUrl);
     }
