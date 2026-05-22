@@ -42,23 +42,10 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // Protect /membership and /events routes using NextAuth
-  if (path.startsWith('/membership') || path.startsWith('/events')) {
-    // In Edge middleware, getToken can sometimes fail to read the NextAuth cookie if NEXTAUTH_URL or secret is mismatched.
-    // A robust fallback is to check if the session cookie simply exists.
-    const hasSession = request.cookies.has('next-auth.session-token') || request.cookies.has('__Secure-next-auth.session-token');
-    
-    if (!hasSession) {
-      // Redirect to custom login page if not authenticated
-      const signInUrl = new URL('/login', request.url);
-      signInUrl.searchParams.set('callbackUrl', request.url);
-      return NextResponse.redirect(signInUrl);
-    }
-  }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/membership/:path*', '/events/:path*'],
-};
+  matcher: ['/admin/:path*'],
+}; // Trigger hot reload
