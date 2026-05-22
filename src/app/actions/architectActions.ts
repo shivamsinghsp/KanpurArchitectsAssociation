@@ -1,0 +1,142 @@
+"use server";
+
+import { connectToDatabase } from "@/lib/db";
+import Architect from "@/models/Architect";
+import { uploadImageToCloudinary, deleteImageFromCloudinary } from "@/lib/cloudinary";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { verifyAuth } from "@/lib/auth";
+
+function getInitials(name: string) {
+  return name
+    .replace(/^Ar\.\s*/i, "") // Remove 'Ar.' prefix if present
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .substring(0, 2)
+    .toUpperCase();
+}
+
+function getRandomColor() {
+  const colors = [
+    "bg-[#867C7D]", "bg-[#A89292]", "bg-[#C4A484]", 
+    "bg-[#B78B5A]", "bg-[#5A6B5D]", "bg-[#4A5D6A]"
+  ];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function getRandomGradient() {
+  const gradients = [
+    "from-[#F5F0EB] to-[#FFFFFF]",
+    "from-[#EDE8E3] to-[#F5F0EB]",
+    "from-[#F5F0EB] to-[#F9F6F3]"
+  ];
+  return gradients[Math.floor(Math.random() * gradients.length)];
+}
+
+export async function createArchitect(formData: FormData) {
+  await verifyAuth();
+  await connectToDatabase();
+
+  const name = formData.get("name") as string;
+  const studio = formData.get("studio") as string;
+  const email = formData.get("email") as string;
+  const phone = formData.get("phone") as string;
+  const coaRegistration = formData.get("coaRegistration") as string;
+  const officeLocation = formData.get("officeLocation") as string;
+  const quote = formData.get("quote") as string;
+  const experience = parseInt(formData.get("experience") as string) || 0;
+  const projects = parseInt(formData.get("projects") as string) || 0;
+  const tagsRaw = formData.getAll("tags") as string[];
+  const tags = tagsRaw
+    .flatMap(t => t.split(","))
+    .map(t => t.trim())
+    .filter(t => t !== "");
+  const role = formData.get("role") as string || "Member";
+
+  // Handle Image Upload
+  const imageFile = formData.get("image") as File;
+  let imageUrl = "";
+
+  if (imageFile && imageFile.size > 0) {
+    const arrayBuffer = await imageFile.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    imageUrl = await uploadImageToCloudinary(buffer, "architects");
+  }
+
+  await Architect.create({
+    name,
+    studio,
+    email,
+    phone,
+    coaRegistration,
+    officeLocation,
+    quote,
+    experience,
+    projects,
+    tags,
+    role,
+    image: imageUrl,
+    initials: getInitials(name),
+    avatarColor: getRandomColor(),
+    coverGradient: getRandomGradient(),
+  });
+
+  revalidatePath("/");
+  revalidatePath("/admin");
+  revalidatePath("/membership");
+  redirect("/admin/architects");
+}
+
+export async function updateArchitect(id: string, formData: FormData) {
+  await verifyAuth();
+  await connectToDatabase();
+
+  const name = formData.get("name") as string;
+  const studio = formData.get("studio") as string;
+  const email = formData.get("email") as string;
+  const phone = formData.get("phone") as string;
+  const coaRegistration = formData.get("coaRegistration") as string;
+  const officeLocation = formData.get("officeLocation") as string;
+  const quote = formData.get("quote") as string;
+  const experience = parseInt(formData.get("experience") as string) || 0;
+  const projects = parseInt(formData.get("projects") as string) || 0;
+  const tagsRaw = formData.getAll("tags") as string[];
+  const tags = tagsRaw
+    .flatMap(t => t.split(","))
+    .map(t => t.trim())
+    .filter(t => t !== "");
+
+  // Handle Image Upload
+  const imageFile = formData.get("image") as File;
+  let updateData: any = {
+    name, studio, email, phone, coaRegistration, 
+    officeLocation, quote, experience, projects, tags
+  };
+
+  if (imageFile && imageFile.size > 0) {
+    const arrayBuffer = await imageFile.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    updateData.image = await uploadImageToCloudinary(buffer, "architects");
+  }
+
+  await Architect.findByIdAndUpdate(id, updateData);
+
+  revalidatePath("/");
+  revalidatePath("/admin");
+  revalidatePath("/membership");
+  redirect("/admin/architects");
+}
+
+export async function deleteArchitect(id: string) {
+  await verifyAuth();
+  await connectToDatabase();
+  const arch = await Architect.findById(id);
+  if (arch && arch.image) {
+    await deleteImageFromCloudinary(arch.image);
+  }
+  await Architect.findByIdAndDelete(id);
+  revalidatePath("/");
+  revalidatePath("/admin");
+  revalidatePath("/membership");
+}

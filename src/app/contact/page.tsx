@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle, Clock } from "lucide-react";
+import { submitInquiry } from "@/app/actions/inquiryActions";
+import { getSettings } from "@/app/actions/settingActions";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -13,15 +15,22 @@ export default function ContactPage() {
   });
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("submitting");
-    // Simulate API request
-    setTimeout(() => {
+    setErrorMsg("");
+
+    const res = await submitInquiry(formData);
+    
+    if (res.success) {
       setStatus("success");
       setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 1800);
+    } else {
+      setStatus("error");
+      setErrorMsg(res.error || "Failed to send message. Please try again.");
+    }
   };
 
   const [typedIndex, setTypedIndex] = useState(0);
@@ -39,26 +48,36 @@ export default function ContactPage() {
     return () => clearInterval(interval);
   }, []);
 
+  const [settings, setSettings] = useState<Record<string, string>>({});
+
+  React.useEffect(() => {
+    async function loadSettings() {
+      const data = await getSettings();
+      setSettings(data);
+    }
+    loadSettings();
+  }, []);
+
   const contactInfo = [
     {
       icon: MapPin,
       title: "Our Studio",
-      details: "Kanpur Architects Council, Civil Lines, Kanpur, UP 208001",
+      details: settings.siteAddress || "Loading...",
       link: "https://maps.google.com",
     },
     {
       icon: Phone,
       title: "Call Us",
-      details: "+91 512 XXX XXXX",
-      subText: "Mon-Sat, 10:00 AM — 6:00 PM",
-      link: "tel:+915120000000",
+      details: settings.sitePhone || "Loading...",
+      subText: settings.workingHours || "Loading...",
+      link: `tel:${settings.sitePhone?.replace(/[^0-9+]/g, '')}`,
     },
     {
       icon: Mail,
       title: "Email Support",
-      details: "hello@kanpurarchitects.in",
+      details: settings.siteEmail || "Loading...",
       subText: "We typically reply within 24 hours",
-      link: "mailto:hello@kanpurarchitects.in",
+      link: `mailto:${settings.siteEmail}`,
     },
   ];
 
@@ -189,7 +208,7 @@ export default function ContactPage() {
                     </div>
                     <h4 className="text-[18px] font-bold text-charcoal mb-2">Message Sent Successfully!</h4>
                     <p className="text-[13px] text-[#7A7275] max-w-sm font-light leading-[1.6]">
-                      Thank you for contacting Kanpur Architects. We have received your inquiry and our team will get back to you shortly.
+                      Thank you for contacting Kanpur Architects Association. We have received your inquiry and our team will get back to you shortly.
                     </p>
                     <button
                       onClick={() => setStatus("idle")}
@@ -205,6 +224,11 @@ export default function ContactPage() {
                     onSubmit={handleSubmit}
                     className="space-y-6"
                   >
+                    {status === "error" && (
+                      <div className="bg-red-50 text-red-600 p-4 rounded-xl text-[14px] font-medium border border-red-100">
+                        {errorMsg}
+                      </div>
+                    )}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <label className="text-[10px] md:text-[11px] font-bold tracking-[1px] uppercase text-[#7A7275]">Your Name</label>

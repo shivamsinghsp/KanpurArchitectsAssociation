@@ -1,13 +1,23 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Asterisk, Home, Play, Star } from 'lucide-react';
+import { getSettings } from '@/app/actions/settingActions';
 
 export function Footer() {
   const pathname = usePathname();
+  const [settings, setSettings] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    async function loadSettings() {
+      const data = await getSettings();
+      setSettings(data);
+    }
+    loadSettings();
+  }, []);
 
   // Don't render public footer on admin routes
   if (pathname?.startsWith('/admin')) {
@@ -15,7 +25,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-[#867C7D] pt-8 relative w-full">
+    <footer className="relative w-full">
       {/* Outer container, actual footer is a light rounded card */}
       <div className="w-full bg-[#F5F0EB] rounded-t-[30px] relative overflow-hidden shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
 
@@ -76,7 +86,7 @@ export function Footer() {
             {/* Logo and Social */}
             <div className="md:col-span-4 pr-0 md:pr-6">
               <h3 className="font-display text-[18px] text-charcoal mb-4 tracking-wider">
-                KANPUR<span className="text-[#A89292]">.</span>ARCHITECTS
+                KANPUR<span className="text-[#A89292]">.</span>ARCHITECTS ASSOCIATION
               </h3>
               <p className="text-[#7A7275] text-[12px] mb-6 max-w-[280px] font-light leading-[1.6]">
                 Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.
@@ -96,31 +106,27 @@ export function Footer() {
               <div>
                 <h4 className="text-[#867C7D] text-[9px] font-bold tracking-[2px] uppercase mb-4">Platform</h4>
                 <ul className="space-y-3">
-                  {['Find Architects', 'Events', 'Portfolio', 'Blog'].map(link => (
-                    <li key={link}>
-                      <Link href="#" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">{link}</Link>
-                    </li>
-                  ))}
+                  <li><Link href="/membership" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Membership Directory</Link></li>
+                  <li><Link href="/events" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Architecture Events</Link></li>
+                  <li><Link href="/#visionaries" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Featured Talent</Link></li>
                 </ul>
               </div>
 
               <div>
                 <h4 className="text-[#867C7D] text-[9px] font-bold tracking-[2px] uppercase mb-4">Company</h4>
                 <ul className="space-y-3">
-                  {['Blog', 'Careers', 'Press', 'Partners'].map(link => (
-                    <li key={link}>
-                      <Link href="#" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">{link}</Link>
-                    </li>
-                  ))}
+                  <li><Link href="/#about-us" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">About the Association</Link></li>
+                  <li><Link href="/#leadership" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Association Leadership</Link></li>
+                  <li><Link href="/contact" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Contact Us</Link></li>
                 </ul>
               </div>
 
               <div className="col-span-2 md:col-span-1">
                 <h4 className="text-[#867C7D] text-[9px] font-bold tracking-[2px] uppercase mb-4">Contact</h4>
                 <ul className="space-y-3 text-charcoal/80 text-[12px] font-medium">
-                  <li>hello@kanpurarchitects.in</li>
-                  <li>+91 512 XXX XXXX</li>
-                  <li>Kanpur, UP 208001</li>
+                  <li>{settings.siteEmail || 'Loading...'}</li>
+                  <li>{settings.sitePhone || 'Loading...'}</li>
+                  <li className="whitespace-pre-wrap">{settings.siteAddress || 'Loading...'}</li>
                 </ul>
               </div>
             </div>
@@ -129,7 +135,7 @@ export function Footer() {
 
           {/* Bottom Section */}
           <div className="flex flex-col md:flex-row justify-between items-center text-[#867C7D] text-[11px] font-light border-t border-[#867C7D]/10 pt-6">
-            <p className="mb-4 md:mb-0">&copy; 2026 Kanpur Architects. All rights reserved.</p>
+            <p className="mb-4 md:mb-0">&copy; {new Date().getFullYear()} Kanpur Architects Association. All rights reserved.</p>
             <div className="flex flex-col md:flex-row items-center">
               <p className="text-[10px] md:text-[11px] bg-[#EDE8E3] px-3 py-1 rounded-full text-[#7A7275] font-medium tracking-wide">
                 Designed & Developed by <a href="https://www.rapsora.com" target="_blank" rel="noopener noreferrer" className="text-[#A89292] font-bold hover:underline transition-all">RapSora</a>

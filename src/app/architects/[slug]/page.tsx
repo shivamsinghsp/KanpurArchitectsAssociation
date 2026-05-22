@@ -1,94 +1,136 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, Mail, Phone, MapPin, Globe } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin, Hash, Briefcase, Award } from 'lucide-react';
+import { connectToDatabase } from '@/lib/db';
+import Architect from '@/models/Architect';
+import { notFound } from 'next/navigation';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const resolvedParams = await params;
+  const { slug } = await params;
+  await connectToDatabase();
   
-  // In production, fetch architect details from DB using resolvedParams.slug
-  const architectName = resolvedParams.slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-  
-  return {
-    title: `${architectName} - Kanpur Architects`,
-    description: `View the portfolio and details of ${architectName} on Kanpur Architects.`,
-  };
+  try {
+    const architect = await Architect.findById(slug);
+    if (!architect) return { title: 'Not Found' };
+    
+    return {
+      title: `${architect.name} - Kanpur Architects Association`,
+      description: `View the professional profile of ${architect.name}.`,
+    };
+  } catch (e) {
+    return { title: 'Not Found' };
+  }
 }
 
 export default async function ArchitectProfile({ params }: { params: Promise<{ slug: string }> }) {
-  const resolvedParams = await params;
+  const { slug } = await params;
+  await connectToDatabase();
   
-  // Mock data, in production fetch from DB using resolvedParams.slug
-  const architect = {
-    name: 'Rajesh Sharma',
-    slug: resolvedParams.slug,
-    city: 'Kanpur',
-    specialty: 'Commercial & Residential',
-    about: 'With over 15 years of experience in creating sustainable urban spaces, Rajesh Sharma brings a unique blend of modern aesthetics and traditional sensibilities to every project. His firm specializes in high-end residential and commercial architecture, focusing on energy-efficient designs that harmonize with the local environment.',
-    email: 'contact@rajeshdesigns.com',
-    phone: '+91 98765 43210',
-    website: 'www.rajeshdesigns.com',
-    projects: [1, 2, 3, 4]
-  };
+  let architect;
+  try {
+    architect = await Architect.findById(slug);
+  } catch (e) {
+    notFound();
+  }
+
+  if (!architect) {
+    notFound();
+  }
 
   return (
-    <div className="pt-24 pb-24 min-h-screen bg-charcoal">
-      <div className="container mx-auto px-6">
-        <Link href="/architects" className="inline-flex items-center gap-2 text-lime hover:text-white transition-colors mb-8">
+    <div className="pt-32 pb-24 min-h-screen bg-[#F5F3EE] selection:bg-[#B78B5A] selection:text-white">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <Link href="/membership" className="inline-flex items-center gap-2 text-[#867C7D] hover:text-[#B78B5A] transition-colors text-[11px] font-bold tracking-[0.2em] uppercase mb-10">
           <ArrowLeft size={16} /> Back to Directory
         </Link>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Profile Sidebar */}
           <div className="lg:col-span-1 space-y-6">
-            <div className="glass-panel p-6 rounded-2xl text-center">
-              <div className="w-48 h-48 mx-auto bg-gray-800 rounded-full mb-6 border-4 border-lime/20"></div>
-              <h1 className="text-3xl font-display font-bold text-ivory mb-2">{architect.name}</h1>
-              <p className="text-lime font-medium mb-6">{architect.specialty}</p>
+            <div className="bg-white p-8 rounded-[24px] text-center shadow-xl shadow-black/5 border border-charcoal/5">
               
-              <div className="flex flex-col gap-4 text-sm text-left text-gray-300">
-                <div className="flex items-center gap-3">
-                  <MapPin className="text-gray-500" size={18} />
-                  <span>{architect.city}, India</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Mail className="text-gray-500" size={18} />
-                  <span>{architect.email}</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Phone className="text-gray-500" size={18} />
-                  <span>{architect.phone}</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Globe className="text-gray-500" size={18} />
-                  <span>{architect.website}</span>
-                </div>
+              <div className="w-48 h-48 mx-auto rounded-full mb-6 relative overflow-hidden shadow-sm border-[4px] border-[#F5F3EE]">
+                {architect.image ? (
+                  <img src={architect.image} alt={architect.name} className="w-full h-full object-cover object-top" />
+                ) : (
+                  <div className={`w-full h-full flex items-center justify-center text-white text-5xl font-display ${architect.avatarColor || 'bg-charcoal'}`}>
+                    {architect.initials}
+                  </div>
+                )}
               </div>
 
-              <button className="w-full mt-8 bg-lime text-charcoal font-bold py-3 rounded-xl hover:bg-lime/90 transition-colors">
-                Contact Architect
-              </button>
+              <h1 className="text-[28px] font-display font-bold text-charcoal mb-1 uppercase tracking-wide">{architect.name}</h1>
+              <p className="text-[#B78B5A] text-[10px] font-bold tracking-[2px] uppercase mb-8">{architect.studio}</p>
+              
+              <div className="flex flex-col gap-4 text-[13px] text-left text-charcoal/70">
+                {architect.officeLocation && (
+                  <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
+                    <MapPin className="text-[#B78B5A] shrink-0" size={18} />
+                    <span>{architect.officeLocation}</span>
+                  </div>
+                )}
+                {architect.email && (
+                  <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
+                    <Mail className="text-[#B78B5A] shrink-0" size={18} />
+                    <span>{architect.email}</span>
+                  </div>
+                )}
+                {architect.phone && (
+                  <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
+                    <Phone className="text-[#B78B5A] shrink-0" size={18} />
+                    <span>{architect.phone}</span>
+                  </div>
+                )}
+                {architect.coaRegistration && (
+                  <div className="flex items-center gap-3">
+                    <Hash className="text-[#B78B5A] shrink-0" size={18} />
+                    <span>COA: {architect.coaRegistration}</span>
+                  </div>
+                )}
+              </div>
+
             </div>
           </div>
 
           {/* Main Content Area */}
-          <div className="lg:col-span-2 space-y-12">
-            <section className="glass-panel p-8 rounded-2xl">
-              <h2 className="text-2xl font-bold text-ivory mb-4 border-b border-white/10 pb-4">About the Architect</h2>
-              <p className="text-gray-400 leading-relaxed">
-                {architect.about}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-ivory mb-6">Portfolio</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {architect.projects.map((p) => (
-                  <div key={p} className="aspect-[4/3] bg-gray-800 rounded-xl overflow-hidden relative group cursor-pointer">
-                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="text-white font-medium border border-white px-4 py-2 rounded-full">View Project</span>
-                     </div>
+          <div className="lg:col-span-2 flex flex-col gap-8">
+            {/* Quick Stats */}
+            <div className="grid grid-cols-2 gap-4">
+               <div className="bg-white rounded-[20px] p-6 shadow-sm border border-charcoal/5 flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-[#F5F0EB] flex items-center justify-center text-[#B78B5A]">
+                     <Award size={24} />
                   </div>
+                  <div>
+                     <p className="text-[24px] font-display font-bold text-charcoal">{architect.experience || 0} Yrs</p>
+                     <p className="text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase">Experience</p>
+                  </div>
+               </div>
+               <div className="bg-white rounded-[20px] p-6 shadow-sm border border-charcoal/5 flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-[#F5F0EB] flex items-center justify-center text-[#B78B5A]">
+                     <Briefcase size={24} />
+                  </div>
+                  <div>
+                     <p className="text-[24px] font-display font-bold text-charcoal">{architect.projects || 0}</p>
+                     <p className="text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase">Projects Completed</p>
+                  </div>
+               </div>
+            </div>
+
+            <section className="bg-white p-8 md:p-10 rounded-[24px] shadow-sm border border-charcoal/5 flex-grow">
+              <h2 className="text-[20px] font-display font-bold text-charcoal mb-6 uppercase tracking-wide">Professional Summary</h2>
+              <div className="text-charcoal/70 leading-[1.8] text-[14px] font-light whitespace-pre-wrap mb-10">
+                {architect.quote || "No professional summary provided."}
+              </div>
+
+              <h2 className="text-[14px] font-display font-bold text-charcoal mb-4 uppercase tracking-wide">Areas of Expertise</h2>
+              <div className="flex flex-wrap gap-2">
+                {architect.tags?.filter((t: string) => t.trim() !== "").map((tag: string) => (
+                  <span key={tag} className="border border-[rgba(0,0,0,0.1)] text-charcoal bg-[#F5F3EE] rounded-[50px] px-5 py-2 text-[11px] font-bold tracking-[1px] uppercase">
+                    {tag}
+                  </span>
                 ))}
               </div>
             </section>

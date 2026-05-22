@@ -4,39 +4,33 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const ads = [
-  {
-    id: 1,
-    image: "/ad_bathroom.png",
-    title: "LUXURY BATH FITTINGS",
-    subtitle: "Up To 40% Off",
-    brand: "JAQUAR PREMIUM",
-  },
-  {
-    id: 2,
-    image: "/ad_furniture.png",
-    title: "ELEVATE YOUR LIVING",
-    subtitle: "Exclusive Festive Collection",
-    brand: "GODREJ INTERIO",
-  },
-  {
-    id: 3,
-    image: "/ad_wood.png",
-    title: "PREMIUM TEXTURES",
-    subtitle: "New Architectural Series",
-    brand: "GREENPLY",
-  }
-];
+interface Ad {
+  id: string;
+  image: string;
+  title: string;
+  subtitle: string;
+  brand: string;
+}
 
-export function AdBanner() {
+interface AdBannerProps {
+  ads: Ad[];
+}
+
+export function AdBanner({ ads }: AdBannerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    if (!ads || ads.length <= 1) return;
+    
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % ads.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [ads]);
+
+  if (!ads || ads.length === 0) {
+    return null; // Don't render anything if no active ads are assigned
+  }
 
   return (
     <div className="w-full bg-ivory py-8 md:py-12">
@@ -44,9 +38,6 @@ export function AdBanner() {
 
         {/* Section Header */}
         <div className="text-center mb-10 md:mb-14">
-          {/* <p className="text-[#B78B5A] text-[10px] md:text-[11px] font-bold tracking-[3px] uppercase mb-2">
-            Corporate Partners
-          </p> */}
           <h2 className="font-display text-[28px] md:text-[36px] leading-[1.1] uppercase text-charcoal tracking-wide">
             Supported <span className="text-[#B78B5A] italic">By</span>
           </h2>
@@ -101,16 +92,18 @@ export function AdBanner() {
         </div>
 
         {/* Pagination Dots (Outside) */}
-        <div className="flex justify-center gap-2.5 z-20">
-          {ads.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrentIndex(idx)}
-              className={`h-[7px] rounded-full transition-all duration-300 ${idx === currentIndex ? "bg-charcoal/80 w-6" : "bg-charcoal/20 w-[7px] hover:bg-charcoal/40"
-                }`}
-            />
-          ))}
-        </div>
+        {ads.length > 1 && (
+          <div className="flex justify-center gap-2.5 z-20">
+            {ads.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentIndex(idx)}
+                className={`h-[7px] rounded-full transition-all duration-300 ${idx === currentIndex ? "bg-charcoal/80 w-6" : "bg-charcoal/20 w-[7px] hover:bg-charcoal/40"
+                  }`}
+              />
+            ))}
+          </div>
+        )}
 
       </div>
     </div>

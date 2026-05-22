@@ -1,0 +1,21 @@
+feat: implement Google authentication and Membership Applications
+
+This commit introduces a complete authentication and registration management flow:
+
+1. Authentication & Route Protection:
+   - Integrated `next-auth` for Google OAuth sign-in.
+   - Protected `/membership` and `/events` routes by merging authentication checks into `src/proxy.ts`.
+   - Updated `Header.tsx` to handle dynamic user sessions (login/logout buttons and user avatars).
+   - Wrapped the application in an `AuthProvider` via `layout.tsx`.
+
+2. Membership Applications Flow:
+   - Created `Application.ts` Mongoose model to store registration submissions.
+   - Refactored `register/page.tsx` to use server actions for real data submission instead of mocks.
+   - Added `applicationActions.ts` featuring secure server actions for creating, fetching, updating, and deleting applications.
+
+3. Admin Dashboard Enhancements:
+   - Added a new 'Applications' tab to `AdminSidebar.tsx`.
+   - Built an interactive Admin Applications page (`/admin/applications`) to review incoming registrations, displaying applicant details and providing quick actions to Approve, Reject, or Delete them.
+
+4. Configuration:
+   - Updated `next.config.ts` to allow remote image loading from Google User Content domains (`lh3.googleusercontent.com`).

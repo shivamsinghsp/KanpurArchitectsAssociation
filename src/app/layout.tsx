@@ -23,9 +23,11 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'Kanpur Architects',
+  title: 'Kanpur Architects Association',
   description: "Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.",
 };
+
+import { AuthProvider } from '@/components/AuthProvider';
 
 export default function RootLayout({
   children,
@@ -38,11 +40,13 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${inter.variable} ${libreBaskerville.variable} ${cormorant.variable} antialiased bg-ivory text-charcoal min-h-screen flex flex-col font-sans`}
       >
-        <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
-        <Footer />
+        <AuthProvider>
+          <Header />
+          <main className="flex-grow">
+            {children}
+          </main>
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );
