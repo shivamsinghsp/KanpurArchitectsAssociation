@@ -9,8 +9,7 @@ const handler = NextAuth({
     }),
   ],
   pages: {
-    // We'll let NextAuth generate the default sign-in page for now, 
-    // or we can redirect to a custom page later if needed.
+    signIn: '/login',
   },
   session: {
     strategy: "jwt",
