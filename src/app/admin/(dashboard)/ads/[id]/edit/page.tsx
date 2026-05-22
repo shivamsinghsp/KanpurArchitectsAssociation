@@ -1,14 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 import { getAdById, updateAd } from '@/app/actions/adActions';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Image as ImageIcon, Loader2 } from 'lucide-react';
 
-export default function EditAdPage({ params }: { params: { id: string } }) {
+export default function EditAdPage() {
   const router = useRouter();
+  const params = useParams();
+  const id = params.id as string;
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   
@@ -22,7 +24,7 @@ export default function EditAdPage({ params }: { params: { id: string } }) {
 
   useEffect(() => {
     async function loadData() {
-      const ad = await getAdById(params.id);
+      const ad = await getAdById(id);
       if (ad) {
         setTitle(ad.title);
         setSubtitle(ad.subtitle);
@@ -35,8 +37,8 @@ export default function EditAdPage({ params }: { params: { id: string } }) {
       }
       setFetching(false);
     }
-    loadData();
-  }, [params.id]);
+    if (id) loadData();
+  }, [id]);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -69,7 +71,7 @@ export default function EditAdPage({ params }: { params: { id: string } }) {
     // The file input is naturally appended to FormData by the browser. 
     // If no new file is selected, it will just not overwrite the existing one.
 
-    const res = await updateAd(params.id, formData);
+    const res = await updateAd(id, formData);
     
     if (res.success) {
       router.push('/admin/ads');
