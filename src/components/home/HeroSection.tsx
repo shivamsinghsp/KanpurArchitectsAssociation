@@ -10,16 +10,16 @@ export function HeroSection() {
       {/* Full-bleed Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/kanpur-modern-architecture.png"
-          alt="Modern Kanpur Architecture"
+          src="/JK Temple.jpeg"
+          alt="JK Temple Kanpur"
           fill
           sizes="100vw"
-          className="object-cover opacity-30"
+          className="object-cover opacity-90"
           priority
         />
-        {/* Multi-layer overlays for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/30 to-charcoal/90"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/40 via-transparent to-charcoal/40"></div>
+        {/* Very light overlay just for text readability */}
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"></div>
       </div>
 
       {/* Decorative Elements */}
@@ -39,7 +39,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: "easeOut", delay: 0.3 }}
-          className="text-[#B78B5A] text-[13px] md:text-[15px] lg:text-[17px] font-light tracking-[0.4em] uppercase mb-2"
+          className="text-[#E5B869] text-[13px] md:text-[15px] lg:text-[17px] font-bold tracking-[0.4em] uppercase mb-2 drop-shadow-lg"
         >
           Welcome to
         </motion.p>
@@ -67,9 +67,9 @@ export function HeroSection() {
             initial={{ y: "110%" }}
             animate={{ y: 0 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.7 }}
-            className="font-display text-[40px] md:text-[60px] lg:text-[80px] leading-[1.1] uppercase tracking-[0.04em] text-white"
+            className="font-display text-[40px] md:text-[60px] lg:text-[80px] leading-[1.1] uppercase tracking-[0.04em] text-white drop-shadow-xl"
           >
-            Kanpur <span className="text-[#B78B5A] italic">Architects</span> <br className="hidden md:block" /> Association
+            Kanpur <span className="text-[#E5B869] italic drop-shadow-md">Architects</span> <br className="hidden md:block" /> Association
           </motion.h1>
         </div>
 
@@ -80,7 +80,7 @@ export function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.4 }}
-          className="text-white/50 text-[11px] md:text-[13px] tracking-[0.3em] uppercase font-light"
+          className="text-white/80 text-[11px] md:text-[13px] tracking-[0.3em] uppercase font-semibold drop-shadow-md"
         >
           Est. 1995 &bull; Shaping Kanpur&rsquo;s Architectural Legacy
         </motion.p>

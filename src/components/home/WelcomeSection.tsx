@@ -49,8 +49,8 @@ export function WelcomeSection() {
           <div className="flex-1 relative w-full min-h-[400px] lg:min-h-full flex items-center justify-center p-6 md:p-8 bg-[#F5F0EB]">
             <div className="relative w-full h-full min-h-[400px] lg:min-h-[500px] rounded-[24px] overflow-hidden transform hover:scale-[1.02] transition-transform duration-700 ease-in-out shadow-xl border border-charcoal/5">
               <Image
-                src="/modern-luxury-house.png"
-                alt="Modern Architectural Design"
+                src="/kanpur-modern-architecture.png"
+                alt="Kanpur Architectural Landmark"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
