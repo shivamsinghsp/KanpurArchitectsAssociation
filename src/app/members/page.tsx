@@ -32,20 +32,20 @@ export default async function MembersPage() {
   return (
     <div className="min-h-screen bg-[#F5F0EB]">
       {/* Hero Section for Members Page */}
-      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-charcoal text-white">
+      <section className="relative min-h-[107vh] flex items-center justify-center pt-32 pb-32 md:pt-40 md:pb-48 overflow-hidden bg-charcoal text-white w-full">
         <div className="absolute inset-0 z-0">
           <Image
             src="/kanpur-central-station.png"
             alt="Kanpur Central Station Architecture"
             fill
             sizes="100vw"
-            className="object-cover object-center opacity-40"
+            className="object-cover object-center opacity-60"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/50 to-charcoal/90"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/30 to-charcoal/70"></div>
         </div>
 
-        <div className="container mx-auto px-6 md:px-12 relative z-10">
+        <div className="container mx-auto px-6 md:px-12 relative z-10 w-full">
           <div className="max-w-4xl mx-auto text-center">
             <div className="flex items-center justify-center gap-4 mb-6">
               <span className="w-12 h-[1px] bg-[#B78B5A]"></span>
@@ -54,12 +54,12 @@ export default async function MembersPage() {
               </p>
               <span className="w-12 h-[1px] bg-[#B78B5A]"></span>
             </div>
-            
-            <h1 className="font-display text-[48px] md:text-[72px] lg:text-[84px] leading-[1.05] uppercase tracking-wide mb-8">
-              Our <span className="text-[#B78B5A] italic">Members</span>
+
+            <h1 className="font-display text-[48px] md:text-[72px] lg:text-[84px] leading-[1.05] uppercase tracking-wide mb-8 drop-shadow-lg">
+              Our <span className="text-[#E5B869] italic drop-shadow-md">Members</span>
             </h1>
-            
-            <p className="text-white/70 text-[16px] md:text-[18px] leading-[1.7] font-light max-w-2xl mx-auto">
+
+            <p className="text-white text-[16px] md:text-[18px] leading-[1.7] font-normal max-w-2xl mx-auto drop-shadow-md">
               Meet the visionary founders and the esteemed network of architects who shape the skyline of Kanpur. A community dedicated to excellence, innovation, and sustainable design.
             </p>
           </div>
@@ -81,7 +81,7 @@ export default async function MembersPage() {
                 Association <span className="text-[#867C7D] font-light italic">Members</span>
               </h2>
             </div>
-            
+
             <div className="md:max-w-md border-l border-[#1A1A1A]/10 pl-6">
               <p className="text-[#867C7D] text-[14px] leading-[1.6] font-light">
                 Browse through our comprehensive directory of registered architects, each bringing their unique expertise and creative vision to the association.
@@ -91,7 +91,7 @@ export default async function MembersPage() {
 
           {/* Members List & Index */}
           <div className="flex flex-col lg:flex-row gap-12 relative">
-            
+
             {/* Left Column: Members List */}
             <div className="lg:w-[85%] flex flex-col gap-16">
               {sortedLetters.length === 0 ? (
@@ -110,13 +110,13 @@ export default async function MembersPage() {
                     <div className="flex flex-col gap-8">
                       {groupedMembers[letter].map((member: any) => (
                         <Link href={`/members/${member.id}`} key={member.id} className="group relative bg-[#F5F0EB] rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 flex flex-col md:flex-row min-h-[240px] cursor-pointer ring-1 ring-black/5">
-                          
+
                           {/* Left Side - Architect Profile */}
                           <div className="p-6 md:p-8 md:w-[35%] flex flex-col relative z-10 bg-[#F5F0EB]">
                             <div className="flex justify-between items-start mb-4">
                               {member.image ? (
                                 <div className="w-20 h-20 rounded-xl overflow-hidden shadow-md relative">
-                                   <Image src={member.image} alt={member.name} fill className="object-cover" sizes="80px" />
+                                  <Image src={member.image} alt={member.name} fill className="object-cover" sizes="80px" />
                                 </div>
                               ) : (
                                 <div className={`w-20 h-20 rounded-xl shadow-md flex items-center justify-center text-white text-3xl font-bold ${member.avatarColor}`}>
@@ -158,11 +158,11 @@ export default async function MembersPage() {
                             <h4 className="text-[10px] font-bold text-[#867C7D] tracking-[2px] uppercase mb-3">Latest Featured Work</h4>
                             {member.latestProjectImage ? (
                               <div className="relative w-full h-[200px] md:h-[240px] rounded-xl overflow-hidden shadow-sm group-hover:shadow-md transition-shadow">
-                                <Image 
-                                  src={member.latestProjectImage} 
-                                  alt={member.latestProjectName || 'Project Image'} 
-                                  fill 
-                                  className="object-cover group-hover:scale-105 transition-transform duration-700" 
+                                <Image
+                                  src={member.latestProjectImage}
+                                  alt={member.latestProjectName || 'Project Image'}
+                                  fill
+                                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                                   sizes="(max-width: 768px) 100vw, 65vw"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
@@ -193,9 +193,9 @@ export default async function MembersPage() {
                 <h3 className="text-[9px] font-bold text-[#867C7D] tracking-[2px] uppercase mb-6 text-center">Directory Index</h3>
                 <div className="flex flex-col items-center gap-2">
                   {sortedLetters.map(letter => (
-                     <a key={letter} href={`#section-${letter}`} className="w-8 h-8 flex items-center justify-center rounded-full text-charcoal font-bold hover:bg-[#B78B5A] hover:text-white transition-colors text-sm">
-                       {letter}
-                     </a>
+                    <a key={letter} href={`#section-${letter}`} className="w-8 h-8 flex items-center justify-center rounded-full text-charcoal font-bold hover:bg-[#B78B5A] hover:text-white transition-colors text-sm">
+                      {letter}
+                    </a>
                   ))}
                 </div>
               </div>

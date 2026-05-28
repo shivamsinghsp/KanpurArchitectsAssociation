@@ -11,7 +11,7 @@ export default async function MembershipPage() {
 
   return (
     <>
-      <div className="min-h-[80vh] bg-[#F5F3EE] text-[#111111] relative overflow-hidden flex flex-col justify-center">
+      <div className="min-h-[90vh] md:min-h-screen bg-[#F5F3EE] text-[#111111] relative overflow-hidden flex flex-col justify-center">
 
         {/* Background Architectural Image */}
         <div className="absolute right-0 top-0 w-full md:w-[60%] h-full opacity-20 md:opacity-100 mix-blend-multiply md:mix-blend-normal z-0">

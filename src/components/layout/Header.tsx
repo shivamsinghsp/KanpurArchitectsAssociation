@@ -81,12 +81,20 @@ export function Header() {
     { name: 'EVENTS', href: '/events' },
   ];
 
-  // Only use transparent/white navbar on homepage (dark hero background)
-  const isHomePage = pathname === '/';
-  const useDarkText = !isHomePage || isScrolled;
+  // Pages where the navbar background should be transparent at the top
+  const isTransparentTop = pathname === '/' || pathname === '/members' || pathname === '/events' || pathname === '/membership' || pathname?.startsWith('/events/');
+  
+  // Pages where the hero section is dark (requires white text when transparent)
+  const hasDarkHero = pathname === '/' || pathname === '/members' || pathname === '/events' || pathname?.startsWith('/events/');
+  
+  // Text should be dark if we are NOT on a dark hero, OR if we have scrolled
+  const useDarkText = !hasDarkHero || isScrolled;
+  
+  // Background should be solid if we are NOT on a transparent-top page, OR if we have scrolled
+  const useSolidBg = !isTransparentTop || isScrolled;
 
   const handleLogoClick = () => {
-    if (pathname === '/') {
+    if (pathname === '/' || pathname === '/members' || pathname === '/events') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -97,7 +105,7 @@ export function Header() {
         className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'translate-y-0' : '-translate-y-full'
           }`}
       >
-        <div className={`transition-all duration-500 w-full flex items-center justify-between px-6 py-3 md:px-12 lg:px-16 ${useDarkText
+        <div className={`transition-all duration-500 w-full flex items-center justify-between px-6 py-3 md:px-12 lg:px-16 ${useSolidBg
             ? 'bg-white/85 backdrop-blur-2xl border-b border-white/60 shadow-[0_4px_30px_rgba(0,0,0,0.08)]'
             : 'bg-transparent'
           }`}>
