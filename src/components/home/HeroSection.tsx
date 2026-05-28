@@ -10,16 +10,17 @@ export function HeroSection() {
       {/* Full-bleed Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/jk-temple-kanpur-hero.png"
-          alt="Majestic JK Temple Kanpur at Sunset"
+          src="/JK Temple.jpeg"
+          alt="JK Temple Kanpur"
           fill
           sizes="100vw"
-          className="object-cover opacity-[0.85]"
+          className="object-cover opacity-90"
           priority
         />
-        {/* Very light overlay just for text readability */}
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"></div>
+        {/* Soft, balanced overlay to ensure white text is readable against the white marble temple */}
+        <div className="absolute inset-0 bg-charcoal/40"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-radial-gradient from-charcoal/60 to-transparent opacity-60"></div>
       </div>
 
       {/* Decorative Elements */}
