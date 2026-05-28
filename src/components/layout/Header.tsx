@@ -76,8 +76,8 @@ export function Header() {
 
   const navLinks = [
     { name: 'HOME', href: '/' },
-    { name: 'MEMBERSHIP', href: '/membership' },
     { name: 'OUR MEMBERS', href: '/members' },
+    { name: 'MEMBERSHIP', href: '/membership' },
     { name: 'EVENTS', href: '/events' },
   ];
 

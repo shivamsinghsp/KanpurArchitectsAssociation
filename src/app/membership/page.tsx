@@ -16,8 +16,8 @@ export default async function MembershipPage() {
         {/* Background Architectural Image */}
         <div className="absolute right-0 top-0 w-full md:w-[60%] h-full opacity-20 md:opacity-100 mix-blend-multiply md:mix-blend-normal z-0">
           <Image
-            src="/modern-luxury-house.png"
-            alt="Architecture Sketch"
+            src="/kanpur-lal-imli.png"
+            alt="Lal Imli Kanpur Architecture"
             fill
             sizes="(max-width: 768px) 100vw, 60vw"
             className="object-cover object-left md:object-center"
