@@ -10,8 +10,8 @@ export function HeroSection() {
       {/* Full-bleed Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/kanpur-modern-architecture.png"
-          alt="Modern Kanpur Architecture"
+          src="/JK Temple.jpeg"
+          alt="JK Temple Kanpur"
           fill
           sizes="100vw"
           className="object-cover opacity-30"
