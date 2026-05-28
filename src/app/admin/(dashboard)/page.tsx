@@ -60,7 +60,7 @@ export default async function AdminDashboard() {
                   <div>
                     <span className="font-medium text-charcoal">{item.title}</span>
                     <div className="text-xs text-gray-400 mt-1">
-                      {formatDistanceToNow(new Date(item.date), { addSuffix: true })}
+                      {formatDistanceToNow(new Date(item.date || 0), { addSuffix: true })}
                     </div>
                   </div>
                 </li>

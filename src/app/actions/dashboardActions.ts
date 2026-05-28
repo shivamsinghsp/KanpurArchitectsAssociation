@@ -46,7 +46,7 @@ export async function getDashboardStats() {
         date: i.createdAt,
         color: 'bg-error'
       }))
-    ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0, 8); // Top 8 recent
+    ].sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime()).slice(0, 8); // Top 8 recent
 
     return {
       stats: {

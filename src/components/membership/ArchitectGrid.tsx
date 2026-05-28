@@ -89,7 +89,7 @@ export function ArchitectGrid({ architects }: ArchitectGridProps) {
               </div>
               <h3 className="text-charcoal font-display text-[20px] md:text-[24px] uppercase tracking-wide mb-3">No Architects Found</h3>
               <p className="text-[#867C7D] text-[13px] md:text-[14px] font-light max-w-md leading-[1.6]">
-                We couldn't find any verified architects matching your current filters. Try adjusting your search criteria or checking back later.
+                We couldn&apos;t find any verified architects matching your current filters. Try adjusting your search criteria or checking back later.
               </p>
             </div>
           )}

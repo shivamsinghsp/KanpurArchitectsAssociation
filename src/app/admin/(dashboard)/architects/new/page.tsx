@@ -8,12 +8,21 @@ import { createArchitect } from "@/app/actions/architectActions";
 export default function AddArchitectPage() {
   const [loading, setLoading] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
+  const [projectPreview, setProjectPreview] = useState<string | null>(null);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       const url = URL.createObjectURL(file);
       setPreview(url);
+    }
+  };
+
+  const handleProjectImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const url = URL.createObjectURL(file);
+      setProjectPreview(url);
     }
   };
 
@@ -147,6 +156,57 @@ export default function AddArchitectPage() {
             <div className="md:col-span-2">
               <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Brief Professional Summary</label>
               <textarea name="quote" rows={4} placeholder="Tell us a bit about your expertise..." className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors resize-none"></textarea>
+            </div>
+          </div>
+
+          <hr className="border-[#867C7D]/10" />
+
+          {/* Latest Project Section */}
+          <div>
+            <h3 className="text-[14px] font-bold text-charcoal uppercase tracking-[1.5px] mb-6">Latest Featured Project</h3>
+            <div className="flex flex-col md:flex-row gap-8">
+              {/* Project Image Upload - 1/3 width */}
+              <div className="w-full md:w-1/3 flex flex-col shrink-0">
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Project Image</label>
+                <div className="aspect-[4/3] w-full border-2 border-dashed border-[#867C7D]/20 rounded-2xl bg-[#F5F0EB]/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-[#F5F0EB] transition-colors">
+                  
+                  {projectPreview ? (
+                    <div className="absolute inset-0 w-full h-full">
+                      <img src={projectPreview} alt="Project Preview" className="w-full h-full object-cover" />
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <p className="text-white font-bold tracking-widest text-sm uppercase">Change</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-center p-6">
+                      <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#867C7D] mx-auto mb-3 shadow-sm group-hover:scale-110 transition-transform">
+                        <UploadCloud size={20} />
+                      </div>
+                      <p className="font-medium text-[13px] text-charcoal mb-1">Upload Project Photo</p>
+                      <p className="text-[10px] text-[#867C7D]">PNG, JPG up to 5MB</p>
+                    </div>
+                  )}
+                  
+                  <input 
+                    type="file" 
+                    name="latestProjectImage" 
+                    accept="image/*"
+                    onChange={handleProjectImageChange}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  />
+                </div>
+              </div>
+
+              {/* Project Info - 2/3 width */}
+              <div className="w-full md:w-2/3 space-y-6 flex flex-col justify-center">
+                <div>
+                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Latest Project Name</label>
+                  <input type="text" name="latestProjectName" placeholder="e.g. Skyline Residency" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                </div>
+                <p className="text-sm text-[#867C7D] leading-relaxed">
+                  This project will be prominently featured next to the member's profile card on the members directory page. Providing a high-quality landscape image is recommended.
+                </p>
+              </div>
             </div>
           </div>
         </div>

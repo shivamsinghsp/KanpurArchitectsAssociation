@@ -55,11 +55,12 @@ export async function createAd(formData: FormData) {
 export async function getAds() {
   try {
     await connectToDatabase();
-    const rawAds = await Ad.find({}).sort({ createdAt: -1 });
+    const rawAds = await Ad.find({}).sort({ createdAt: -1 }).lean();
     return rawAds.map(doc => {
-      const ad = doc.toObject();
+      const ad = { ...doc } as any;
       ad.id = ad._id.toString();
       delete ad._id;
+      delete ad.__v;
       return ad;
     });
   } catch (error) {
@@ -71,11 +72,12 @@ export async function getAds() {
 export async function getAdById(id: string) {
   try {
     await connectToDatabase();
-    const doc = await Ad.findById(id);
+    const doc = await Ad.findById(id).lean();
     if (!doc) return null;
-    const ad = doc.toObject();
+    const ad = { ...doc } as any;
     ad.id = ad._id.toString();
     delete ad._id;
+    delete ad.__v;
     return ad;
   } catch (error) {
     console.error("Error fetching ad:", error);
@@ -173,19 +175,13 @@ export async function getActiveAdsForPage(page: 'homepage' | 'membership' | 'eve
     let ads = await Ad.find({
       isActive: true,
       placements: queryPage
-    }).sort({ createdAt: -1 });
+    }).sort({ createdAt: -1 }).lean();
 
-    // If no ads found for membership or events, fallback to homepage ads as requested
-    // "other pages except membership and events will copy the same as homepage's ad"
-    // Wait, the user said: "if the user want to share an ad only on homepage and membership but not on the events then admin can handle that too and other pages except membership and events will copy the same as homepage's ad"
-    // So if page == 'events', and there are no event ads, should it fallback to homepage? 
-    // The user said "except membership and events will copy the same as homepage's ad".
-    // This implies Membership and Events DO NOT fallback to homepage. They are independent. Only "other pages" fallback to homepage.
-    
     return ads.map(doc => {
-      const ad = doc.toObject();
+      const ad = { ...doc } as any;
       ad.id = ad._id.toString();
       delete ad._id;
+      delete ad.__v;
       return ad;
     });
   } catch (error) {

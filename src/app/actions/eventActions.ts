@@ -34,7 +34,7 @@ export async function createEvent(formData: FormData) {
   const venue = formData.get("venue") as string;
   const time = formData.get("time") as string;
   const organizer = formData.get("organizer") as string;
-  const category = formData.get("category") as string;
+  const category = formData.get("category") as 'Workshop' | 'Exhibition' | 'Competition' | 'Meetup' | 'Conference';
   const description = formData.get("description") as string;
   const scheduleRaw = formData.get("schedule") as string;
   
@@ -98,7 +98,7 @@ export async function updateEvent(id: string, formData: FormData) {
   const venue = formData.get("venue") as string;
   const time = formData.get("time") as string;
   const organizer = formData.get("organizer") as string;
-  const category = formData.get("category") as string;
+  const category = formData.get("category") as 'Workshop' | 'Exhibition' | 'Competition' | 'Meetup' | 'Conference';
   const description = formData.get("description") as string;
   const scheduleRaw = formData.get("schedule") as string;
 

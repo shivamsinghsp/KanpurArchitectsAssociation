@@ -27,11 +27,12 @@ export async function getInquiries() {
   try {
     await verifyAuth();
     await connectToDatabase();
-    const rawInquiries = await Inquiry.find({}).sort({ createdAt: -1 });
+    const rawInquiries = await Inquiry.find({}).sort({ createdAt: -1 }).lean();
     return rawInquiries.map(doc => {
-      const inquiry = doc.toObject();
+      const inquiry = { ...doc } as any;
       inquiry.id = inquiry._id.toString();
       delete inquiry._id;
+      delete inquiry.__v;
       return inquiry;
     });
   } catch (error) {

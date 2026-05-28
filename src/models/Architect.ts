@@ -17,6 +17,11 @@ export interface IArchitect extends Document {
   image?: string; // Cloudinary URL
   quote?: string;
   role: string; // 'President', 'General Secretary', 'Member'
+  latestProjectName?: string;
+  latestProjectImage?: string; // Cloudinary URL
+  createdAt: Date;
+  updatedAt: Date;
+  id?: string;
 }
 
 const ArchitectSchema: Schema = new Schema({
@@ -36,6 +41,13 @@ const ArchitectSchema: Schema = new Schema({
   image: { type: String },
   quote: { type: String },
   role: { type: String, default: 'Member' },
+  latestProjectName: { type: String },
+  latestProjectImage: { type: String },
 }, { timestamps: true });
 
-export default mongoose.models.Architect || mongoose.model<IArchitect>('Architect', ArchitectSchema);
+// Fix for Next.js hot-reloading with Mongoose
+if (mongoose.models.Architect) {
+  delete mongoose.models.Architect;
+}
+
+export default mongoose.model<IArchitect>('Architect', ArchitectSchema);

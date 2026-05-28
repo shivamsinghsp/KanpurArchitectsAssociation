@@ -7,6 +7,8 @@ export interface IInquiry extends Document {
   message: string;
   status: 'unread' | 'read';
   createdAt: Date;
+  updatedAt: Date;
+  id?: string;
 }
 
 const InquirySchema: Schema = new Schema(
@@ -20,4 +22,9 @@ const InquirySchema: Schema = new Schema(
   { timestamps: true }
 );
 
-export default mongoose.models.Inquiry || mongoose.model<IInquiry>('Inquiry', InquirySchema);
+// Fix for Next.js hot-reloading with Mongoose
+if (mongoose.models.Inquiry) {
+  delete mongoose.models.Inquiry;
+}
+
+export default mongoose.model<IInquiry>('Inquiry', InquirySchema);
