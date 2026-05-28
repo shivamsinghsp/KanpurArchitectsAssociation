@@ -13,6 +13,9 @@ export interface IEvent extends Document {
   gallery?: string[];
   description?: string;
   schedule?: { time: string; activity: string }[];
+  createdAt: Date;
+  updatedAt: Date;
+  id?: string;
 }
 
 const EventSchema: Schema = new Schema({
@@ -37,4 +40,9 @@ const EventSchema: Schema = new Schema({
   }]
 }, { timestamps: true });
 
-export default mongoose.models.Event || mongoose.model<IEvent>('Event', EventSchema);
+// Fix for Next.js hot-reloading with Mongoose
+if (mongoose.models.Event) {
+  delete mongoose.models.Event;
+}
+
+export default mongoose.model<IEvent>('Event', EventSchema);

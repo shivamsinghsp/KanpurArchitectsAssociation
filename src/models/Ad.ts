@@ -9,6 +9,7 @@ export interface IAd extends Document {
   isActive: boolean;
   createdAt: Date;
   updatedAt: Date;
+  id?: string;
 }
 
 const AdSchema: Schema = new Schema(
@@ -29,4 +30,9 @@ const AdSchema: Schema = new Schema(
   }
 );
 
-export default mongoose.models.Ad || mongoose.model<IAd>('Ad', AdSchema);
+// Fix for Next.js hot-reloading with Mongoose
+if (mongoose.models.Ad) {
+  delete mongoose.models.Ad;
+}
+
+export default mongoose.model<IAd>('Ad', AdSchema);

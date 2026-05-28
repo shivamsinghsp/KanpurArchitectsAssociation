@@ -63,7 +63,7 @@ export function UpcomingEvents() {
         {/* Header Section */}
         <div className="mb-20">
           <p className="text-[#867C7D] text-[10px] md:text-[11px] font-bold tracking-[2px] uppercase mb-4">
-            What's Coming
+            What&apos;s Coming
           </p>
           <h2 className="text-[#958B8C] font-display text-4xl md:text-5xl lg:text-[56px] uppercase leading-[1.1] tracking-wide flex flex-col md:flex-row gap-0 md:gap-4">
             <span>Upcoming</span>

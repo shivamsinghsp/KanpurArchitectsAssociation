@@ -52,9 +52,10 @@ export async function createArchitect(formData: FormData) {
     .flatMap(t => t.split(","))
     .map(t => t.trim())
     .filter(t => t !== "");
+  const latestProjectName = formData.get("latestProjectName") as string;
   const role = formData.get("role") as string || "Member";
 
-  // Handle Image Upload
+  // Handle Profile Image Upload
   const imageFile = formData.get("image") as File;
   let imageUrl = "";
 
@@ -62,6 +63,16 @@ export async function createArchitect(formData: FormData) {
     const arrayBuffer = await imageFile.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
     imageUrl = await uploadImageToCloudinary(buffer, "architects");
+  }
+
+  // Handle Latest Project Image Upload
+  const latestProjectImageFile = formData.get("latestProjectImage") as File;
+  let latestProjectImageUrl = "";
+
+  if (latestProjectImageFile && latestProjectImageFile.size > 0) {
+    const arrayBuffer = await latestProjectImageFile.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    latestProjectImageUrl = await uploadImageToCloudinary(buffer, "projects");
   }
 
   await Architect.create({
@@ -76,6 +87,8 @@ export async function createArchitect(formData: FormData) {
     projects,
     tags,
     role,
+    latestProjectName,
+    latestProjectImage: latestProjectImageUrl,
     image: imageUrl,
     initials: getInitials(name),
     avatarColor: getRandomColor(),
@@ -107,17 +120,27 @@ export async function updateArchitect(id: string, formData: FormData) {
     .map(t => t.trim())
     .filter(t => t !== "");
 
-  // Handle Image Upload
+  const latestProjectName = formData.get("latestProjectName") as string;
+
+  // Handle Profile Image Upload
   const imageFile = formData.get("image") as File;
   let updateData: any = {
     name, studio, email, phone, coaRegistration, 
-    officeLocation, quote, experience, projects, tags
+    officeLocation, quote, experience, projects, tags, latestProjectName
   };
 
   if (imageFile && imageFile.size > 0) {
     const arrayBuffer = await imageFile.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
     updateData.image = await uploadImageToCloudinary(buffer, "architects");
+  }
+
+  // Handle Latest Project Image Upload
+  const latestProjectImageFile = formData.get("latestProjectImage") as File;
+  if (latestProjectImageFile && latestProjectImageFile.size > 0) {
+    const arrayBuffer = await latestProjectImageFile.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    updateData.latestProjectImage = await uploadImageToCloudinary(buffer, "projects");
   }
 
   await Architect.findByIdAndUpdate(id, updateData);
@@ -132,8 +155,13 @@ export async function deleteArchitect(id: string) {
   await verifyAuth();
   await connectToDatabase();
   const arch = await Architect.findById(id);
-  if (arch && arch.image) {
-    await deleteImageFromCloudinary(arch.image);
+  if (arch) {
+    if (arch.image) {
+      await deleteImageFromCloudinary(arch.image);
+    }
+    if (arch.latestProjectImage) {
+      await deleteImageFromCloudinary(arch.latestProjectImage);
+    }
   }
   await Architect.findByIdAndDelete(id);
   revalidatePath("/");

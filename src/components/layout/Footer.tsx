@@ -89,7 +89,7 @@ export function Footer() {
                 KANPUR<span className="text-[#A89292]">.</span>ARCHITECTS ASSOCIATION
               </h3>
               <p className="text-[#7A7275] text-[12px] mb-6 max-w-[280px] font-light leading-[1.6]">
-                Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.
+                Kanpur&apos;s premier platform for discovering exceptional architects, designers, and urban planners.
               </p>
 
               <div className="flex gap-3">
