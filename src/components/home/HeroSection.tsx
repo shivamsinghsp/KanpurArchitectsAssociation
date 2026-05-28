@@ -10,11 +10,11 @@ export function HeroSection() {
       {/* Full-bleed Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/JK Temple.jpeg"
-          alt="JK Temple Kanpur"
+          src="/jk-temple-kanpur-hero.png"
+          alt="Majestic JK Temple Kanpur at Sunset"
           fill
           sizes="100vw"
-          className="object-cover opacity-90"
+          className="object-cover opacity-[0.85]"
           priority
         />
         {/* Very light overlay just for text readability */}
