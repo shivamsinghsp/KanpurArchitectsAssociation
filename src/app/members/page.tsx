@@ -2,22 +2,12 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { connectToDatabase } from '@/lib/db';
-import Founder from '@/models/Founder';
 import Architect from '@/models/Architect';
-import { FounderShowcase } from '@/components/home/FounderShowcase';
 
 export const dynamic = 'force-dynamic';
 
 export default async function MembersPage() {
   await connectToDatabase();
-
-  // Fetch Founders
-  const rawFounders = await Founder.find({ isActive: true }).sort({ order: 1 }).lean();
-  const founders = rawFounders.map(doc => {
-    const f = { ...doc } as any;
-    f._id = f._id.toString();
-    return f;
-  });
 
   // Fetch all other Members (Architects)
   const rawArchitects = await Architect.find().collation({ locale: 'en', strength: 2 }).sort({ name: 1 }).lean();
@@ -43,15 +33,16 @@ export default async function MembersPage() {
     <div className="min-h-screen bg-[#F5F0EB]">
       {/* Hero Section for Members Page */}
       <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-charcoal text-white">
-        <div className="absolute inset-0 z-0 opacity-20">
+        <div className="absolute inset-0 z-0">
           <Image
-            src="/modern-luxury-house.png"
-            alt="Architecture Background"
+            src="/kanpur-central-station.png"
+            alt="Kanpur Central Station Architecture"
             fill
-            className="object-cover object-center grayscale"
+            sizes="100vw"
+            className="object-cover object-center opacity-40"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/80 to-charcoal"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/50 to-charcoal/90"></div>
         </div>
 
         <div className="container mx-auto px-6 md:px-12 relative z-10">
@@ -75,13 +66,8 @@ export default async function MembersPage() {
         </div>
       </section>
 
-      {/* Founder Showcase Section */}
-      <div className="relative z-20 -mt-8 md:-mt-12 bg-[#F5F0EB] rounded-t-[40px] md:rounded-t-[60px] overflow-hidden pt-12 md:pt-20">
-        <FounderShowcase founders={founders} />
-      </div>
-
       {/* General Members / Architects Directory */}
-      <section className="py-20 md:py-32 bg-white relative z-20">
+      <section className="relative z-20 -mt-8 md:-mt-12 bg-white rounded-t-[40px] md:rounded-t-[60px] py-20 md:py-32">
         <div className="container mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
             <div>

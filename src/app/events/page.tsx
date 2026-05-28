@@ -25,8 +25,8 @@ export default async function EventsPage() {
         {/* Background Building Image */}
         <div className="absolute inset-0 w-full h-full z-0">
           <Image
-            src="/events-hero.jpeg"
-            alt="Modern Architecture Building"
+            src="/kanpur-ganga-barrage.png"
+            alt="Kanpur Ganga Barrage"
             fill
             sizes="100vw"
             className="object-cover object-center"

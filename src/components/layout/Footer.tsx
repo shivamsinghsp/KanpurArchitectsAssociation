@@ -106,9 +106,9 @@ export function Footer() {
               <div>
                 <h4 className="text-[#867C7D] text-[9px] font-bold tracking-[2px] uppercase mb-4">Platform</h4>
                 <ul className="space-y-3">
-                  <li><Link href="/membership" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Membership Directory</Link></li>
+                  <li><Link href="/members" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Our Members</Link></li>
+                  <li><Link href="/membership" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Membership</Link></li>
                   <li><Link href="/events" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Architecture Events</Link></li>
-                  <li><Link href="/#visionaries" className="text-charcoal/80 text-[12px] hover:text-[#A89292] transition-colors font-medium">Featured Talent</Link></li>
                 </ul>
               </div>
 

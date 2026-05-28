@@ -29,7 +29,7 @@ export async function VisionaryArchitects() {
               <span className="text-[#B78B5A] italic">Architects</span>
             </h2>
           </div>
-          <Link href="/membership" className="border border-black/10 rounded-[50px] px-8 py-[10px] text-[10px] font-bold tracking-[1.5px] uppercase text-charcoal hover:bg-white transition-colors duration-200">
+          <Link href="/members" className="border border-black/10 rounded-[50px] px-8 py-[10px] text-[10px] font-bold tracking-[1.5px] uppercase text-charcoal hover:bg-white transition-colors duration-200">
             View All &rarr;
           </Link>
         </div>
