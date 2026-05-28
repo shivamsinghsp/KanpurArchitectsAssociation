@@ -10,16 +10,16 @@ export function HeroSection() {
       {/* Full-bleed Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/jk-temple-hd.jpg"
+          src="/JK Temple.jpeg"
           alt="JK Temple Kanpur"
           fill
           sizes="100vw"
-          className="object-cover opacity-60"
+          className="object-cover opacity-90"
           priority
         />
-        {/* Multi-layer overlays for depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/40 via-transparent to-charcoal/70"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/20 via-transparent to-charcoal/20"></div>
+        {/* Very light overlay just for text readability */}
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"></div>
       </div>
 
       {/* Decorative Elements */}
