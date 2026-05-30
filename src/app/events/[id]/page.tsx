@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!event) return { title: "Event Not Found" };
 
   return {
-    title: `${event.title} | Kanpur Architects Association`,
+    title: `${event.title} | Kanpur Architect Association`,
     description: event.description?.substring(0, 150) || `Join us for the ${event.title}`,
   };
 }

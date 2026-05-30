@@ -23,7 +23,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'Kanpur Architects Association',
+  title: 'Kanpur Architect Association',
   description: "Kanpur's premier platform for discovering exceptional architects, designers, and urban planners.",
 };
 

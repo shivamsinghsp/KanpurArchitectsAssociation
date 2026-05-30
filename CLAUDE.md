@@ -1,4 +1,4 @@
-# Kanpur Architects: Legacy HTML to Next.js Migration Guide (Sprints 1-6)
+# Kanpur Architect: Legacy HTML to Next.js Migration Guide (Sprints 1-6)
 
 This document serves as the master guide for converting the legacy monolithic `index.html` into the enterprise-grade Next.js 15 architecture.
 

@@ -14,7 +14,7 @@ export function HeroSection() {
           alt="JK Temple Kanpur"
           fill
           sizes="100vw"
-          className="object-cover opacity-90"
+          className="object-cover object-top opacity-90"
           priority
         />
         {/* Soft, balanced overlay to ensure white text is readable against the white marble temple */}
@@ -54,7 +54,7 @@ export function HeroSection() {
         >
           <Image
             src="/Logo.png"
-            alt="Kanpur Architects Association Logo"
+            alt="Kanpur Architect Association Logo"
             fill
             sizes="(max-width: 768px) 200px, (max-width: 1024px) 280px, 320px"
             className="object-contain"
@@ -62,7 +62,7 @@ export function HeroSection() {
           />
         </motion.div>
 
-        {/* "Kanpur Architects Association" */}
+        {/* "Kanpur Architect Association" */}
         <div className="overflow-hidden mb-4 md:mb-6">
           <motion.h1
             initial={{ y: "110%" }}
@@ -70,7 +70,7 @@ export function HeroSection() {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.7 }}
             className="font-display text-[40px] md:text-[60px] lg:text-[80px] leading-[1.1] uppercase tracking-[0.04em] text-white drop-shadow-xl"
           >
-            Kanpur <span className="text-[#E5B869] italic drop-shadow-md">Architects</span> <br className="hidden md:block" /> Association
+            Kanpur <span className="text-[#E5B869] italic drop-shadow-md">Architect</span> <br className="hidden md:block" /> Association
           </motion.h1>
         </div>
 

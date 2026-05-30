@@ -20,7 +20,7 @@ export function CTASection() {
 
             </h2>
             <p className="text-white/90 text-[13px] md:text-[14px] leading-[1.6] font-light max-w-[500px] tracking-wide">
-              Join the Kanpur Architects Association to connect, collaborate, and contribute to the future of architectural excellence.
+              Join the Kanpur Architect Association to connect, collaborate, and contribute to the future of architectural excellence.
             </p>
           </div>
 

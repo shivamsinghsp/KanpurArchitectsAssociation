@@ -3,6 +3,7 @@ import mongoose, { Schema, Document } from 'mongoose';
 export interface IArchitect extends Document {
   name: string;
   email?: string;
+  password?: string;
   phone?: string;
   coaRegistration?: string;
   studio: string;
@@ -27,6 +28,7 @@ export interface IArchitect extends Document {
 const ArchitectSchema: Schema = new Schema({
   name: { type: String, required: true },
   email: { type: String },
+  password: { type: String },
   phone: { type: String },
   coaRegistration: { type: String },
   studio: { type: String, required: true },

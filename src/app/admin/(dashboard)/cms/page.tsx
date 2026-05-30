@@ -25,7 +25,7 @@ const mockSections = [
     title: 'About Section',
     sectionType: 'about',
     content: {
-      heading: 'About Kanpur Architects Association',
+      heading: 'About Kanpur Architect Association',
       body: 'A premier association dedicated to promoting architectural excellence in Kanpur and beyond.',
     },
     isActive: true,

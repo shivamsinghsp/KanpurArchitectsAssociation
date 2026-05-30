@@ -208,7 +208,7 @@ export default function ContactPage() {
                     </div>
                     <h4 className="text-[18px] font-bold text-charcoal mb-2">Message Sent Successfully!</h4>
                     <p className="text-[13px] text-[#7A7275] max-w-sm font-light leading-[1.6]">
-                      Thank you for contacting Kanpur Architects Association. We have received your inquiry and our team will get back to you shortly.
+                      Thank you for contacting Kanpur Architect Association. We have received your inquiry and our team will get back to you shortly.
                     </p>
                     <button
                       onClick={() => setStatus("idle")}

@@ -4,11 +4,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useSession, signIn, signOut } from 'next-auth/react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export function Header() {
-  const { data: session, status } = useSession();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -121,7 +119,7 @@ export function Header() {
               }`}>
               <Image
                 src="/Logo.png"
-                alt="Kanpur Architects Association Logo"
+                alt="Kanpur Architect Association Logo"
                 fill
                 sizes="(max-width: 768px) 64px, 80px"
                 className={`object-contain transition-all duration-300 ${!useDarkText ? 'drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]' : 'drop-shadow-sm'}`}
@@ -131,7 +129,7 @@ export function Header() {
             <div className="hidden sm:flex flex-col justify-center">
               <span className={`font-display font-bold leading-tight group-hover:text-[#B78B5A] transition-all duration-300 ${useDarkText ? 'text-charcoal text-[16px] md:text-[19px]' : 'text-white text-[18px] md:text-[22px]'
                 }`}>
-                Kanpur Architects
+                Kanpur Architect
               </span>
               <span className={`font-sans text-[10px] md:text-[11px] tracking-[0.2em] uppercase font-semibold transition-colors duration-300 ${useDarkText ? 'text-[#867C7D]' : 'text-white/70'
                 }`}>
@@ -158,34 +156,15 @@ export function Header() {
 
           {/* Login Button & Mobile Toggle */}
           <div className="flex items-center gap-4 md:gap-6">
-            {status === "loading" ? (
-               <div className={`hidden md:flex px-8 py-3 rounded-[50px] text-[11px] font-bold tracking-[0.15em] transition-all duration-300 shadow-md ${useDarkText ? 'bg-charcoal/50 text-white/50' : 'bg-white/10 text-white/50 border border-white/20'}`}>...</div>
-            ) : session ? (
-              <div className="hidden md:flex items-center gap-4">
-                {session.user?.image && (
-                  <Image src={session.user.image} alt={session.user.name || "User"} width={32} height={32} className="rounded-full" />
-                )}
-                <button
-                  onClick={() => signOut()}
-                  className={`px-8 py-3 rounded-[50px] text-[11px] font-bold tracking-[0.15em] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 ${useDarkText
-                      ? 'bg-charcoal text-white hover:bg-[#867C7D]'
-                      : 'bg-white/10 text-white border border-white/20 hover:bg-white hover:text-charcoal backdrop-blur-md'
-                    }`}
-                >
-                  LOGOUT
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => signIn('google')}
-                className={`hidden md:flex px-8 py-3 rounded-[50px] text-[11px] font-bold tracking-[0.15em] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 ${useDarkText
-                    ? 'bg-charcoal text-white hover:bg-[#867C7D]'
-                    : 'bg-white/10 text-white border border-white/20 hover:bg-white hover:text-charcoal backdrop-blur-md'
-                  }`}
-              >
-                LOGIN
-              </button>
-            )}
+            <Link
+              href="/dashboard"
+              className={`hidden md:flex px-8 py-3 rounded-[50px] text-[11px] font-bold tracking-[0.15em] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 ${useDarkText
+                  ? 'bg-charcoal text-white hover:bg-[#867C7D]'
+                  : 'bg-white/10 text-white border border-white/20 hover:bg-white hover:text-charcoal backdrop-blur-md'
+                }`}
+            >
+              MEMBERS PORTAL
+            </Link>
 
             <button
               className={`lg:hidden focus:outline-none p-2 relative z-50 hover:text-[#B78B5A] transition-colors ${useDarkText ? 'text-charcoal' : 'text-white'
@@ -221,32 +200,13 @@ export function Header() {
                   {link.name}
                 </Link>
               ))}
-              {status === "loading" ? null : session ? (
-                <div className="flex flex-col items-center gap-4 mt-8 w-full max-w-xs">
-                   {session.user?.image && (
-                    <Image src={session.user.image} alt={session.user.name || "User"} width={48} height={48} className="rounded-full" />
-                  )}
-                  <button
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      signOut();
-                    }}
-                    className="px-10 py-4 rounded-[50px] bg-charcoal text-white font-bold tracking-[0.15em] w-full text-center shadow-lg text-sm"
-                  >
-                    LOGOUT
-                  </button>
-                </div>
-              ) : (
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    signIn('google');
-                  }}
-                  className="mt-8 px-10 py-4 rounded-[50px] bg-charcoal text-white font-bold tracking-[0.15em] w-full max-w-xs text-center shadow-lg text-sm"
-                >
-                  LOGIN
-                </button>
-              )}
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-8 px-10 py-4 rounded-[50px] bg-charcoal text-white font-bold tracking-[0.15em] w-full max-w-xs text-center shadow-lg text-sm"
+              >
+                MEMBERS PORTAL
+              </Link>
             </nav>
           </motion.div>
         )}

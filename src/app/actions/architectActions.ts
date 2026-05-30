@@ -5,7 +5,7 @@ import Architect from "@/models/Architect";
 import { uploadImageToCloudinary, deleteImageFromCloudinary } from "@/lib/cloudinary";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { verifyAuth } from "@/lib/auth";
+import { verifyAuth, verifyArchitectAuth } from "@/lib/auth";
 
 function getInitials(name: string) {
   return name
@@ -167,4 +167,55 @@ export async function deleteArchitect(id: string) {
   revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/membership");
+}
+
+export async function updateArchitectProfile(formData: FormData) {
+  const payload = await verifyArchitectAuth();
+  await connectToDatabase();
+
+  const id = payload.id;
+  const name = formData.get("name") as string;
+  const studio = formData.get("studio") as string;
+  const phone = formData.get("phone") as string;
+  const coaRegistration = formData.get("coaRegistration") as string;
+  const officeLocation = formData.get("officeLocation") as string;
+  const quote = formData.get("quote") as string;
+  const experience = parseInt(formData.get("experience") as string) || 0;
+  const projects = parseInt(formData.get("projects") as string) || 0;
+  const tagsRaw = formData.getAll("tags") as string[];
+  const tags = tagsRaw
+    .flatMap(t => t.split(","))
+    .map(t => t.trim())
+    .filter(t => t !== "");
+
+  const latestProjectName = formData.get("latestProjectName") as string;
+
+  let updateData: any = {
+    name, studio, phone, coaRegistration, 
+    officeLocation, quote, experience, projects, tags, latestProjectName
+  };
+
+  // Handle Profile Image Upload
+  const imageFile = formData.get("image") as File;
+  if (imageFile && imageFile.size > 0) {
+    const arrayBuffer = await imageFile.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    updateData.image = await uploadImageToCloudinary(buffer, "architects");
+  }
+
+  // Handle Latest Project Image Upload
+  const latestProjectImageFile = formData.get("latestProjectImage") as File;
+  if (latestProjectImageFile && latestProjectImageFile.size > 0) {
+    const arrayBuffer = await latestProjectImageFile.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    updateData.latestProjectImage = await uploadImageToCloudinary(buffer, "projects");
+  }
+
+  await Architect.findByIdAndUpdate(id, updateData);
+
+  revalidatePath("/");
+  revalidatePath("/membership");
+  revalidatePath(`/architects/${id}`);
+  
+  return { success: true };
 }

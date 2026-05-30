@@ -57,7 +57,7 @@ export function FounderShowcase({ founders }: { founders: any[] }) {
             className="md:max-w-lg border-l border-[#1A1A1A]/10 pl-4 md:pl-6 mb-1 md:mb-2"
           >
             <p className="text-[#867C7D] text-[12px] md:text-[14px] leading-[1.6] font-light">
-              Masterminds behind the Kanpur Architects Association, bringing decades of unparalleled expertise to shape the skyline and foster a legacy of architectural excellence.
+              Masterminds behind the Kanpur Architect Association, bringing decades of unparalleled expertise to shape the skyline and foster a legacy of architectural excellence.
             </p>
           </motion.div>
         </div>

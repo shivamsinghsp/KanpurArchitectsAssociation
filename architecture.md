@@ -3,7 +3,7 @@
 **Version:** 1.0  
 **Date:** May 18, 2026  
 **Classification:** Technical Architecture Document  
-**Prepared for:** Kanpur Architects Platform
+**Prepared for:** Kanpur Architect Platform
 
 ---
 
@@ -767,7 +767,7 @@ export async function sendOTP(phone: string) {
   });
   
   // Send via SMS provider
-  await sendSMS(phone, `Your Kanpur Architects OTP is: ${otp}`);
+  await sendSMS(phone, `Your Kanpur Architect OTP is: ${otp}`);
   
   return { message: 'OTP sent successfully' };
 }

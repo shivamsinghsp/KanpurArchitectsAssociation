@@ -3,20 +3,95 @@
 import { connectToDatabase } from '@/lib/db';
 import Application from '@/models/Application';
 import { revalidatePath } from 'next/cache';
-import { verifyAuth } from '@/lib/auth';
+import { verifyAuth, hashPassword } from '@/lib/auth';
+import { uploadImageToCloudinary } from '@/lib/cloudinary';
+import Architect from '@/models/Architect';
+import { sendArchitectWelcomeEmail } from '@/lib/email';
 
-export async function submitApplication(data: {
-  name: string;
-  email: string;
-  phone: string;
-  coaRegistration: string;
-  firmName?: string;
-  officeLocation: string;
-  summary?: string;
-}) {
+function getInitials(name: string) {
+  return name
+    .replace(/^Ar\.\s*/i, "")
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .substring(0, 2)
+    .toUpperCase();
+}
+
+function getRandomColor() {
+  const colors = [
+    "bg-[#867C7D]", "bg-[#A89292]", "bg-[#C4A484]", 
+    "bg-[#B78B5A]", "bg-[#5A6B5D]", "bg-[#4A5D6A]"
+  ];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function getRandomGradient() {
+  const gradients = [
+    "from-[#F5F0EB] to-[#FFFFFF]",
+    "from-[#EDE8E3] to-[#F5F0EB]",
+    "from-[#F5F0EB] to-[#F9F6F3]"
+  ];
+  return gradients[Math.floor(Math.random() * gradients.length)];
+}
+
+export async function submitApplication(formData: FormData) {
   try {
     await connectToDatabase();
-    await Application.create(data);
+    
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const phone = formData.get("phone") as string;
+    const coaRegistration = formData.get("coaRegistration") as string;
+    const firmName = formData.get("studio") as string || formData.get("firmName") as string;
+    const officeLocation = formData.get("officeLocation") as string;
+    const summary = formData.get("quote") as string || formData.get("summary") as string;
+    const experience = parseInt(formData.get("experience") as string) || 0;
+    const projects = parseInt(formData.get("projects") as string) || 0;
+    const tagsRaw = formData.getAll("tags") as string[];
+    const tags = tagsRaw
+      .flatMap(t => t.split(","))
+      .map(t => t.trim())
+      .filter(t => t !== "");
+    const latestProjectName = formData.get("latestProjectName") as string;
+
+    // Handle Profile Image Upload
+    const imageFile = formData.get("image") as File;
+    let imageUrl = "";
+
+    if (imageFile && imageFile.size > 0) {
+      const arrayBuffer = await imageFile.arrayBuffer();
+      const buffer = Buffer.from(arrayBuffer);
+      imageUrl = await uploadImageToCloudinary(buffer, "applications");
+    }
+
+    // Handle Latest Project Image Upload
+    const latestProjectImageFile = formData.get("latestProjectImage") as File;
+    let latestProjectImageUrl = "";
+
+    if (latestProjectImageFile && latestProjectImageFile.size > 0) {
+      const arrayBuffer = await latestProjectImageFile.arrayBuffer();
+      const buffer = Buffer.from(arrayBuffer);
+      latestProjectImageUrl = await uploadImageToCloudinary(buffer, "projects");
+    }
+
+    const applicationData = {
+      name,
+      email,
+      phone,
+      coaRegistration,
+      firmName,
+      officeLocation,
+      summary,
+      experience,
+      projects,
+      tags,
+      latestProjectName,
+      latestProjectImage: latestProjectImageUrl,
+      image: imageUrl,
+    };
+
+    await Application.create(applicationData);
     revalidatePath('/admin');
     revalidatePath('/admin/applications');
     return { success: true };
@@ -57,9 +132,54 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
   try {
     await verifyAuth();
     await connectToDatabase();
-    await Application.findByIdAndUpdate(id, { status });
+    
+    const app = await Application.findById(id);
+    if (!app) {
+      throw new Error("Application not found");
+    }
+
+    // If it's already approved, maybe we shouldn't create it again, but we just update status
+    // To prevent duplicate architects if admin clicks multiple times (though UI might hide it)
+    if (status === 'approved' && app.status !== 'approved') {
+      // Generate a simple secure 8-character password
+      const plainPassword = Math.random().toString(36).slice(-8);
+      const hashedPassword = await hashPassword(plainPassword);
+
+      await Architect.create({
+        name: app.name,
+        studio: app.firmName || 'Independent',
+        email: app.email,
+        password: hashedPassword,
+        phone: app.phone,
+        coaRegistration: app.coaRegistration,
+        officeLocation: app.officeLocation,
+        quote: app.summary,
+        experience: app.experience || 0,
+        projects: app.projects || 0,
+        tags: app.tags || [],
+        role: "Member",
+        latestProjectName: app.latestProjectName,
+        latestProjectImage: app.latestProjectImage,
+        image: app.image,
+        initials: getInitials(app.name),
+        avatarColor: getRandomColor(),
+        coverGradient: getRandomGradient(),
+      });
+
+      // Send the email if they provided an email address
+      if (app.email) {
+        await sendArchitectWelcomeEmail(app.email, app.name, plainPassword);
+      }
+    }
+
+    app.status = status;
+    await app.save();
+
     revalidatePath('/admin');
     revalidatePath('/admin/applications');
+    revalidatePath('/');
+    revalidatePath('/membership');
+    revalidatePath('/members');
     return { success: true };
   } catch (error: any) {
     console.error("Error updating application status:", error);

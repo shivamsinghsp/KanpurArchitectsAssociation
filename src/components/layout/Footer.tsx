@@ -86,7 +86,7 @@ export function Footer() {
             {/* Logo and Social */}
             <div className="md:col-span-4 pr-0 md:pr-6">
               <h3 className="font-display text-[18px] text-charcoal mb-4 tracking-wider">
-                KANPUR<span className="text-[#A89292]">.</span>ARCHITECTS ASSOCIATION
+                KANPUR<span className="text-[#A89292]">.</span>ARCHITECT ASSOCIATION
               </h3>
               <p className="text-[#7A7275] text-[12px] mb-6 max-w-[280px] font-light leading-[1.6]">
                 Kanpur&apos;s premier platform for discovering exceptional architects, designers, and urban planners.
@@ -135,7 +135,7 @@ export function Footer() {
 
           {/* Bottom Section */}
           <div className="flex flex-col md:flex-row justify-between items-center text-[#867C7D] text-[11px] font-light border-t border-[#867C7D]/10 pt-6">
-            <p className="mb-4 md:mb-0">&copy; {new Date().getFullYear()} Kanpur Architects Association. All rights reserved.</p>
+            <p className="mb-4 md:mb-0">&copy; {new Date().getFullYear()} Kanpur Architect Association. All rights reserved.</p>
             <div className="flex flex-col md:flex-row items-center">
               <p className="text-[10px] md:text-[11px] bg-[#EDE8E3] px-3 py-1 rounded-full text-[#7A7275] font-medium tracking-wide">
                 Designed & Developed by <a href="https://www.rapsora.com" target="_blank" rel="noopener noreferrer" className="text-[#A89292] font-bold hover:underline transition-all">RapSora</a>

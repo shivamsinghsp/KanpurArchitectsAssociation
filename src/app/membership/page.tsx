@@ -37,7 +37,7 @@ export default async function MembershipPage() {
             </h1>
 
             <p className="text-[#7A7A7A] text-[14px] md:text-[15px] leading-[1.7] font-light max-w-md mb-12">
-              Apply to become a verified member of the Kanpur Architects Association and join a community of the finest architectural minds.
+              Apply to become a verified member of the Kanpur Architect Association and join a community of the finest architectural minds.
             </p>
 
             {/* Scroll to register button */}

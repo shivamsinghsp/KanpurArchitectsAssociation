@@ -11,10 +11,10 @@ export const dynamic = 'force-dynamic';
 export default async function EventsPage() {
   await connectToDatabase();
   const dbEvents = await Event.find().sort({ date: 1 }).lean();
-  
+
   // Serialize Mongoose docs for Client Component
   const serializedEvents = JSON.parse(JSON.stringify(dbEvents));
-  
+
   const ads = await getActiveAdsForPage('events');
 
   return (
@@ -47,7 +47,7 @@ export default async function EventsPage() {
             </p>
 
             <h1 className="font-display text-[40px] md:text-[56px] lg:text-[68px] leading-[1.05] uppercase tracking-wide mb-6 text-white">
-              Architecture<br />
+              Architect<br />
               <span className="text-[#EAE5DF] italic">Events</span> in Kanpur
             </h1>
 

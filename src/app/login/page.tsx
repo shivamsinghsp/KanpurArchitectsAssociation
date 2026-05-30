@@ -1,28 +1,49 @@
 "use client";
 
-import React, { useEffect, Suspense } from 'react';
-import { signIn, useSession } from 'next-auth/react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-function LoginContent() {
-  const { data: session, status } = useSession();
+export default function LoginPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get('callbackUrl') || '/';
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    if (status === 'authenticated') {
-      router.push(callbackUrl);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError('');
+
+    try {
+      const res = await fetch('/api/auth/architect-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        router.push('/dashboard');
+        router.refresh();
+      } else {
+        setError(data.error || 'Invalid login credentials');
+      }
+    } catch (err) {
+      setError('An error occurred during login.');
+    } finally {
+      setIsLoading(false);
     }
-  }, [status, router, callbackUrl]);
+  };
 
   return (
-    <>
-      <Link href="/" className="absolute top-8 left-8 md:top-12 md:left-12 flex items-center gap-2 text-[#867C7D] hover:text-[#B78B5A] transition-colors text-[11px] font-bold tracking-[0.2em] uppercase">
+    <main className="min-h-screen bg-[#F5F3EE] flex flex-col items-center justify-center p-6 selection:bg-[#B78B5A] selection:text-white relative">
+      <Link href="/" className="absolute top-8 left-8 md:top-12 md:left-12 flex items-center gap-2 text-[#867C7D] hover:text-[#B78B5A] transition-colors text-[11px] font-bold tracking-[0.2em] uppercase z-10">
         <ArrowLeft size={16} />
         Back to Home
       </Link>
@@ -38,35 +59,55 @@ function LoginContent() {
           </div>
         </div>
 
-        <h1 className="font-display text-3xl text-charcoal mb-3">Welcome Back</h1>
+        <h1 className="font-display text-3xl text-charcoal mb-3">Members Login</h1>
         <p className="text-[#867C7D] text-sm mb-10 leading-relaxed">
-          Sign in to access exclusive content, events, and membership features.
+          Sign in to manage your architect profile and portfolio.
         </p>
 
-        <button
-          onClick={() => signIn('google', { callbackUrl })}
-          disabled={status === 'loading'}
-          className="w-full flex items-center justify-center gap-4 bg-white border border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-3.5 px-6 rounded-xl transition-all shadow-sm disabled:opacity-50"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22.56 12.25C22.56 11.47 22.49 10.72 22.36 10H12V14.26H17.92C17.67 15.63 16.89 16.78 15.72 17.57V20.34H19.29C21.37 18.42 22.56 15.6 22.56 12.25Z" fill="#4285F4"/>
-            <path d="M12 23C14.97 23 17.46 22.02 19.29 20.34L15.72 17.57C14.73 18.23 13.48 18.63 12 18.63C9.13 18.63 6.7 16.69 5.82 14.1H2.13V16.96C3.96 20.59 7.68 23 12 23Z" fill="#34A853"/>
-            <path d="M5.82 14.1C5.59 13.44 5.46 12.73 5.46 12C5.46 11.27 5.59 10.56 5.82 9.9V7.04H2.13C1.37 8.56 0.94 10.23 0.94 12C0.94 13.77 1.37 15.44 2.13 16.96L5.82 14.1Z" fill="#FBBC05"/>
-            <path d="M12 5.38C13.62 5.38 15.07 5.94 16.21 7.02L19.36 3.87C17.45 2.09 14.97 1 12 1C7.68 1 3.96 3.41 2.13 7.04L5.82 9.9C6.7 7.31 9.13 5.38 12 5.38Z" fill="#EA4335"/>
-          </svg>
-          {status === 'loading' ? 'Loading...' : 'Continue with Google'}
-        </button>
-      </motion.div>
-    </>
-  );
-}
+        {error && (
+          <div className="mb-6 p-3 bg-red-50 border border-red-100 text-red-600 rounded-xl text-sm">
+            {error}
+          </div>
+        )}
 
-export default function LoginPage() {
-  return (
-    <main className="min-h-screen bg-[#F5F3EE] flex flex-col items-center justify-center p-6 selection:bg-[#B78B5A] selection:text-white">
-      <Suspense fallback={<div className="text-charcoal font-bold tracking-widest uppercase">Loading...</div>}>
-        <LoginContent />
-      </Suspense>
+        <form onSubmit={handleSubmit} className="space-y-6 text-left">
+          <div>
+            <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Email Address</label>
+            <input 
+              type="email" 
+              required 
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="hello@example.com" 
+              className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+            />
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Password</label>
+            <input 
+              type="password" 
+              required 
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••" 
+              className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="w-full flex items-center justify-center gap-2 bg-charcoal hover:bg-[#2A2A2A] text-white py-4 rounded-xl text-[12px] font-bold tracking-[0.2em] uppercase transition-colors disabled:opacity-70 mt-4"
+          >
+            {isLoading ? (
+              <><Loader2 size={16} className="animate-spin" /> Authenticating...</>
+            ) : (
+              'Login'
+            )}
+          </button>
+        </form>
+      </motion.div>
     </main>
   );
 }

@@ -45,7 +45,7 @@ export default async function PresidentPage() {
 
             <div className="space-y-6 text-[#867C7D] text-[15px] md:text-[16px] leading-[1.8] font-light">
               <p>
-                Ar. Anil Kumar Verma is a distinguished architect with over three decades of experience in shaping the urban landscape of Kanpur and beyond. As the President of the Kanpur Architects Association, he has been a pivotal force in advocating for sustainable design, ethical practices, and professional excellence within the architectural community.
+                Ar. Anil Kumar Verma is a distinguished architect with over three decades of experience in shaping the urban landscape of Kanpur and beyond. As the President of the Kanpur Architect Association, he has been a pivotal force in advocating for sustainable design, ethical practices, and professional excellence within the architectural community.
               </p>
               <p>
                 His visionary approach goes beyond creating aesthetically pleasing structures; it encompasses a deep understanding of cultural heritage, environmental sustainability, and functional efficiency. Under his leadership, the association has launched numerous initiatives aimed at bridging the gap between academia and industry.

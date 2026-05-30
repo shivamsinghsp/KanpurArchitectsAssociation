@@ -8,7 +8,7 @@ import { verifyAuth } from '@/lib/auth';
 const defaultSettings: Record<string, string> = {
   siteEmail: 'hello@kanpurarchitects.in',
   sitePhone: '+91 512 XXX XXXX',
-  siteAddress: 'Kanpur Architects Council, Civil Lines, Kanpur, UP 208001',
+  siteAddress: 'Kanpur Architect Council, Civil Lines, Kanpur, UP 208001',
   workingHours: 'Mon-Sat, 10:00 AM — 6:00 PM',
 };
 

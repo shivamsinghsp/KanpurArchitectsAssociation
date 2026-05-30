@@ -67,23 +67,50 @@ export default function ApplicationsPage() {
             <div key={app.id} className="bg-white rounded-2xl p-6 shadow-sm border border-black/5 flex flex-col md:flex-row gap-6">
               
               <div className="flex-1 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-charcoal">{app.name}</h3>
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-                    app.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                    app.status === 'approved' ? 'bg-green-100 text-green-800' :
-                    'bg-red-100 text-red-800'
-                  }`}>
-                    {app.status}
-                  </span>
+                <div className="flex items-start gap-6">
+                  {/* Avatar/Image Preview */}
+                  <div className="w-20 h-20 shrink-0 bg-[#F5F0EB] rounded-2xl flex items-center justify-center overflow-hidden border border-[#867C7D]/20">
+                    {app.image ? (
+                      <img src={app.image} alt={app.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-[#B78B5A] font-bold text-xl">{app.name.substring(0, 2).toUpperCase()}</span>
+                    )}
+                  </div>
+                  
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="text-xl font-bold text-charcoal">{app.name}</h3>
+                      <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
+                        app.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                        app.status === 'approved' ? 'bg-green-100 text-green-800' :
+                        'bg-red-100 text-red-800'
+                      }`}>
+                        {app.status}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#555]">
+                      <div className="flex items-center gap-2"><Mail size={16} className="text-[#B78B5A]"/> {app.email}</div>
+                      <div className="flex items-center gap-2"><Phone size={16} className="text-[#B78B5A]"/> {app.phone}</div>
+                      <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA: {app.coaRegistration}</div>
+                      <div className="flex items-center gap-2"><MapPin size={16} className="text-[#B78B5A]"/> {app.officeLocation}</div>
+                      {app.firmName && <div className="flex items-center gap-2 col-span-2"><Building2 size={16} className="text-[#B78B5A]"/> Firm: {app.firmName}</div>}
+                    </div>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#555]">
-                  <div className="flex items-center gap-2"><Mail size={16} className="text-[#B78B5A]"/> {app.email}</div>
-                  <div className="flex items-center gap-2"><Phone size={16} className="text-[#B78B5A]"/> {app.phone}</div>
-                  <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA: {app.coaRegistration}</div>
-                  <div className="flex items-center gap-2"><MapPin size={16} className="text-[#B78B5A]"/> {app.officeLocation}</div>
-                  {app.firmName && <div className="flex items-center gap-2 col-span-2"><Building2 size={16} className="text-[#B78B5A]"/> Firm: {app.firmName}</div>}
+                <div className="flex flex-wrap gap-2 pt-2">
+                  <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-md font-semibold">
+                    {app.experience || 0} Yrs Experience
+                  </span>
+                  <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-md font-semibold">
+                    {app.projects || 0} Projects
+                  </span>
+                  {app.tags && app.tags.map((tag: string) => (
+                    tag.trim() && <span key={tag} className="text-xs bg-[#F5F0EB] text-[#B78B5A] px-2 py-1 rounded-md border border-[#B78B5A]/20">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
 
                 {app.summary && (
@@ -92,7 +119,17 @@ export default function ApplicationsPage() {
                   </div>
                 )}
                 
-                <div className="text-xs text-[#867C7D] flex items-center gap-1">
+                {app.latestProjectImage && (
+                  <div className="mt-4 p-4 border border-[#867C7D]/20 rounded-xl flex gap-4 items-center">
+                     <img src={app.latestProjectImage} alt="Latest Project" className="w-24 h-16 object-cover rounded-lg border border-black/10" />
+                     <div className="text-sm">
+                       <strong>Latest Project:</strong><br />
+                       <span className="text-[#555]">{app.latestProjectName || "Unnamed Project"}</span>
+                     </div>
+                  </div>
+                )}
+
+                <div className="text-xs text-[#867C7D] flex items-center gap-1 pt-2">
                   <Clock size={12} /> Applied on: {new Date(app.createdAt).toLocaleDateString()}
                 </div>
               </div>

@@ -45,7 +45,7 @@ export default async function GeneralSecretaryPage() {
 
             <div className="space-y-6 text-[#867C7D] text-[15px] md:text-[16px] leading-[1.8] font-light">
               <p>
-                Ar. Dhirendra K. Mishra serves as the dynamic General Secretary of the Kanpur Architects Association. Known for his organizational acumen and passion for community building, he has been instrumental in modernizing the association's outreach and member engagement programs.
+                Ar. Dhirendra K. Mishra serves as the dynamic General Secretary of the Kanpur Architect Association. Known for his organizational acumen and passion for community building, he has been instrumental in modernizing the association's outreach and member engagement programs.
               </p>
               <p>
                 His professional portfolio reflects a strong commitment to integrating modern technologies with traditional architectural sensibilities. Under his active stewardship, the association regularly organizes impactful seminars, workshops, and exhibitions that provide a platform for emerging talent and established professionals to interact and innovate.

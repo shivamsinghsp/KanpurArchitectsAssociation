@@ -50,7 +50,7 @@ export default async function MembersPage() {
             <div className="flex items-center justify-center gap-4 mb-6">
               <span className="w-12 h-[1px] bg-[#B78B5A]"></span>
               <p className="text-[#B78B5A] text-[11px] font-bold tracking-[0.3em] uppercase">
-                Kanpur Architects Association
+                Kanpur Architect Association
               </p>
               <span className="w-12 h-[1px] bg-[#B78B5A]"></span>
             </div>

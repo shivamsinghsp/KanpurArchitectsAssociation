@@ -8,6 +8,12 @@ export interface IApplication extends Document {
   firmName?: string;
   officeLocation: string;
   summary?: string;
+  image?: string;
+  experience?: number;
+  projects?: number;
+  tags?: string[];
+  latestProjectName?: string;
+  latestProjectImage?: string;
   status: 'pending' | 'approved' | 'rejected';
   createdAt: Date;
 }
@@ -21,6 +27,12 @@ const ApplicationSchema: Schema = new Schema(
     firmName: { type: String },
     officeLocation: { type: String, required: true },
     summary: { type: String },
+    image: { type: String },
+    experience: { type: Number, default: 0 },
+    projects: { type: Number, default: 0 },
+    tags: [{ type: String }],
+    latestProjectName: { type: String },
+    latestProjectImage: { type: String },
     status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
   },
   { timestamps: true }

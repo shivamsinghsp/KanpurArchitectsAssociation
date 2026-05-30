@@ -20,6 +20,22 @@ export async function verifyAuth() {
   }
 }
 
+export async function verifyArchitectAuth() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("architect-token")?.value;
+
+  if (!token) {
+    throw new Error("Unauthorized: No token provided");
+  }
+
+  try {
+    const verified = await jwtVerify(token, encodedKey);
+    return verified.payload;
+  } catch (error) {
+    throw new Error("Unauthorized: Invalid or expired token");
+  }
+}
+
 import bcrypt from "bcryptjs";
 import { SignJWT } from "jose";
 

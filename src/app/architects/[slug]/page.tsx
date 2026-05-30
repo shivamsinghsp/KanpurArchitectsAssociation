@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!architect) return { title: 'Not Found' };
     
     return {
-      title: `${architect.name} - Kanpur Architects Association`,
+      title: `${architect.name} - Kanpur Architect Association`,
       description: `View the professional profile of ${architect.name}.`,
     };
   } catch (e) {

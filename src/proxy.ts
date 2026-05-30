@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { jwtVerify } from 'jose';
-import { getToken } from 'next-auth/jwt';
 
 const secretKey = process.env.JWT_SECRET || "default_secret_key";
 const encodedKey = new TextEncoder().encode(secretKey);

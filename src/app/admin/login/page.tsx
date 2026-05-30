@@ -47,7 +47,7 @@ export default function AdminLogin() {
               Admin Portal
             </h1>
             <p className="text-[#867C7D] text-[12px] font-medium tracking-[0.05em]">
-              Kanpur Architects Association
+              Kanpur Architect Association
             </p>
           </div>
 

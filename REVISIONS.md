@@ -1,6 +1,6 @@
 # Complete Website Revision History
 
-This document outlines the complete developmental lifecycle and feature evolution of the Kanpur Architects Association platform, broken down by major pages and features.
+This document outlines the complete developmental lifecycle and feature evolution of the Kanpur Architect Association platform, broken down by major pages and features.
 
 ## 1. Homepage (`/`)
 
