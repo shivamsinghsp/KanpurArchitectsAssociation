@@ -1,10 +1,24 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+
+const ABOUT_IMAGES = [
+  "/Bithoor ghat.jpeg",
+  "/fhulbagh.jpeg"
+];
 
 export function WelcomeSection() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % ABOUT_IMAGES.length);
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
   return (
     <section id="about-us" className="bg-ivory py-24 w-full">
       <motion.div
@@ -46,18 +60,29 @@ export function WelcomeSection() {
           </div>
 
           {/* Right Side Image */}
-          <div className="flex-1 relative w-full min-h-[400px] lg:min-h-full flex items-center justify-center p-6 md:p-8 bg-[#F5F0EB]">
-            <div className="relative w-full h-full min-h-[400px] lg:min-h-[500px] rounded-[24px] overflow-hidden transform hover:scale-[1.02] transition-transform duration-700 ease-in-out shadow-xl border border-charcoal/5">
-              <Image
-                src="/Parmat Ganga Ghat.jpg"
-                alt="Parmat Ghat Kanpur"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center"
-                priority
-              />
+          <div className="flex-1 relative w-full flex items-center justify-center p-6 md:p-8 bg-[#F5F0EB]">
+            <div className="relative w-full aspect-[4/3] max-w-[600px] rounded-[24px] overflow-hidden transform hover:scale-[1.02] transition-transform duration-700 ease-in-out shadow-xl border border-charcoal/5 bg-charcoal">
+              <AnimatePresence mode="popLayout">
+                <motion.div
+                  key={currentImageIndex}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.05 }}
+                  transition={{ duration: 1.5, ease: "easeInOut" }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={ABOUT_IMAGES[currentImageIndex]}
+                    alt="Kanpur Architecture"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
+                    priority
+                  />
+                </motion.div>
+              </AnimatePresence>
               {/* Elegant overlay to integrate the image better with the premium feel */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10 mix-blend-multiply"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10 mix-blend-multiply z-10 pointer-events-none"></div>
             </div>
           </div>
         </div>

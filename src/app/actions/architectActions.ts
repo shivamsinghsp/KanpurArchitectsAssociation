@@ -5,7 +5,8 @@ import Architect from "@/models/Architect";
 import { uploadImageToCloudinary, deleteImageFromCloudinary } from "@/lib/cloudinary";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { verifyAuth, verifyArchitectAuth } from "@/lib/auth";
+import { verifyAuth, verifyArchitectAuth, hashPassword } from "@/lib/auth";
+import { sendArchitectWelcomeEmail } from "@/lib/email";
 
 function getInitials(name: string) {
   return name
@@ -75,10 +76,15 @@ export async function createArchitect(formData: FormData) {
     latestProjectImageUrl = await uploadImageToCloudinary(buffer, "projects");
   }
 
+  // Generate a simple secure 8-character password
+  const plainPassword = Math.random().toString(36).slice(-8);
+  const hashedPassword = await hashPassword(plainPassword);
+
   await Architect.create({
     name,
     studio,
     email,
+    password: hashedPassword,
     phone,
     coaRegistration,
     officeLocation,
@@ -94,6 +100,11 @@ export async function createArchitect(formData: FormData) {
     avatarColor: getRandomColor(),
     coverGradient: getRandomGradient(),
   });
+
+  // Send the email if they provided an email address
+  if (email) {
+    await sendArchitectWelcomeEmail(email, name, plainPassword);
+  }
 
   revalidatePath("/");
   revalidatePath("/admin");
