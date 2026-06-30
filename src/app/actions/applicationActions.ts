@@ -43,7 +43,7 @@ export async function submitApplication(formData: FormData) {
     const email = formData.get("email") as string;
     const phone = formData.get("phone") as string;
     const coaRegistration = formData.get("coaRegistration") as string;
-    const firmName = formData.get("studio") as string || formData.get("firmName") as string;
+    const firmName = formData.get("studio") as string || formData.get("organizationName") as string || formData.get("firmName") as string;
     const officeLocation = formData.get("officeLocation") as string;
     const summary = formData.get("quote") as string || formData.get("summary") as string;
     const experience = parseInt(formData.get("experience") as string) || 0;
@@ -54,6 +54,19 @@ export async function submitApplication(formData: FormData) {
       .map(t => t.trim())
       .filter(t => t !== "");
     const latestProjectName = formData.get("latestProjectName") as string;
+
+    const pincode = formData.get("pincode") as string;
+    const university = formData.get("university") as string;
+    const graduationYear = formData.get("graduationYear") as string;
+    const employmentType = formData.get("employmentType") as string;
+    const organizationName = formData.get("organizationName") as string;
+    const dateOfBirth = formData.get("dateOfBirth") as string;
+    const maritalStatus = formData.get("maritalStatus") as string;
+    const marksheet = formData.get("marksheet") as string;
+    const aadhar = formData.get("aadhar") as string;
+    const panCard = formData.get("panCard") as string;
+    const marriageAnniversary = formData.get("marriageAnniversary") as string;
+    const children = (formData.getAll("children") as string[]).filter(c => c.trim() !== "");
 
     // Handle Profile Image Upload
     const imageFile = formData.get("image") as File;
@@ -89,6 +102,18 @@ export async function submitApplication(formData: FormData) {
       latestProjectName,
       latestProjectImage: latestProjectImageUrl,
       image: imageUrl,
+      pincode,
+      university,
+      graduationYear,
+      employmentType,
+      organizationName,
+      dateOfBirth,
+      maritalStatus,
+      children,
+      marksheet,
+      aadhar,
+      panCard,
+      marriageAnniversary,
     };
 
     await Application.create(applicationData);
@@ -161,6 +186,18 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
         latestProjectName: app.latestProjectName,
         latestProjectImage: app.latestProjectImage,
         image: app.image,
+        pincode: app.pincode,
+        university: app.university,
+        graduationYear: app.graduationYear,
+        employmentType: app.employmentType,
+        organizationName: app.organizationName,
+        dateOfBirth: app.dateOfBirth,
+        maritalStatus: app.maritalStatus,
+        children: app.children || [],
+        marksheet: app.marksheet,
+        aadhar: app.aadhar,
+        panCard: app.panCard,
+        marriageAnniversary: app.marriageAnniversary,
         initials: getInitials(app.name),
         avatarColor: getRandomColor(),
         coverGradient: getRandomGradient(),

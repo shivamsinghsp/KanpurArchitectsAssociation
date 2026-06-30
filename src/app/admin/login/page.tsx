@@ -23,7 +23,13 @@ export default function AdminLogin() {
         body: JSON.stringify({ username, password }),
       });
 
-      const data = await res.json();
+      let data;
+      const text = await res.text();
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        throw new Error(res.ok ? "Invalid response from server" : `Server Error: ${res.status} ${res.statusText}`);
+      }
 
       if (!res.ok) {
         throw new Error(data.error || "Login failed");
