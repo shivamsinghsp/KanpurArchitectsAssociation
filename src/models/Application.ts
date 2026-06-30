@@ -14,6 +14,18 @@ export interface IApplication extends Document {
   tags?: string[];
   latestProjectName?: string;
   latestProjectImage?: string;
+  pincode?: string;
+  university?: string;
+  graduationYear?: string;
+  employmentType?: string;
+  organizationName?: string;
+  dateOfBirth?: string;
+  maritalStatus?: string;
+  children?: string[];
+  marksheet?: string;
+  aadhar?: string;
+  panCard?: string;
+  marriageAnniversary?: string;
   status: 'pending' | 'approved' | 'rejected';
   createdAt: Date;
 }
@@ -33,6 +45,18 @@ const ApplicationSchema: Schema = new Schema(
     tags: [{ type: String }],
     latestProjectName: { type: String },
     latestProjectImage: { type: String },
+    pincode: { type: String },
+    university: { type: String },
+    graduationYear: { type: String },
+    employmentType: { type: String, enum: ['Self', 'Private', 'Corporation', 'Government'] },
+    organizationName: { type: String },
+    dateOfBirth: { type: String },
+    maritalStatus: { type: String, enum: ['Single', 'Married'] },
+    children: [{ type: String }],
+    marksheet: { type: String },
+    aadhar: { type: String },
+    panCard: { type: String },
+    marriageAnniversary: { type: String },
     status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
   },
   { timestamps: true }

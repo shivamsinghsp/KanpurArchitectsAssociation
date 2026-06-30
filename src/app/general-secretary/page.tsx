@@ -44,44 +44,24 @@ export default async function GeneralSecretaryPage() {
             </h1>
 
             <div className="space-y-6 text-[#867C7D] text-[15px] md:text-[16px] leading-[1.8] font-light">
-              <p>
-                Ar. Dhirendra K. Mishra serves as the dynamic General Secretary of the Kanpur Architect Association. Known for his organizational acumen and passion for community building, he has been instrumental in modernizing the association's outreach and member engagement programs.
+              <p className="text-charcoal/80 italic text-[17px] md:text-[18px] leading-[1.9] border-l-4 border-[#B78B5A] pl-6">
+                &ldquo;Architects play a vital role in shaping up the society through their endeavour in practising architecture, interior and landscape. They are in endless quest of creating habitats which could serve for the better living of people on one hand and on the other they keep trying to upgrade the standards of built environment with means available to them.&rdquo;
               </p>
               <p>
-                His professional portfolio reflects a strong commitment to integrating modern technologies with traditional architectural sensibilities. Under his active stewardship, the association regularly organizes impactful seminars, workshops, and exhibitions that provide a platform for emerging talent and established professionals to interact and innovate.
+                It gives me immense pleasure while presenting the website of Kanpur Architect Association in the capacity of General Secretary of KAA. This website is intended to act as a tool for communicating the various events and programmes which I have visioned for updation of architect members of KAA.
+              </p>
+              <p>
+                This also bridges the gap between common man and the fraternity of architects of Kanpur and exposes the common man to the latest in government policies and bye laws for development of all kind of built mass.
+              </p>
+              <p className="text-charcoal font-medium">
+                I hope this website will prove to be a milestone in the history of Kanpur Architects Association.
               </p>
             </div>
-          </div>
-        </div>
 
-        {/* Achievements */}
-        <div className="bg-white rounded-[32px] p-10 md:p-16 shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-charcoal/5 mb-24">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-display text-[32px] uppercase text-charcoal tracking-wider mb-10">
-              Key Focus Areas
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-              <div className="flex flex-col items-center">
-                <div className="w-16 h-16 rounded-full bg-[#F5F0EB] flex items-center justify-center mb-4 text-[#B78B5A]">
-                  <span className="font-display text-2xl font-bold">01</span>
-                </div>
-                <h3 className="font-display text-[18px] text-charcoal uppercase tracking-wide mb-2">Member Support</h3>
-                <p className="text-[#867C7D] text-[13px] font-light leading-[1.6]">Providing robust resources and advocacy for architectural professionals.</p>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-16 h-16 rounded-full bg-[#F5F0EB] flex items-center justify-center mb-4 text-[#B78B5A]">
-                  <span className="font-display text-2xl font-bold">02</span>
-                </div>
-                <h3 className="font-display text-[18px] text-charcoal uppercase tracking-wide mb-2">Skill Development</h3>
-                <p className="text-[#867C7D] text-[13px] font-light leading-[1.6]">Organizing advanced training and continuous professional education.</p>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-16 h-16 rounded-full bg-[#F5F0EB] flex items-center justify-center mb-4 text-[#B78B5A]">
-                  <span className="font-display text-2xl font-bold">03</span>
-                </div>
-                <h3 className="font-display text-[18px] text-charcoal uppercase tracking-wide mb-2">Public Relations</h3>
-                <p className="text-[#867C7D] text-[13px] font-light leading-[1.6]">Bridging the gap between the architectural community and government bodies.</p>
-              </div>
+            {/* Signature */}
+            <div className="mt-10 pt-8 border-t border-charcoal/10">
+              <p className="text-charcoal font-display text-[16px] tracking-wide uppercase">Ar. Dhirendra K. Mishra</p>
+              <p className="text-[#B78B5A] text-[12px] font-bold tracking-[0.2em] uppercase mt-1">General Secretary, KAA</p>
             </div>
           </div>
         </div>

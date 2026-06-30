@@ -44,36 +44,30 @@ export default async function PresidentPage() {
             </h1>
 
             <div className="space-y-6 text-[#867C7D] text-[15px] md:text-[16px] leading-[1.8] font-light">
-              <p>
-                Ar. Anil Kumar Verma is a distinguished architect with over three decades of experience in shaping the urban landscape of Kanpur and beyond. As the President of the Kanpur Architect Association, he has been a pivotal force in advocating for sustainable design, ethical practices, and professional excellence within the architectural community.
+              <p className="text-charcoal/80 italic text-[17px] md:text-[18px] leading-[1.9] border-l-4 border-[#B78B5A] pl-6">
+                &ldquo;Architecture and Town Planning has always been practiced by human beings in all parts of the world since ancient times. Monuments like Taj Mahal, Leaning Tower of Pisa, Pyramids of Egypt, Colosseum of Rome, Great Wall of China etc and cultures like Sindhu Ghati, Mohan Jodaro &amp; Hadaapa, City of Babylon, etc are the biggest examples of Architectural legacy, high-grade town planning skills and great knowledge of mankind of all ages.&rdquo;
               </p>
               <p>
-                His visionary approach goes beyond creating aesthetically pleasing structures; it encompasses a deep understanding of cultural heritage, environmental sustainability, and functional efficiency. Under his leadership, the association has launched numerous initiatives aimed at bridging the gap between academia and industry.
+                We as professionals of this field have the privilege and responsibility of shaping the built environment of our city. It is essential that we prioritize cleanliness, environmental sustainability, and modernisation to upgrade the living conditions. We all as professionals of the same field, have the privilege and responsibility of shaping the architecture of our city, using modern designs and techniques and at the same time preserving the heritage and its flora fauna.
+              </p>
+              <p>
+                By incorporating designs that prioritize clean and sustainable environment, we can help to create a healthier and more liveable city for all. From energy-efficient buildings to green public spaces and intelligent transportation systems, the potential for innovative and sustainable design in Kanpur is limitless.
+              </p>
+              <p>
+                Furthermore, by embracing modernisation and technological innovation, we can help to position Kanpur as a leader in the field of architecture. From the incorporation of smart technologies to the use of cutting-edge materials and techniques, there are endless opportunities for us to push the boundaries of what is possible and create designs that are truly transformative.
+              </p>
+              <p className="text-charcoal font-medium">
+                I encourage you all to embrace these principles in your work and use your skills and expertise to create a built environment that is not only functional and beautiful, but also sustainable and responsive to the needs of our city. Together, we can make Kanpur a model for modern, liveable cities in India and beyond.
               </p>
             </div>
-          </div>
-        </div>
 
-        {/* Vision & Mission */}
-        <div className="bg-white rounded-[32px] p-10 md:p-16 shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-charcoal/5 mb-24">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
-            <div>
-              <h2 className="font-display text-[28px] uppercase text-charcoal tracking-wider mb-6 border-b border-charcoal/10 pb-4">
-                Vision
-              </h2>
-              <p className="text-[#867C7D] leading-[1.8] font-light">
-                To establish Kanpur as a beacon of modern, sustainable architectural brilliance while meticulously preserving its rich historical legacy. Our vision is to cultivate a thriving community of professionals who lead with innovation and integrity.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-[28px] uppercase text-charcoal tracking-wider mb-6 border-b border-charcoal/10 pb-4">
-                Mission
-              </h2>
-              <ul className="space-y-4 text-[#867C7D] leading-[1.6] font-light list-disc pl-5 marker:text-[#B78B5A]">
-                <li>Elevate the standards of architectural practice across the region.</li>
-                <li>Foster continuous learning and collaboration among members.</li>
-                <li>Advocate for sustainable and inclusive urban development policies.</li>
-              </ul>
+            {/* Signature */}
+            <div className="mt-10 pt-8 border-t border-charcoal/10">
+              <p className="text-[#867C7D] text-[14px] font-light mb-2">Sincerely,</p>
+              <p className="text-charcoal font-display text-[16px] tracking-wide uppercase">Anil Kumar Verma</p>
+              <p className="text-[#867C7D] text-[13px] font-light leading-[1.6] mt-1">B.Arch (IIT Roorkee)</p>
+              <p className="text-[#867C7D] text-[13px] font-light leading-[1.6]">P.G. Diploma in Town Planning (Univ. of Szczecin, Poland)</p>
+              <p className="text-[#B78B5A] text-[12px] font-bold tracking-[0.2em] uppercase mt-2">President, KAA</p>
             </div>
           </div>
         </div>

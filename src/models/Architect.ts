@@ -20,6 +20,18 @@ export interface IArchitect extends Document {
   role: string; // 'President', 'General Secretary', 'Member'
   latestProjectName?: string;
   latestProjectImage?: string; // Cloudinary URL
+  pincode?: string;
+  university?: string;
+  graduationYear?: string;
+  employmentType?: string;
+  organizationName?: string;
+  dateOfBirth?: string;
+  maritalStatus?: string;
+  children?: string[];
+  marksheet?: string;
+  aadhar?: string;
+  panCard?: string;
+  marriageAnniversary?: string;
   createdAt: Date;
   updatedAt: Date;
   id?: string;
@@ -45,6 +57,18 @@ const ArchitectSchema: Schema = new Schema({
   role: { type: String, default: 'Member' },
   latestProjectName: { type: String },
   latestProjectImage: { type: String },
+  pincode: { type: String },
+  university: { type: String },
+  graduationYear: { type: String },
+  employmentType: { type: String, enum: ['Self', 'Private', 'Corporation', 'Government'] },
+  organizationName: { type: String },
+  dateOfBirth: { type: String },
+  maritalStatus: { type: String, enum: ['Single', 'Married'] },
+  children: [{ type: String }],
+  marksheet: { type: String },
+  aadhar: { type: String },
+  panCard: { type: String },
+  marriageAnniversary: { type: String },
 }, { timestamps: true });
 
 // Fix for Next.js hot-reloading with Mongoose
