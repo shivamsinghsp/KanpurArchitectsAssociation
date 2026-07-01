@@ -29,11 +29,11 @@ export default async function ArchitectProfile({ params }: { params: Promise<{ s
   const { slug } = await params;
   await connectToDatabase();
   
-  let architect;
+  let architect = null;
   try {
-    architect = await Architect.findById(slug);
+    architect = await Architect.findById(slug).lean();
   } catch (e) {
-    notFound();
+    // If CastError, let architect remain null
   }
 
   if (!architect) {

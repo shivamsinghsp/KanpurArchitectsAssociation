@@ -8,19 +8,19 @@ export default async function EditArchitectPage({ params }: { params: Promise<{ 
   
   const { id } = await params;
 
-  let architect;
+  let architect = null;
   try {
-    architect = await Architect.findById(id);
+    architect = await Architect.findById(id).lean();
   } catch (error) {
-    notFound();
+    // If it's a CastError or similar, we just let architect be null
   }
 
   if (!architect) {
     notFound();
   }
 
-  // Convert mongoose document to plain JS object to pass safely to Client Component
-  const architectData = JSON.parse(JSON.stringify(architect));
+  // Ensure _id is stringified for Client Component
+  const architectData = { ...architect, _id: architect._id?.toString() || id };
 
   return <EditArchitectForm architect={architectData} />;
 }
