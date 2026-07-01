@@ -7,11 +7,8 @@ export interface IApplication extends Document {
   coaRegistration: string;
   firmName?: string;
   officeLocation: string;
-  summary?: string;
+  residentialAddress?: string;
   image?: string;
-  experience?: number;
-  projects?: number;
-  tags?: string[];
   latestProjectName?: string;
   latestProjectImage?: string;
   pincode?: string;
@@ -21,7 +18,8 @@ export interface IApplication extends Document {
   organizationName?: string;
   dateOfBirth?: string;
   maritalStatus?: string;
-  children?: string[];
+  spouseBirthdate?: string;
+  children?: { name: string; birthdate?: string }[];
   marksheet?: string;
   aadhar?: string;
   panCard?: string;
@@ -38,11 +36,8 @@ const ApplicationSchema: Schema = new Schema(
     coaRegistration: { type: String, required: true },
     firmName: { type: String },
     officeLocation: { type: String, required: true },
-    summary: { type: String },
+    residentialAddress: { type: String },
     image: { type: String },
-    experience: { type: Number, default: 0 },
-    projects: { type: Number, default: 0 },
-    tags: [{ type: String }],
     latestProjectName: { type: String },
     latestProjectImage: { type: String },
     pincode: { type: String },
@@ -52,7 +47,8 @@ const ApplicationSchema: Schema = new Schema(
     organizationName: { type: String },
     dateOfBirth: { type: String },
     maritalStatus: { type: String, enum: ['Single', 'Married'] },
-    children: [{ type: String }],
+    spouseBirthdate: { type: String },
+    children: [{ name: { type: String }, birthdate: { type: String } }],
     marksheet: { type: String },
     aadhar: { type: String },
     panCard: { type: String },

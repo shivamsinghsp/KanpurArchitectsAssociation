@@ -20,14 +20,14 @@ export function FounderShowcase({ founders }: { founders: any[] }) {
       _id: "mock2",
       name: "Ar. Dhirendra K. Mishra",
       designation: "Co-Founder",
-      image: "/Dhirendra Kumar Mishra.jpg.jpeg",
+      image: "/Dhirendra Kumar Mishra.jpeg",
       linkedin: "#",
     }
   ];
 
   return (
     <section className="bg-[#F5F0EB] w-full relative z-20 border-b border-[#1A1A1A]/5 overflow-hidden flex flex-col min-h-screen md:h-[100vh]">
-      
+
       {/* Header Section - Compacted to give images more space */}
       <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 lg:px-16 pt-10 md:pt-14 pb-6 md:pb-8 relative z-10 flex-none">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8">
@@ -48,8 +48,8 @@ export function FounderShowcase({ founders }: { founders: any[] }) {
               <span className="text-[#B78B5A] font-light italic md:pr-4"> Visionaries</span>
             </h2>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -82,13 +82,13 @@ export function FounderShowcase({ founders }: { founders: any[] }) {
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-[1.05] transition-all duration-[1.5s] ease-[0.16,1,0.3,1]"
             />
-            
+
             {/* Elegant Gradient Overlay (Light Dark) */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] via-[#1A1A1A]/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity duration-1000"></div>
-            
+
             {/* Content perfectly anchored at the bottom */}
             <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12 lg:p-16 flex flex-col justify-end transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700 ease-[0.16,1,0.3,1]">
-              
+
               <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
                 <div>
                   <p className="text-[#B78B5A] text-[10px] md:text-[12px] font-bold tracking-[0.3em] uppercase mb-3 opacity-80 group-hover:opacity-100 transition-opacity duration-700">

@@ -26,10 +26,10 @@ export default async function GeneralSecretaryPage() {
           <div className="w-full lg:w-[45%]">
             <div className="relative w-full aspect-[4/5] rounded-[24px] overflow-hidden shadow-2xl border border-charcoal/10">
               <Image
-                src="/Dhirendra Kumar Mishra.jpg.jpeg"
+                src="/Dhirendra Kumar Mishra.jpeg"
                 alt="Ar. Dhirendra K. Mishra"
                 fill
-                className="object-cover object-top"
+                className="object-cover object-center"
                 priority
               />
             </div>

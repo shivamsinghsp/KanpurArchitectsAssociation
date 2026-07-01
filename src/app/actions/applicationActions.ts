@@ -45,7 +45,7 @@ export async function submitApplication(formData: FormData) {
     const coaRegistration = formData.get("coaRegistration") as string;
     const firmName = formData.get("studio") as string || formData.get("organizationName") as string || formData.get("firmName") as string;
     const officeLocation = formData.get("officeLocation") as string;
-    const summary = formData.get("quote") as string || formData.get("summary") as string;
+    const residentialAddress = formData.get("residentialAddress") as string;
     const experience = parseInt(formData.get("experience") as string) || 0;
     const projects = parseInt(formData.get("projects") as string) || 0;
     const tagsRaw = formData.getAll("tags") as string[];
@@ -62,11 +62,16 @@ export async function submitApplication(formData: FormData) {
     const organizationName = formData.get("organizationName") as string;
     const dateOfBirth = formData.get("dateOfBirth") as string;
     const maritalStatus = formData.get("maritalStatus") as string;
+    const spouseBirthdate = formData.get("spouseBirthdate") as string;
     const marksheet = formData.get("marksheet") as string;
     const aadhar = formData.get("aadhar") as string;
     const panCard = formData.get("panCard") as string;
     const marriageAnniversary = formData.get("marriageAnniversary") as string;
-    const children = (formData.getAll("children") as string[]).filter(c => c.trim() !== "");
+    const childrenNames = formData.getAll("childrenNames") as string[];
+    const childrenBirthdates = formData.getAll("childrenBirthdates") as string[];
+    const children = childrenNames
+      .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
+      .filter(c => c.name !== "");
 
     // Handle Profile Image Upload
     const imageFile = formData.get("image") as File;
@@ -95,7 +100,7 @@ export async function submitApplication(formData: FormData) {
       coaRegistration,
       firmName,
       officeLocation,
-      summary,
+      residentialAddress,
       experience,
       projects,
       tags,
@@ -109,6 +114,7 @@ export async function submitApplication(formData: FormData) {
       organizationName,
       dateOfBirth,
       maritalStatus,
+      spouseBirthdate,
       children,
       marksheet,
       aadhar,
@@ -130,13 +136,12 @@ export async function getApplications() {
   try {
     await verifyAuth();
     await connectToDatabase();
-    const rawApps = await Application.find({}).sort({ createdAt: -1 });
-    return rawApps.map(doc => {
-      const app = doc.toObject();
-      app.id = app._id.toString();
-      delete app._id;
-      return app;
-    });
+    const rawApps = await Application.find({}).lean().sort({ createdAt: -1 });
+    const mapped = rawApps.map((doc: any) => ({
+      ...doc,
+      id: doc._id.toString()
+    }));
+    return JSON.parse(JSON.stringify(mapped));
   } catch (error) {
     console.error("Error fetching applications:", error);
     return [];
@@ -178,10 +183,7 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
         phone: app.phone,
         coaRegistration: app.coaRegistration,
         officeLocation: app.officeLocation,
-        quote: app.summary,
-        experience: app.experience || 0,
-        projects: app.projects || 0,
-        tags: app.tags || [],
+        residentialAddress: app.residentialAddress,
         role: "Member",
         latestProjectName: app.latestProjectName,
         latestProjectImage: app.latestProjectImage,
@@ -193,6 +195,7 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
         organizationName: app.organizationName,
         dateOfBirth: app.dateOfBirth,
         maritalStatus: app.maritalStatus,
+        spouseBirthdate: app.spouseBirthdate,
         children: app.children || [],
         marksheet: app.marksheet,
         aadhar: app.aadhar,

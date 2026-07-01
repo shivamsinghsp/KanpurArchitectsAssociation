@@ -68,13 +68,8 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
             {architect.studio}
           </p>
 
-          {architect.quote && (
-            <div className="max-w-2xl mx-auto">
-              <p className="text-white/90 text-lg md:text-xl font-light italic leading-relaxed">
-                "{architect.quote}"
-              </p>
-            </div>
-          )}
+
+
         </div>
       </section>
 
@@ -129,6 +124,13 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
                   <div>
                     <p className="text-[10px] text-[#867C7D] uppercase tracking-widest font-bold mb-1">Office Location</p>
                     <p className="text-lg text-charcoal font-medium">{architect.officeLocation}</p>
+                  </div>
+                )}
+
+                {architect.residentialAddress && (
+                  <div>
+                    <p className="text-[10px] text-[#867C7D] uppercase tracking-widest font-bold mb-1">Residential Address</p>
+                    <p className="text-lg text-charcoal font-medium">{architect.residentialAddress}</p>
                   </div>
                 )}
               </div>

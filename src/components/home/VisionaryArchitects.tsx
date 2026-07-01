@@ -67,24 +67,17 @@ export async function VisionaryArchitects() {
                   </p>
                 </div>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {architect.tags?.filter((t: string) => t.trim() !== "").map((tag: string) => (
-                    <span key={tag} className="border border-[rgba(0,0,0,0.1)] text-[#888888] rounded-[50px] px-[14px] py-[4px] text-[9px] font-medium tracking-[0.5px]">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Stats (Rating Removed, Centered Exp and Projects) */}
+                {/* Stats */}
                 <div className="flex justify-around items-center mb-8 border-t border-[rgba(0,0,0,0.04)] pt-6 mt-auto">
-                  <div className="flex flex-col items-center">
-                    <span className="text-charcoal text-[13px] font-bold">{architect.experience || 0} Yrs</span>
-                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Experience</span>
+                  <div className="flex flex-col items-center text-center max-w-[50%]">
+                    <span className="text-charcoal text-[11px] font-bold truncate w-full" title={architect.university || "N/A"}>
+                      {architect.university || "N/A"}
+                    </span>
+                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">University</span>
                   </div>
-                  <div className="flex flex-col items-center">
-                    <span className="text-charcoal text-[13px] font-bold">{architect.projects || 0}</span>
-                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Projects</span>
+                  <div className="flex flex-col items-center text-center">
+                    <span className="text-charcoal text-[11px] font-bold">{architect.graduationYear || "N/A"}</span>
+                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Graduation</span>
                   </div>
                 </div>
 
