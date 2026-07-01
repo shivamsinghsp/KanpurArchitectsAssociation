@@ -357,8 +357,18 @@ export function RegistrationForm() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Class 10th Marksheet No.</label>
-                    <input type="text" name="marksheet" placeholder="Marksheet / Enrollment No" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Class 10th Marksheet Image *</label>
+                    <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                      <span className="text-sm truncate text-[#867C7D] pr-4">Upload Image (JPG, PNG)</span>
+                      <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                      <input 
+                        type="file" 
+                        name="marksheet" 
+                        accept="image/*"
+                        required
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                      />
+                    </div>
                   </div>
                 </div>
               </div>

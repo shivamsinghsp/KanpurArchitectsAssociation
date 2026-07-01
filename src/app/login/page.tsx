@@ -93,6 +93,11 @@ export default function LoginPage() {
               placeholder="••••••••" 
               className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
             />
+            <div className="flex justify-end mt-2">
+              <Link href="/forgot-password" className="text-[#B78B5A] text-[11px] font-bold tracking-wide hover:underline transition-colors">
+                Forgot Password?
+              </Link>
+            </div>
           </div>
 
           <button
