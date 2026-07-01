@@ -17,7 +17,7 @@ const leaders = [
   {
     name: "Ar. Dhirendra K. Mishra",
     designation: "General Secretary",
-    image: "/Dhirendra Kumar Mishra.jpg.jpeg",
+    image: "/Dhirendra Kumar Mishra.jpeg",
     quote:
       "Fostering collaboration among architects is key to driving innovation. Together, we build a legacy of excellence for generations.",
     href: "/general-secretary",
@@ -71,7 +71,7 @@ export function LeadershipShowcase() {
                       alt={leader.name}
                       fill
                       sizes="(max-width: 768px) 120px, 120px"
-                      className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     />
                   </div>
                   <div className="flex flex-col">

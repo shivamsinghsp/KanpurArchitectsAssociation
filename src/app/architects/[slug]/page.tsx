@@ -1,7 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, Mail, Phone, MapPin, Hash, Briefcase, Award, Calendar, Heart, Users, GraduationCap, Building2 } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin, Hash, Briefcase, Award, Calendar, Heart, Users, GraduationCap, Building2, Cake } from 'lucide-react';
 import { connectToDatabase } from '@/lib/db';
 import Architect from '@/models/Architect';
 import { notFound } from 'next/navigation';
@@ -70,8 +70,18 @@ export default async function ArchitectProfile({ params }: { params: Promise<{ s
                   <div className="flex items-start gap-3 pb-4 border-b border-charcoal/5">
                     <MapPin className="text-[#B78B5A] shrink-0 mt-[2px]" size={18} />
                     <div>
+                      <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Office Location</p>
                       <p>{architect.officeLocation}</p>
                       {architect.pincode && <p className="text-[11px] text-[#867C7D] mt-1">PIN: {architect.pincode}</p>}
+                    </div>
+                  </div>
+                )}
+                {architect.residentialAddress && (
+                  <div className="flex items-start gap-3 pb-4 border-b border-charcoal/5">
+                    <MapPin className="text-[#B78B5A] shrink-0 mt-[2px]" size={18} />
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Residential Address</p>
+                      <p>{architect.residentialAddress}</p>
                     </div>
                   </div>
                 )}
@@ -153,17 +163,32 @@ export default async function ArchitectProfile({ params }: { params: Promise<{ s
                       <p className="text-sm font-semibold text-charcoal">{new Date(architect.marriageAnniversary).toLocaleDateString()}</p>
                     </div>
                   )}
+                  {architect.spouseBirthdate && (
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Spouse Date of Birth</p>
+                      <p className="text-sm font-semibold text-charcoal">{new Date(architect.spouseBirthdate).toLocaleDateString()}</p>
+                    </div>
+                  )}
                   {architect.children && architect.children.length > 0 && (
                     <div className="sm:col-span-2 border-t border-charcoal/5 pt-4 mt-2">
                       <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-3 flex items-center gap-2">
                         <Users size={12} /> Children
                       </p>
                       <div className="flex flex-wrap gap-2">
-                        {architect.children.map((child: string, i: number) => (
-                          <span key={i} className="bg-[#F5F3EE] px-4 py-2 rounded-full text-xs font-semibold text-charcoal">
-                            {child}
-                          </span>
-                        ))}
+                        {architect.children.map((child: any, i: number) => {
+                          const childName = typeof child === 'string' ? child : child.name;
+                          const childBirthdate = typeof child === 'string' ? '' : child.birthdate;
+                          return (
+                            <span key={i} className="bg-[#F5F3EE] px-4 py-2 rounded-full text-xs font-semibold text-charcoal flex items-center gap-2">
+                              {childName}
+                              {childBirthdate && (
+                                <span className="text-[10px] text-[#867C7D] flex items-center gap-1">
+                                  <Cake size={10} /> {new Date(childBirthdate).toLocaleDateString()}
+                                </span>
+                              )}
+                            </span>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -172,10 +197,6 @@ export default async function ArchitectProfile({ params }: { params: Promise<{ s
             )}
 
             <section className="bg-white p-8 md:p-10 rounded-[24px] shadow-sm border border-charcoal/5 flex-grow">
-              <h2 className="text-[20px] font-display font-bold text-charcoal mb-6 uppercase tracking-wide">Professional Summary</h2>
-              <div className="text-charcoal/70 leading-[1.8] text-[14px] font-light whitespace-pre-wrap mb-10">
-                {architect.quote || "No professional summary provided."}
-              </div>
 
               {architect.latestProjectName && architect.latestProjectImage && (
                 <>

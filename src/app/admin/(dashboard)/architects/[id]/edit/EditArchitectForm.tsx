@@ -9,6 +9,8 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
   const [loading, setLoading] = useState(false);
   const [preview, setPreview] = useState<string | null>(architect.image || null);
   const [projectPreview, setProjectPreview] = useState<string | null>(architect.latestProjectImage || null);
+  const [numChildren, setNumChildren] = useState<number>(architect.children?.length || 0);
+  const [maritalStatus, setMaritalStatus] = useState<string>(architect.maritalStatus || "Single");
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -110,57 +112,181 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Firm / Studio Name *</label>
-                <input type="text" name="studio" defaultValue={architect.studio} required placeholder="Your Studio Name" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Date of Birth</label>
+                  <input type="date" name="dateOfBirth" defaultValue={architect.dateOfBirth} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Status</label>
+                  <div className="flex gap-4 items-center h-full pt-1">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="maritalStatus" value="Single" checked={maritalStatus === "Single"} onChange={() => setMaritalStatus("Single")} className="text-charcoal focus:ring-charcoal" />
+                      <span className="text-sm">Single</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="maritalStatus" value="Married" checked={maritalStatus === "Married"} onChange={() => setMaritalStatus("Married")} className="text-charcoal focus:ring-charcoal" />
+                      <span className="text-sm">Married</span>
+                    </label>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           <hr className="border-[#867C7D]/10" />
 
-          {/* Bottom Section: Details Grid */}
+          {/* Family & Personal Details */}
+          {maritalStatus === "Married" && (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Marriage Anniversary</label>
+                  <input type="date" name="marriageAnniversary" defaultValue={architect.marriageAnniversary} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Spouse Date of Birth</label>
+                  <input type="date" name="spouseBirthdate" defaultValue={architect.spouseBirthdate} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Number of Children</label>
+                  <input 
+                    type="number" 
+                    min="0" 
+                    max="10" 
+                    value={numChildren} 
+                    onChange={(e) => setNumChildren(parseInt(e.target.value) || 0)} 
+                    className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+                  />
+                </div>
+                
+                {numChildren > 0 && (
+                  <div className="md:col-span-2">
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Children Details</label>
+                    <div className="space-y-4">
+                      {Array.from({ length: numChildren }).map((_, idx) => (
+                        <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-[#F5F0EB]/40 rounded-xl border border-[#867C7D]/10">
+                          <div>
+                            <label className="block text-[10px] font-medium text-[#867C7D] tracking-[1px] uppercase mb-1">Child {idx + 1} Name</label>
+                            <input 
+                              type="text" 
+                              name="childrenNames" 
+                              defaultValue={architect.children?.[idx]?.name || architect.children?.[idx] || ""}
+                              placeholder={`Child ${idx + 1} Name`} 
+                              className="w-full px-4 py-3 bg-white border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-medium text-[#867C7D] tracking-[1px] uppercase mb-1">Child {idx + 1} Date of Birth</label>
+                            <input 
+                              type="date" 
+                              name="childrenBirthdates" 
+                              defaultValue={architect.children?.[idx]?.birthdate || ""}
+                              className="w-full px-4 py-3 bg-white border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+              <hr className="border-[#867C7D]/10" />
+            </>
+          )}
+
+          {/* Employment & Address Details */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration No.</label>
-              <input type="text" name="coaRegistration" defaultValue={architect.coaRegistration} placeholder="CA/YYYY/XXXXX" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-            </div>
             <div>
               <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Office Location</label>
               <input type="text" name="officeLocation" defaultValue={architect.officeLocation} placeholder="e.g. Swaroop Nagar, Kanpur" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
             </div>
+            <div>
+              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Residential Address</label>
+              <input type="text" name="residentialAddress" defaultValue={architect.residentialAddress} placeholder="Residential Address" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Pincode</label>
+              <input type="text" name="pincode" defaultValue={architect.pincode} placeholder="e.g. 208001" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+            </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Experience (Years)</label>
-              <input type="number" name="experience" defaultValue={architect.experience || 0} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Projects Completed</label>
-              <input type="number" name="projects" defaultValue={architect.projects || 0} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-            </div>
-            
-            <div className="md:col-span-2">
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Areas of Expertise</label>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-                {[
-                  "Residential", "Commercial", "Interior Design", "Landscape",
-                  "Urban Planning", "Restoration", "Industrial", "Institutional"
-                ].map(tag => (
-                  <label key={tag} className="flex items-center gap-3 p-3 rounded-xl border border-[#867C7D]/20 hover:border-charcoal cursor-pointer bg-[#F5F0EB]/50 hover:bg-[#F5F0EB] transition-colors group">
-                    <input type="checkbox" name="tags" value={tag} defaultChecked={hasTag(tag)} className="w-4 h-4 text-charcoal bg-white border-gray-300 rounded focus:ring-charcoal" />
-                    <span className="text-sm font-medium text-charcoal group-hover:text-black">{tag}</span>
+              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Employment Type</label>
+              <div className="grid grid-cols-2 gap-2 mt-2">
+                {["Self", "Private", "Corporation", "Government"].map(type => (
+                  <label key={type} className="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-[#F5F0EB] transition-colors">
+                    <input type="radio" name="employmentType" value={type} defaultChecked={architect.employmentType === type} className="text-charcoal focus:ring-charcoal" />
+                    <span className="text-sm">{type}</span>
                   </label>
                 ))}
               </div>
-              <input type="text" name="tags" defaultValue={architect.tags?.filter((t: string) => ![
-                  "Residential", "Commercial", "Interior Design", "Landscape",
-                  "Urban Planning", "Restoration", "Industrial", "Institutional"
-                ].includes(t)).join(", ")} placeholder="Other specializations (e.g. Sustainable Design, Vastu)" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Name of Organization / Studio</label>
+              <input type="text" name="organizationName" defaultValue={architect.organizationName || architect.studio} placeholder="e.g. Skyline Architecture" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+            </div>
+          </div>
+
+          <hr className="border-[#867C7D]/10" />
+
+          {/* Educational Details */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">University / Institute of Graduation</label>
+              <input type="text" name="university" defaultValue={architect.university} placeholder="University Name" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Year of Graduation</label>
+              <input type="text" name="graduationYear" defaultValue={architect.graduationYear} placeholder="YYYY" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
             </div>
 
-            <div className="md:col-span-2">
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Brief Professional Summary</label>
-              <textarea name="quote" rows={4} defaultValue={architect.quote} placeholder="Tell us a bit about your expertise..." className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors resize-none"></textarea>
+            <div>
+              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration No.</label>
+              <input type="text" name="coaRegistration" defaultValue={architect.coaRegistration} placeholder="CA/YYYY/XXXXX" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+            </div>
+          </div>
+
+          <hr className="border-[#867C7D]/10" />
+
+          {/* Secure Identity Documents (Admin Only) */}
+          <div>
+            <h3 className="text-[14px] font-bold text-red-800 uppercase tracking-[1.5px] mb-2 flex items-center gap-2">
+              Identity Verification
+              <span className="bg-red-100 text-red-600 text-[9px] px-2 py-1 rounded-full tracking-widest font-bold">ADMIN ONLY</span>
+            </h3>
+            <p className="text-sm text-[#867C7D] mb-6">These details are highly sensitive. Members cannot edit these from their dashboard.</p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 border border-red-100 bg-red-50/50 rounded-2xl">
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Aadhar Number</label>
+                <input 
+                  type="text" 
+                  name="aadhar" 
+                  defaultValue={architect.aadhar}
+                  placeholder="XXXX XXXX XXXX" 
+                  className="w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors font-mono" 
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Pan Card Number</label>
+                <input 
+                  type="text" 
+                  name="panCard" 
+                  defaultValue={architect.panCard}
+                  placeholder="ABCDE1234F" 
+                  className="w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors uppercase font-mono" 
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Class 10th Marksheet No.</label>
+                <input 
+                  type="text" 
+                  name="marksheet" 
+                  defaultValue={architect.marksheet}
+                  placeholder="Marksheet No" 
+                  className="w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors font-mono" 
+                />
+              </div>
             </div>
           </div>
 

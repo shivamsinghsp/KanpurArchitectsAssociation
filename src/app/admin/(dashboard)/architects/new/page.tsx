@@ -120,39 +120,14 @@ export default function AddArchitectPage() {
           {/* Bottom Section: Details Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration No.</label>
-              <input type="text" name="coaRegistration" placeholder="CA/YYYY/XXXXX" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration No. *</label>
+              <input type="text" name="coaRegistration" required placeholder="CA/YYYY/XXXXX" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Office Location</label>
               <input type="text" name="officeLocation" placeholder="e.g. Swaroop Nagar, Kanpur" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
             </div>
-
-            <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Experience (Years)</label>
-              <input type="number" name="experience" defaultValue={0} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Projects Completed</label>
-              <input type="number" name="projects" defaultValue={0} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-            </div>
             
-            <div className="md:col-span-2">
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Areas of Expertise</label>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-                {[
-                  "Residential", "Commercial", "Interior Design", "Landscape",
-                  "Urban Planning", "Restoration", "Industrial", "Institutional"
-                ].map(tag => (
-                  <label key={tag} className="flex items-center gap-3 p-3 rounded-xl border border-[#867C7D]/20 hover:border-charcoal cursor-pointer bg-[#F5F0EB]/50 hover:bg-[#F5F0EB] transition-colors group">
-                    <input type="checkbox" name="tags" value={tag} className="w-4 h-4 text-charcoal bg-white border-gray-300 rounded focus:ring-charcoal" />
-                    <span className="text-sm font-medium text-charcoal group-hover:text-black">{tag}</span>
-                  </label>
-                ))}
-              </div>
-              <input type="text" name="tags" placeholder="Other specializations (e.g. Sustainable Design, Vastu)" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-            </div>
-
             <div className="md:col-span-2">
               <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Brief Professional Summary</label>
               <textarea name="quote" rows={4} placeholder="Tell us a bit about your expertise..." className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors resize-none"></textarea>

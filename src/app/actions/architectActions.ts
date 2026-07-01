@@ -45,7 +45,7 @@ export async function createArchitect(formData: FormData) {
   const phone = formData.get("phone") as string;
   const coaRegistration = formData.get("coaRegistration") as string;
   const officeLocation = formData.get("officeLocation") as string;
-  const quote = formData.get("quote") as string;
+  const residentialAddress = formData.get("residentialAddress") as string;
   const experience = parseInt(formData.get("experience") as string) || 0;
   const projects = parseInt(formData.get("projects") as string) || 0;
   const tagsRaw = formData.getAll("tags") as string[];
@@ -88,7 +88,7 @@ export async function createArchitect(formData: FormData) {
     phone,
     coaRegistration,
     officeLocation,
-    quote,
+    residentialAddress,
     experience,
     projects,
     tags,
@@ -122,7 +122,7 @@ export async function updateArchitect(id: string, formData: FormData) {
   const phone = formData.get("phone") as string;
   const coaRegistration = formData.get("coaRegistration") as string;
   const officeLocation = formData.get("officeLocation") as string;
-  const quote = formData.get("quote") as string;
+  const residentialAddress = formData.get("residentialAddress") as string;
   const experience = parseInt(formData.get("experience") as string) || 0;
   const projects = parseInt(formData.get("projects") as string) || 0;
   const tagsRaw = formData.getAll("tags") as string[];
@@ -131,13 +131,35 @@ export async function updateArchitect(id: string, formData: FormData) {
     .map(t => t.trim())
     .filter(t => t !== "");
 
+  const pincode = formData.get("pincode") as string;
+  const employmentType = formData.get("employmentType") as string;
+  const organizationName = formData.get("organizationName") as string;
+  const university = formData.get("university") as string;
+  const graduationYear = formData.get("graduationYear") as string;
+  const dateOfBirth = formData.get("dateOfBirth") as string;
+  const maritalStatus = formData.get("maritalStatus") as string;
+  const spouseBirthdate = formData.get("spouseBirthdate") as string;
+  const marriageAnniversary = formData.get("marriageAnniversary") as string;
+  const childrenNames = formData.getAll("childrenNames") as string[];
+  const childrenBirthdates = formData.getAll("childrenBirthdates") as string[];
+  const children = childrenNames
+    .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
+    .filter(c => c.name !== "");
+  
+  const aadhar = formData.get("aadhar") as string;
+  const panCard = formData.get("panCard") as string;
+  const marksheet = formData.get("marksheet") as string;
+
   const latestProjectName = formData.get("latestProjectName") as string;
 
   // Handle Profile Image Upload
   const imageFile = formData.get("image") as File;
   let updateData: any = {
     name, studio, email, phone, coaRegistration, 
-    officeLocation, quote, experience, projects, tags, latestProjectName
+    officeLocation, residentialAddress, latestProjectName,
+    pincode, employmentType, organizationName, university, graduationYear,
+    dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children,
+    aadhar, panCard, marksheet
   };
 
   if (imageFile && imageFile.size > 0) {
@@ -190,7 +212,7 @@ export async function updateArchitectProfile(formData: FormData) {
   const phone = formData.get("phone") as string;
   const coaRegistration = formData.get("coaRegistration") as string;
   const officeLocation = formData.get("officeLocation") as string;
-  const quote = formData.get("quote") as string;
+  const residentialAddress = formData.get("residentialAddress") as string;
   const experience = parseInt(formData.get("experience") as string) || 0;
   const projects = parseInt(formData.get("projects") as string) || 0;
   const tagsRaw = formData.getAll("tags") as string[];
@@ -199,11 +221,28 @@ export async function updateArchitectProfile(formData: FormData) {
     .map(t => t.trim())
     .filter(t => t !== "");
 
+  const pincode = formData.get("pincode") as string;
+  const employmentType = formData.get("employmentType") as string;
+  const organizationName = formData.get("organizationName") as string;
+  const university = formData.get("university") as string;
+  const graduationYear = formData.get("graduationYear") as string;
+  const dateOfBirth = formData.get("dateOfBirth") as string;
+  const maritalStatus = formData.get("maritalStatus") as string;
+  const spouseBirthdate = formData.get("spouseBirthdate") as string;
+  const marriageAnniversary = formData.get("marriageAnniversary") as string;
+  const childrenNames = formData.getAll("childrenNames") as string[];
+  const childrenBirthdates = formData.getAll("childrenBirthdates") as string[];
+  const children = childrenNames
+    .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
+    .filter(c => c.name !== "");
+
   const latestProjectName = formData.get("latestProjectName") as string;
 
   let updateData: any = {
     name, studio, phone, coaRegistration, 
-    officeLocation, quote, experience, projects, tags, latestProjectName
+    officeLocation, residentialAddress, latestProjectName,
+    pincode, employmentType, organizationName, university, graduationYear,
+    dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
   };
 
   // Handle Profile Image Upload

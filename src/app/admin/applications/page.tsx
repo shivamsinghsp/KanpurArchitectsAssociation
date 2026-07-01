@@ -89,35 +89,65 @@ export default function ApplicationsPage() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#555]">
+                    <div className="text-[#867C7D] flex flex-col gap-1.5 mt-4 text-[13px]">
+                      <div className="flex items-center gap-2"><MapPin size={16} className="text-[#B78B5A]"/> Office: {app.officeLocation}</div>
+                      {app.residentialAddress && (
+                        <div className="flex items-center gap-2"><MapPin size={16} className="text-[#B78B5A]"/> Home: {app.residentialAddress}</div>
+                      )}
                       <div className="flex items-center gap-2"><Mail size={16} className="text-[#B78B5A]"/> {app.email}</div>
                       <div className="flex items-center gap-2"><Phone size={16} className="text-[#B78B5A]"/> {app.phone}</div>
                       <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA: {app.coaRegistration}</div>
-                      <div className="flex items-center gap-2"><MapPin size={16} className="text-[#B78B5A]"/> {app.officeLocation}</div>
-                      {app.firmName && <div className="flex items-center gap-2 col-span-2"><Building2 size={16} className="text-[#B78B5A]"/> Firm: {app.firmName}</div>}
+                      {app.firmName && <div className="flex items-center gap-2"><Building2 size={16} className="text-[#B78B5A]"/> Firm: {app.firmName}</div>}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-2">
-                  <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-md font-semibold">
-                    {app.experience || 0} Yrs Experience
-                  </span>
-                  <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-md font-semibold">
-                    {app.projects || 0} Projects
-                  </span>
-                  {app.tags && app.tags.map((tag: string) => (
-                    tag.trim() && <span key={tag} className="text-xs bg-[#F5F0EB] text-[#B78B5A] px-2 py-1 rounded-md border border-[#B78B5A]/20">
-                      {tag}
-                    </span>
-                  ))}
+                {/* Education & Employment */}
+                <div className="mt-4 p-4 border border-[#867C7D]/20 rounded-xl bg-white text-sm">
+                  <h4 className="font-bold text-charcoal mb-3 uppercase tracking-wider text-[11px]">Education & Employment</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[#555]">
+                    <div><strong>University:</strong> {app.university || 'N/A'}</div>
+                    <div><strong>Graduation Year:</strong> {app.graduationYear || 'N/A'}</div>
+                    <div><strong>Employment Type:</strong> {app.employmentType || 'N/A'}</div>
+                    <div><strong>Organization/Studio:</strong> {app.organizationName || app.firmName || 'N/A'}</div>
+                    <div><strong>Pincode:</strong> {app.pincode || 'N/A'}</div>
+                  </div>
                 </div>
 
-                {app.summary && (
-                  <div className="mt-4 p-4 bg-[#F5F3EE] rounded-xl text-sm text-charcoal/80">
-                    <strong>Summary:</strong> {app.summary}
+                {/* Family Details */}
+                <div className="mt-4 p-4 border border-[#867C7D]/20 rounded-xl bg-white text-sm">
+                  <h4 className="font-bold text-charcoal mb-3 uppercase tracking-wider text-[11px]">Personal & Family</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[#555]">
+                    <div><strong>Date of Birth:</strong> {app.dateOfBirth || 'N/A'}</div>
+                    <div><strong>Status:</strong> {app.maritalStatus || 'Single'}</div>
+                    {app.maritalStatus === 'Married' && (
+                      <>
+                        <div><strong>Anniversary:</strong> {app.marriageAnniversary || 'N/A'}</div>
+                        <div><strong>Spouse DOB:</strong> {app.spouseBirthdate || 'N/A'}</div>
+                        <div className="sm:col-span-2">
+                          <strong>Children:</strong> {app.children?.length ? app.children.map((c: any) => {
+                            const name = typeof c === 'string' ? c : c.name;
+                            const birthdate = typeof c === 'string' ? '' : c.birthdate;
+                            return birthdate ? `${name} (DOB: ${birthdate})` : name;
+                          }).join(', ') : 'None'}
+                        </div>
+                      </>
+                    )}
                   </div>
-                )}
+                </div>
+
+                {/* Secure Identity Verification */}
+                <div className="mt-4 p-4 border border-red-200 bg-red-50 rounded-xl text-sm">
+                  <div className="flex items-center gap-2 mb-3">
+                    <h4 className="font-bold text-red-800 uppercase tracking-wider text-[11px]">Identity Verification</h4>
+                    <span className="bg-red-200 text-red-800 text-[9px] px-2 py-0.5 rounded-full font-bold">SECURE</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-red-900 font-mono">
+                    <div><strong>Aadhar:</strong> {app.aadhar || 'N/A'}</div>
+                    <div><strong>PAN:</strong> {app.panCard || 'N/A'}</div>
+                    <div className="sm:col-span-2"><strong>Class 10th Marksheet:</strong> {app.marksheet || 'N/A'}</div>
+                  </div>
+                </div>
                 
                 {app.latestProjectImage && (
                   <div className="mt-4 p-4 border border-[#867C7D]/20 rounded-xl flex gap-4 items-center">
