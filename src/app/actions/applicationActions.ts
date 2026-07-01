@@ -63,7 +63,6 @@ export async function submitApplication(formData: FormData) {
     const dateOfBirth = formData.get("dateOfBirth") as string;
     const maritalStatus = formData.get("maritalStatus") as string;
     const spouseBirthdate = formData.get("spouseBirthdate") as string;
-    const marksheet = formData.get("marksheet") as string;
     const aadhar = formData.get("aadhar") as string;
     const panCard = formData.get("panCard") as string;
     const marriageAnniversary = formData.get("marriageAnniversary") as string;
@@ -72,6 +71,15 @@ export async function submitApplication(formData: FormData) {
     const children = childrenNames
       .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
       .filter(c => c.name !== "");
+
+    // Handle Marksheet Image Upload
+    const marksheetFile = formData.get("marksheet") as File;
+    let marksheetUrl = "";
+    if (marksheetFile && marksheetFile.size > 0) {
+      const arrayBuffer = await marksheetFile.arrayBuffer();
+      const buffer = Buffer.from(arrayBuffer);
+      marksheetUrl = await uploadImageToCloudinary(buffer, "marksheets");
+    }
 
     // Handle Profile Image Upload
     const imageFile = formData.get("image") as File;
@@ -116,7 +124,7 @@ export async function submitApplication(formData: FormData) {
       maritalStatus,
       spouseBirthdate,
       children,
-      marksheet,
+      marksheet: marksheetUrl,
       aadhar,
       panCard,
       marriageAnniversary,

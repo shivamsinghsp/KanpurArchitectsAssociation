@@ -43,8 +43,8 @@ export default async function GeneralSecretaryPage() {
               Ar. Dhirendra K. Mishra
             </h1>
 
-            <div className="space-y-6 text-[#867C7D] text-[15px] md:text-[16px] leading-[1.8] font-light">
-              <p className="text-charcoal/80 italic text-[17px] md:text-[18px] leading-[1.9] border-l-4 border-[#B78B5A] pl-6">
+            <div className="space-y-8 text-charcoal/90 text-[18px] md:text-[20px] leading-[1.9] font-light italic">
+              <p className="border-l-4 border-[#B78B5A] pl-6">
                 &ldquo;Architects play a vital role in shaping up the society through their endeavour in practising architecture, interior and landscape. They are in endless quest of creating habitats which could serve for the better living of people on one hand and on the other they keep trying to upgrade the standards of built environment with means available to them.&rdquo;
               </p>
               <p>
@@ -53,9 +53,9 @@ export default async function GeneralSecretaryPage() {
               <p>
                 This also bridges the gap between common man and the fraternity of architects of Kanpur and exposes the common man to the latest in government policies and bye laws for development of all kind of built mass.
               </p>
-              <p className="text-charcoal font-medium">
-                I hope this website will prove to be a milestone in the history of Kanpur Architects Association.
-              </p>
+              <p> I hope this website will prove to be a milestone in the history of Kanpur Architects Association. </p>
+
+
             </div>
 
             {/* Signature */}

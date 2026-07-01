@@ -20,7 +20,7 @@ function getInitials(name: string) {
 
 function getRandomColor() {
   const colors = [
-    "bg-[#867C7D]", "bg-[#A89292]", "bg-[#C4A484]", 
+    "bg-[#867C7D]", "bg-[#A89292]", "bg-[#C4A484]",
     "bg-[#B78B5A]", "bg-[#5A6B5D]", "bg-[#4A5D6A]"
   ];
   return colors[Math.floor(Math.random() * colors.length)];
@@ -56,6 +56,24 @@ export async function createArchitect(formData: FormData) {
   const latestProjectName = formData.get("latestProjectName") as string;
   const role = formData.get("role") as string || "Member";
 
+  const pincode = formData.get("pincode") as string;
+  const employmentType = formData.get("employmentType") as string;
+  const organizationName = formData.get("organizationName") as string;
+  const university = formData.get("university") as string;
+  const graduationYear = formData.get("graduationYear") as string;
+  const dateOfBirth = formData.get("dateOfBirth") as string;
+  const maritalStatus = formData.get("maritalStatus") as string;
+  const spouseBirthdate = formData.get("spouseBirthdate") as string;
+  const marriageAnniversary = formData.get("marriageAnniversary") as string;
+  const childrenNames = formData.getAll("childrenNames") as string[];
+  const childrenBirthdates = formData.getAll("childrenBirthdates") as string[];
+  const children = childrenNames
+    .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
+    .filter(c => c.name !== "");
+
+  const aadhar = formData.get("aadhar") as string;
+  const panCard = formData.get("panCard") as string;
+
   // Handle Profile Image Upload
   const imageFile = formData.get("image") as File;
   let imageUrl = "";
@@ -74,6 +92,16 @@ export async function createArchitect(formData: FormData) {
     const arrayBuffer = await latestProjectImageFile.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
     latestProjectImageUrl = await uploadImageToCloudinary(buffer, "projects");
+  }
+
+  // Handle Marksheet Image Upload
+  const marksheetFile = formData.get("marksheet") as File;
+  let marksheetUrl = "";
+
+  if (marksheetFile && marksheetFile.size > 0) {
+    const arrayBuffer = await marksheetFile.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    marksheetUrl = await uploadImageToCloudinary(buffer, "marksheets");
   }
 
   // Generate a simple secure 8-character password
@@ -99,6 +127,19 @@ export async function createArchitect(formData: FormData) {
     initials: getInitials(name),
     avatarColor: getRandomColor(),
     coverGradient: getRandomGradient(),
+    pincode,
+    employmentType,
+    organizationName,
+    university,
+    graduationYear,
+    dateOfBirth,
+    maritalStatus,
+    spouseBirthdate,
+    marriageAnniversary,
+    children,
+    aadhar,
+    panCard,
+    marksheet: marksheetUrl,
   });
 
   // Send the email if they provided an email address
@@ -145,22 +186,29 @@ export async function updateArchitect(id: string, formData: FormData) {
   const children = childrenNames
     .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
     .filter(c => c.name !== "");
-  
+
   const aadhar = formData.get("aadhar") as string;
   const panCard = formData.get("panCard") as string;
-  const marksheet = formData.get("marksheet") as string;
 
   const latestProjectName = formData.get("latestProjectName") as string;
 
   // Handle Profile Image Upload
   const imageFile = formData.get("image") as File;
   let updateData: any = {
-    name, studio, email, phone, coaRegistration, 
+    name, studio, email, phone, coaRegistration,
     officeLocation, residentialAddress, latestProjectName,
     pincode, employmentType, organizationName, university, graduationYear,
     dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children,
-    aadhar, panCard, marksheet
+    aadhar, panCard
   };
+
+  // Handle Marksheet Image Upload
+  const marksheetFile = formData.get("marksheet") as File;
+  if (marksheetFile && marksheetFile.size > 0) {
+    const arrayBuffer = await marksheetFile.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    updateData.marksheet = await uploadImageToCloudinary(buffer, "marksheets");
+  }
 
   if (imageFile && imageFile.size > 0) {
     const arrayBuffer = await imageFile.arrayBuffer();
@@ -239,7 +287,7 @@ export async function updateArchitectProfile(formData: FormData) {
   const latestProjectName = formData.get("latestProjectName") as string;
 
   let updateData: any = {
-    name, studio, phone, coaRegistration, 
+    name, studio, phone, coaRegistration,
     officeLocation, residentialAddress, latestProjectName,
     pincode, employmentType, organizationName, university, graduationYear,
     dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
@@ -266,6 +314,6 @@ export async function updateArchitectProfile(formData: FormData) {
   revalidatePath("/");
   revalidatePath("/membership");
   revalidatePath(`/architects/${id}`);
-  
+
   return { success: true };
 }

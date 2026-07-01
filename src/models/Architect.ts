@@ -29,6 +29,8 @@ export interface IArchitect extends Document {
   aadhar?: string;
   panCard?: string;
   marriageAnniversary?: string;
+  resetPasswordToken?: string;
+  resetPasswordExpires?: Date;
   createdAt: Date;
   updatedAt: Date;
   id?: string;
@@ -64,6 +66,8 @@ const ArchitectSchema: Schema = new Schema(
     aadhar: { type: String },
     panCard: { type: String },
     marriageAnniversary: { type: String },
+    resetPasswordToken: { type: String },
+    resetPasswordExpires: { type: Date },
   },
   { timestamps: true }
 );

@@ -43,8 +43,8 @@ export default async function PresidentPage() {
               Ar. Anil Kumar Verma
             </h1>
 
-            <div className="space-y-6 text-[#867C7D] text-[15px] md:text-[16px] leading-[1.8] font-light">
-              <p className="text-charcoal/80 italic text-[17px] md:text-[18px] leading-[1.9] border-l-4 border-[#B78B5A] pl-6">
+            <div className="space-y-8 text-charcoal/90 text-[18px] md:text-[20px] leading-[1.9] font-light italic">
+              <p className="border-l-4 border-[#B78B5A] pl-6">
                 &ldquo;Architecture and Town Planning has always been practiced by human beings in all parts of the world since ancient times. Monuments like Taj Mahal, Leaning Tower of Pisa, Pyramids of Egypt, Colosseum of Rome, Great Wall of China etc and cultures like Sindhu Ghati, Mohan Jodaro &amp; Hadaapa, City of Babylon, etc are the biggest examples of Architectural legacy, high-grade town planning skills and great knowledge of mankind of all ages.&rdquo;
               </p>
               <p>
@@ -56,7 +56,7 @@ export default async function PresidentPage() {
               <p>
                 Furthermore, by embracing modernisation and technological innovation, we can help to position Kanpur as a leader in the field of architecture. From the incorporation of smart technologies to the use of cutting-edge materials and techniques, there are endless opportunities for us to push the boundaries of what is possible and create designs that are truly transformative.
               </p>
-              <p className="text-charcoal font-medium">
+              <p>
                 I encourage you all to embrace these principles in your work and use your skills and expertise to create a built environment that is not only functional and beautiful, but also sustainable and responsive to the needs of our city. Together, we can make Kanpur a model for modern, liveable cities in India and beyond.
               </p>
             </div>

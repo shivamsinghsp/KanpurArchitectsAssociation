@@ -9,6 +9,44 @@ export default function AddArchitectPage() {
   const [loading, setLoading] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   const [projectPreview, setProjectPreview] = useState<string | null>(null);
+  const [maritalStatus, setMaritalStatus] = useState<string>("Single");
+  const [aadhar, setAadhar] = useState("");
+  const [panCard, setPanCard] = useState("");
+
+  const handleAadharChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(/\D/g, '');
+    const formattedValue = value.replace(/(\d{4})(?=\d)/g, '$1 ').substring(0, 14);
+    setAadhar(formattedValue);
+  };
+
+  const handlePanChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    let formatted = "";
+    for (let i = 0; i < value.length; i++) {
+      if (i < 5) {
+        if (/[A-Z]/.test(value[i])) formatted += value[i];
+      } else if (i < 9) {
+        if (/[0-9]/.test(value[i])) formatted += value[i];
+      } else if (i === 9) {
+        if (/[A-Z]/.test(value[i])) formatted += value[i];
+      }
+    }
+    setPanCard(formatted.substring(0, 10));
+  };
+
+  const [formValues, setFormValues] = useState({
+    name: "",
+    organizationName: "",
+    university: "",
+    graduationYear: "",
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormValues({
+      ...formValues,
+      [e.target.name]: e.target.value,
+    });
+  };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -33,13 +71,20 @@ export default function AddArchitectPage() {
     try {
       await createArchitect(formData);
     } catch (error) {
-      // Redirects internally throw errors that we should ignore
       if ((error as Error).message === "NEXT_REDIRECT") throw error;
-      
       console.error(error);
       setLoading(false);
       alert("Failed to create member");
     }
+  };
+
+  // Get initials for the avatar
+  const getInitials = (name: string) => {
+    if (!name) return "AR";
+    const cleaned = name.replace(/^Ar\.\s*/i, "");
+    const parts = cleaned.trim().split(/\s+/);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return cleaned.substring(0, 2).toUpperCase();
   };
 
   return (
@@ -50,104 +95,23 @@ export default function AddArchitectPage() {
         </Link>
         <div>
           <h1 className="font-display text-3xl text-charcoal uppercase tracking-wide">Add New Member</h1>
-          <p className="text-[#867C7D] text-sm">Create a new architect profile with Cloudinary upload.</p>
+          <p className="text-[#867C7D] text-sm">Fill in the details — see a live card preview on the right.</p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-[24px] border border-[#867C7D]/10 shadow-sm p-8 max-w-4xl">
-        <div className="flex flex-col gap-8">
-          {/* Top Section: Image + Basic Info */}
-          <div className="flex flex-col md:flex-row gap-8">
-            {/* Image Upload - 1/3 width */}
-            <div className="w-full md:w-1/3 flex flex-col shrink-0">
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Profile Image</label>
-              <div className="aspect-[4/5] w-full border-2 border-dashed border-[#867C7D]/20 rounded-2xl bg-[#F5F0EB]/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-[#F5F0EB] transition-colors">
-                
-                {preview ? (
-                  <div className="absolute inset-0 w-full h-full">
-                    <img src={preview} alt="Preview" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <p className="text-white font-bold tracking-widest text-sm uppercase">Change</p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="text-center p-6">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#867C7D] mx-auto mb-3 shadow-sm group-hover:scale-110 transition-transform">
-                      <UploadCloud size={20} />
-                    </div>
-                    <p className="font-medium text-[13px] text-charcoal mb-1">Upload Photo</p>
-                    <p className="text-[10px] text-[#867C7D]">PNG, JPG up to 5MB</p>
-                  </div>
-                )}
-                
-                <input 
-                  type="file" 
-                  name="image" 
-                  accept="image/*"
-                  onChange={handleImageChange}
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                />
-              </div>
-            </div>
+      <div className="flex flex-col xl:flex-row gap-8 items-start">
+        {/* ======= LEFT: Form ======= */}
+        <div className="w-full xl:w-[60%] 2xl:w-2/3">
+          <form onSubmit={handleSubmit} className="bg-white rounded-[24px] border border-[#867C7D]/10 shadow-sm p-8">
 
-            {/* Basic Info - 2/3 width */}
-            <div className="w-full md:w-2/3 space-y-6">
-              <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Full Name *</label>
-                <input type="text" name="name" required placeholder="Ar. First Last" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Email Address</label>
-                  <input type="email" name="email" placeholder="hello@example.com" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Phone Number</label>
-                  <input type="text" name="phone" placeholder="+91 98765 43210" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Firm / Studio Name *</label>
-                <input type="text" name="studio" required placeholder="Your Studio Name" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-              </div>
-            </div>
-          </div>
-
-          <hr className="border-[#867C7D]/10" />
-
-          {/* Bottom Section: Details Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration No. *</label>
-              <input type="text" name="coaRegistration" required placeholder="CA/YYYY/XXXXX" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-            </div>
-            <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Office Location</label>
-              <input type="text" name="officeLocation" placeholder="e.g. Swaroop Nagar, Kanpur" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-            </div>
-            
-            <div className="md:col-span-2">
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Brief Professional Summary</label>
-              <textarea name="quote" rows={4} placeholder="Tell us a bit about your expertise..." className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors resize-none"></textarea>
-            </div>
-          </div>
-
-          <hr className="border-[#867C7D]/10" />
-
-          {/* Latest Project Section */}
-          <div>
-            <h3 className="text-[14px] font-bold text-charcoal uppercase tracking-[1.5px] mb-6">Latest Featured Project</h3>
-            <div className="flex flex-col md:flex-row gap-8">
-              {/* Project Image Upload - 1/3 width */}
+            {/* Profile Image + Basic Info */}
+            <div className="flex flex-col md:flex-row gap-8 mb-10 items-start">
               <div className="w-full md:w-1/3 flex flex-col shrink-0">
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Project Image</label>
-                <div className="aspect-[4/3] w-full border-2 border-dashed border-[#867C7D]/20 rounded-2xl bg-[#F5F0EB]/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-[#F5F0EB] transition-colors">
-                  
-                  {projectPreview ? (
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Profile Image</label>
+                <div className="aspect-[4/5] w-full border-2 border-dashed border-[#867C7D]/20 rounded-2xl bg-[#F5F0EB]/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-[#F5F0EB] transition-colors">
+                  {preview ? (
                     <div className="absolute inset-0 w-full h-full">
-                      <img src={projectPreview} alt="Project Preview" className="w-full h-full object-cover" />
+                      <img src={preview} alt="Preview" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                         <p className="text-white font-bold tracking-widest text-sm uppercase">Change</p>
                       </div>
@@ -157,45 +121,284 @@ export default function AddArchitectPage() {
                       <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#867C7D] mx-auto mb-3 shadow-sm group-hover:scale-110 transition-transform">
                         <UploadCloud size={20} />
                       </div>
-                      <p className="font-medium text-[13px] text-charcoal mb-1">Upload Project Photo</p>
+                      <p className="font-medium text-[13px] text-charcoal mb-1">Upload Photo</p>
                       <p className="text-[10px] text-[#867C7D]">PNG, JPG up to 5MB</p>
                     </div>
                   )}
-                  
+                  <input type="file" name="image" accept="image/*" onChange={handleImageChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                </div>
+              </div>
+
+              <div className="w-full md:w-2/3">
+                <h2 className="text-lg font-display text-charcoal mb-5 border-b pb-3 uppercase tracking-wide">Basic Details</h2>
+                <div className="space-y-5">
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Name *</label>
+                    <input type="text" name="name" required placeholder="Full Name" value={formValues.name} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Email</label>
+                    <input type="email" name="email" placeholder="Email Address" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Mob. No.</label>
+                    <input type="text" name="phone" placeholder="Mobile Number" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <hr className="border-[#867C7D]/10 mb-8" />
+
+            {/* Additional Details */}
+            <h2 className="text-lg font-display text-charcoal mb-5 border-b pb-3 uppercase tracking-wide">Registration Details</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div className="md:col-span-2">
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Address (Off.)</label>
+                <input type="text" name="officeLocation" placeholder="Office Address" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Address (Resi.)</label>
+                <input type="text" name="residentialAddress" placeholder="Residential Address" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">University / Institute</label>
+                <input type="text" name="university" placeholder="University Name" value={formValues.university} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Year of Graduation</label>
+                <input type="text" name="graduationYear" placeholder="YYYY" value={formValues.graduationYear} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Registration No. COA *</label>
+                <input type="text" name="coaRegistration" required placeholder="CA/YYYY/XXXXX" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Employment</label>
+                <div className="flex flex-wrap gap-6">
+                  {["Self", "Private", "Corporation", "Government"].map((type) => (
+                    <label key={type} className="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="employmentType" value={type} className="w-4 h-4 accent-charcoal" />
+                      <span className="text-sm text-charcoal">{type}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Name of Organization / Studio</label>
+                <input type="text" name="organizationName" placeholder="Organization / Studio Name" value={formValues.organizationName} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">DOB</label>
+                <input type="date" name="dateOfBirth" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+
+              <div className="md:col-span-2 flex flex-col md:flex-row gap-6">
+                <div className="w-full md:w-1/3">
+                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Status</label>
+                  <div className="flex gap-6 h-12 items-center">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="maritalStatus" value="Single" checked={maritalStatus === "Single"} onChange={(e) => setMaritalStatus(e.target.value)} className="w-4 h-4 accent-charcoal" />
+                      <span className="text-sm text-charcoal">Single</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="maritalStatus" value="Married" checked={maritalStatus === "Married"} onChange={(e) => setMaritalStatus(e.target.value)} className="w-4 h-4 accent-charcoal" />
+                      <span className="text-sm text-charcoal">Married</span>
+                    </label>
+                  </div>
+                </div>
+                {maritalStatus === "Married" && (
+                  <div className="w-full md:w-2/3">
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Marriage Anniversary</label>
+                    <input type="date" name="marriageAnniversary" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  </div>
+                )}
+              </div>
+
+              {maritalStatus === "Married" && (
+                <>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">DOB &quot;Spouse&quot;</label>
+                    <input type="date" name="spouseBirthdate" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Child Date of Birth</label>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[1, 2, 3, 4].map((index) => (
+                        <div key={index} className="flex gap-2 items-center bg-[#F5F0EB]/50 p-2 rounded-xl">
+                          <span className="text-xs font-bold text-[#867C7D] w-6 text-center">{index}</span>
+                          <input type="text" name="childrenNames" placeholder="Child Name" className="w-1/2 px-3 py-2 bg-white border border-transparent rounded-lg text-charcoal text-sm focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                          <input type="date" name="childrenBirthdates" className="w-1/2 px-3 py-2 bg-white border border-transparent rounded-lg text-charcoal text-sm focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <hr className="border-[#867C7D]/10 mb-8" />
+
+            {/* Secure Identity Documents */}
+            <h2 className="text-lg font-display text-charcoal mb-5 border-b pb-3 uppercase tracking-wide flex items-center gap-3">
+              Identity Verification
+              <span className="bg-red-100 text-red-600 text-[9px] px-2 py-1 rounded-full tracking-widest font-bold">SECURE & PRIVATE</span>
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Aadhar Number *</label>
+                <input 
+                  type="text" 
+                  name="aadhar" 
+                  value={aadhar}
+                  onChange={handleAadharChange}
+                  required 
+                  placeholder="XXXX XXXX XXXX" 
+                  className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors font-mono" 
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Pan Card Number *</label>
+                <input 
+                  type="text" 
+                  name="panCard" 
+                  value={panCard}
+                  onChange={handlePanChange}
+                  required 
+                  placeholder="ABCDE1234F" 
+                  className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors uppercase font-mono" 
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Class 10th Marksheet Image *</label>
+                <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                  <span className="text-sm truncate text-[#867C7D] pr-4">Upload Image (JPG, PNG)</span>
+                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
                   <input 
                     type="file" 
-                    name="latestProjectImage" 
+                    name="marksheet" 
                     accept="image/*"
-                    onChange={handleProjectImageChange}
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    required
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
                   />
                 </div>
               </div>
+            </div>
 
-              {/* Project Info - 2/3 width */}
-              <div className="w-full md:w-2/3 space-y-6 flex flex-col justify-center">
-                <div>
+            <hr className="border-[#867C7D]/10 mb-8" />
+
+            {/* Latest Project */}
+            <h2 className="text-lg font-display text-charcoal mb-5 border-b pb-3 uppercase tracking-wide">Latest Project</h2>
+            <div className="mb-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="md:col-span-2">
                   <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Latest Project Name</label>
                   <input type="text" name="latestProjectName" placeholder="e.g. Skyline Residency" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
                 </div>
-                <p className="text-sm text-[#867C7D] leading-relaxed">
-                  This project will be prominently featured next to the member's profile card on the members directory page. Providing a high-quality landscape image is recommended.
-                </p>
+                <div className="md:col-span-2">
+                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Latest Project Image</label>
+                  <div className="aspect-[16/9] w-full border-2 border-dashed border-[#867C7D]/20 rounded-2xl bg-[#F5F0EB]/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-[#F5F0EB] transition-colors">
+                    {projectPreview ? (
+                      <div className="absolute inset-0 w-full h-full">
+                        <img src={projectPreview} alt="Project Preview" className="w-full h-full object-cover" />
+                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                          <p className="text-white font-bold tracking-widest text-sm uppercase">Change</p>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="text-center p-6">
+                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#867C7D] mx-auto mb-3 shadow-sm group-hover:scale-110 transition-transform">
+                          <UploadCloud size={20} />
+                        </div>
+                        <p className="font-medium text-[13px] text-charcoal mb-1">Upload Project Photo</p>
+                        <p className="text-[10px] text-[#867C7D]">Landscape PNG/JPG</p>
+                      </div>
+                    )}
+                    <input type="file" name="latestProjectImage" accept="image/*" onChange={handleProjectImageChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+
+            <div className="pt-6 border-t border-[#867C7D]/10 flex justify-end">
+              <button
+                type="submit"
+                disabled={loading}
+                className="bg-charcoal text-white px-10 py-4 rounded-xl text-[12px] font-bold tracking-[1.5px] uppercase hover:bg-[#867C7D] transition-all disabled:opacity-50 flex items-center gap-3 shadow-md hover:shadow-lg"
+              >
+                {loading ? <><Loader2 size={16} className="animate-spin" /> Saving Member...</> : "Save Member Profile"}
+              </button>
+            </div>
+          </form>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-[#867C7D]/10 flex justify-end">
-          <button 
-            type="submit" 
-            disabled={loading}
-            className="bg-charcoal text-white px-10 py-4 rounded-xl text-[12px] font-bold tracking-[1.5px] uppercase hover:bg-[#867C7D] transition-all disabled:opacity-50 flex items-center gap-3 shadow-md hover:shadow-lg"
-          >
-            {loading ? <><Loader2 size={16} className="animate-spin" /> Saving Member...</> : "Save Member Profile"}
-          </button>
+        {/* ======= RIGHT: Live Membership Card Preview ======= */}
+        <div className="w-full xl:w-[40%] 2xl:w-1/3 xl:sticky xl:top-6">
+          <div className="bg-[#F5F3EE] rounded-[24px] border border-[#867C7D]/10 shadow-sm p-6 md:p-8">
+            <p className="text-[#B78B5A] text-[10px] font-bold tracking-[2px] uppercase mb-3">Live Preview</p>
+            <h3 className="font-display text-xl text-charcoal uppercase tracking-wide mb-6">Membership Card</h3>
+
+            {/* ===== Exact same card as ArchitectGrid.tsx / VisionaryArchitects.tsx ===== */}
+            <div className="bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col border border-black/5 w-full">
+
+              {/* Cover Image */}
+              <div className="h-[220px] w-full relative bg-charcoal flex items-center justify-center overflow-hidden">
+                {preview ? (
+                  <img src={preview} alt={formValues.name || "Preview"} className="w-full h-full object-cover object-top" />
+                ) : (
+                  <>
+                    <div className="absolute w-[40%] h-[60%] bg-black/20 bottom-0 left-[20%]"></div>
+                    <div className="absolute w-[30%] h-[100%] bg-black/10 right-[15%]"></div>
+                  </>
+                )}
+              </div>
+
+              {/* Content area */}
+              <div className="p-8 pt-10 relative flex flex-col flex-grow bg-white">
+                {/* Avatar overlapping cover */}
+                <div className="absolute -top-[24px] left-8 w-[48px] h-[48px] rounded-full bg-charcoal border-[3px] border-white flex items-center justify-center text-white font-display text-sm z-10 shadow-sm">
+                  {getInitials(formValues.name)}
+                </div>
+
+                <div className="mb-4">
+                  <h3 className="text-charcoal font-display text-[20px] tracking-wide mb-[2px] uppercase">
+                    {formValues.name || "Architect Name"}
+                  </h3>
+                  <p className="text-[#B78B5A] text-[9px] tracking-[1.5px] uppercase font-bold">
+                    {formValues.organizationName || "Studio / Organization"}
+                  </p>
+                </div>
+
+                {/* Stats */}
+                <div className="flex justify-around items-center mb-8 border-t border-[rgba(0,0,0,0.04)] pt-6 mt-auto">
+                  <div className="flex flex-col items-center text-center max-w-[50%]">
+                    <span className="text-charcoal text-[11px] font-bold truncate w-full" title={formValues.university || "N/A"}>
+                      {formValues.university || "N/A"}
+                    </span>
+                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">University</span>
+                  </div>
+                  <div className="flex flex-col items-center text-center">
+                    <span className="text-charcoal text-[11px] font-bold">{formValues.graduationYear || "N/A"}</span>
+                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Graduation</span>
+                  </div>
+                </div>
+
+                {/* Action Button (disabled preview) */}
+                <div className="w-full mt-auto block bg-[#F5F3EE] text-[#B78B5A] text-[10px] font-bold tracking-[1.5px] uppercase py-[12px] rounded-[8px] text-center">
+                  View Profile &rarr;
+                </div>
+              </div>
+            </div>
+
+            <p className="text-[10px] text-[#867C7D] text-center mt-6 leading-relaxed">
+              This is the exact card that will appear on the <strong>Home Page</strong> (Visionary Architects) and the <strong>Our Members</strong> directory. Fill in the form to see it update live.
+            </p>
+          </div>
         </div>
-      </form>
+      </div>
     </div>
   );
 }
