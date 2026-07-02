@@ -40,9 +40,4 @@ const EventSchema: Schema = new Schema({
   }]
 }, { timestamps: true });
 
-// Fix for Next.js hot-reloading with Mongoose
-if (mongoose.models.Event) {
-  delete mongoose.models.Event;
-}
-
-export default mongoose.model<IEvent>('Event', EventSchema);
+export default mongoose.models.Event || mongoose.model<IEvent>('Event', EventSchema);

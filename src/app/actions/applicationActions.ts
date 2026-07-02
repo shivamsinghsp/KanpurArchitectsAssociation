@@ -183,8 +183,11 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
       const plainPassword = Math.random().toString(36).slice(-8);
       const hashedPassword = await hashPassword(plainPassword);
 
+      const slug = app.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now();
+
       await Architect.create({
         name: app.name,
+        slug,
         studio: app.firmName || 'Independent',
         email: app.email,
         password: hashedPassword,

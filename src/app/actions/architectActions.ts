@@ -40,7 +40,7 @@ export async function createArchitect(formData: FormData) {
   await connectToDatabase();
 
   const name = formData.get("name") as string;
-  const studio = formData.get("studio") as string;
+  const studio = formData.get("studio") as string || formData.get("organizationName") as string || "Independent Architect";
   const email = formData.get("email") as string;
   const phone = formData.get("phone") as string;
   const coaRegistration = formData.get("coaRegistration") as string;
@@ -65,11 +65,10 @@ export async function createArchitect(formData: FormData) {
   const maritalStatus = formData.get("maritalStatus") as string;
   const spouseBirthdate = formData.get("spouseBirthdate") as string;
   const marriageAnniversary = formData.get("marriageAnniversary") as string;
-  const childrenNames = formData.getAll("childrenNames") as string[];
   const childrenBirthdates = formData.getAll("childrenBirthdates") as string[];
-  const children = childrenNames
-    .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
-    .filter(c => c.name !== "");
+  const children = childrenBirthdates
+    .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
+    .filter(c => c.birthdate !== "");
 
   const aadhar = formData.get("aadhar") as string;
   const panCard = formData.get("panCard") as string;
@@ -108,8 +107,11 @@ export async function createArchitect(formData: FormData) {
   const plainPassword = Math.random().toString(36).slice(-8);
   const hashedPassword = await hashPassword(plainPassword);
 
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now();
+
   await Architect.create({
     name,
+    slug,
     studio,
     email,
     password: hashedPassword,
@@ -158,7 +160,7 @@ export async function updateArchitect(id: string, formData: FormData) {
   await connectToDatabase();
 
   const name = formData.get("name") as string;
-  const studio = formData.get("studio") as string;
+  const studio = formData.get("studio") as string || formData.get("organizationName") as string || "Independent Architect";
   const email = formData.get("email") as string;
   const phone = formData.get("phone") as string;
   const coaRegistration = formData.get("coaRegistration") as string;
@@ -181,11 +183,10 @@ export async function updateArchitect(id: string, formData: FormData) {
   const maritalStatus = formData.get("maritalStatus") as string;
   const spouseBirthdate = formData.get("spouseBirthdate") as string;
   const marriageAnniversary = formData.get("marriageAnniversary") as string;
-  const childrenNames = formData.getAll("childrenNames") as string[];
   const childrenBirthdates = formData.getAll("childrenBirthdates") as string[];
-  const children = childrenNames
-    .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
-    .filter(c => c.name !== "");
+  const children = childrenBirthdates
+    .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
+    .filter(c => c.birthdate !== "");
 
   const aadhar = formData.get("aadhar") as string;
   const panCard = formData.get("panCard") as string;
@@ -256,7 +257,7 @@ export async function updateArchitectProfile(formData: FormData) {
 
   const id = payload.id;
   const name = formData.get("name") as string;
-  const studio = formData.get("studio") as string;
+  const studio = formData.get("studio") as string || formData.get("organizationName") as string || "Independent Architect";
   const phone = formData.get("phone") as string;
   const coaRegistration = formData.get("coaRegistration") as string;
   const officeLocation = formData.get("officeLocation") as string;
@@ -278,11 +279,10 @@ export async function updateArchitectProfile(formData: FormData) {
   const maritalStatus = formData.get("maritalStatus") as string;
   const spouseBirthdate = formData.get("spouseBirthdate") as string;
   const marriageAnniversary = formData.get("marriageAnniversary") as string;
-  const childrenNames = formData.getAll("childrenNames") as string[];
   const childrenBirthdates = formData.getAll("childrenBirthdates") as string[];
-  const children = childrenNames
-    .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
-    .filter(c => c.name !== "");
+  const children = childrenBirthdates
+    .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
+    .filter(c => c.birthdate !== "");
 
   const latestProjectName = formData.get("latestProjectName") as string;
 

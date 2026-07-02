@@ -242,17 +242,7 @@ export function RegistrationForm() {
                         <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Children Details</label>
                         <div className="space-y-4">
                           {Array.from({ length: numChildren }).map((_, idx) => (
-                            <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-[#F5F0EB]/40 rounded-xl border border-[#867C7D]/10">
-                              <div>
-                                <label className="block text-[10px] font-medium text-[#867C7D] tracking-[1px] uppercase mb-1">Child {idx + 1} Name</label>
-                                <input 
-                                  type="text" 
-                                  name="childrenNames" 
-                                  placeholder={`Child ${idx + 1} Name`} 
-                                  required
-                                  className="w-full px-4 py-3 bg-white border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
-                                />
-                              </div>
+                            <div key={idx} className="grid grid-cols-1 gap-4 p-4 bg-[#F5F0EB]/40 rounded-xl border border-[#867C7D]/10">
                               <div>
                                 <label className="block text-[10px] font-medium text-[#867C7D] tracking-[1px] uppercase mb-1">Child {idx + 1} Date of Birth</label>
                                 <input 

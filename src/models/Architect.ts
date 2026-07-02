@@ -2,6 +2,7 @@ import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IArchitect extends Document {
   name: string;
+  slug: string;
   email?: string;
   password?: string;
   phone?: string;
@@ -16,6 +17,9 @@ export interface IArchitect extends Document {
   role: string; // 'President', 'General Secretary', 'Member'
   latestProjectName?: string;
   latestProjectImage?: string; // Cloudinary URL
+  experience?: number;
+  projects?: number;
+  tags?: string[];
   pincode?: string;
   university?: string;
   graduationYear?: string;
@@ -39,6 +43,7 @@ export interface IArchitect extends Document {
 const ArchitectSchema: Schema = new Schema(
   {
     name: { type: String, required: true },
+    slug: { type: String, required: true, unique: true },
     email: { type: String },
     password: { type: String },
     phone: { type: String },
@@ -53,6 +58,9 @@ const ArchitectSchema: Schema = new Schema(
     role: { type: String, default: 'Member' },
     latestProjectName: { type: String },
     latestProjectImage: { type: String },
+    experience: { type: Number },
+    projects: { type: Number },
+    tags: [{ type: String }],
     pincode: { type: String },
     university: { type: String },
     graduationYear: { type: String },
@@ -72,4 +80,7 @@ const ArchitectSchema: Schema = new Schema(
   { timestamps: true }
 );
 
-export default mongoose.models.Architect || mongoose.model<IArchitect>('Architect', ArchitectSchema);
+if (mongoose.models.Architect) {
+  delete mongoose.models.Architect;
+}
+export default mongoose.model<IArchitect>('Architect', ArchitectSchema);
