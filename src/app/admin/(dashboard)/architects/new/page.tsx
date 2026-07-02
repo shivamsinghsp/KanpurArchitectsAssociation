@@ -39,6 +39,7 @@ export default function AddArchitectPage() {
     organizationName: "",
     university: "",
     graduationYear: "",
+    coaRegistration: "",
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -171,7 +172,7 @@ export default function AddArchitectPage() {
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Registration No. COA</label>
-                <input type="text" name="coaRegistration" placeholder="CA/YYYY/XXXXX" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                <input type="text" name="coaRegistration" placeholder="CA/YYYY/XXXXX" value={formValues.coaRegistration} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
               </div>
 
               <div className="md:col-span-2">
@@ -378,8 +379,8 @@ export default function AddArchitectPage() {
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">University</span>
                   </div>
                   <div className="flex flex-col items-center text-center">
-                    <span className="text-charcoal text-[11px] font-bold">{formValues.graduationYear || "N/A"}</span>
-                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Graduation</span>
+                    <span className="text-charcoal text-[11px] font-bold">{formValues.coaRegistration || "N/A"}</span>
+                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">COA No.</span>
                   </div>
                 </div>
 
