@@ -44,7 +44,7 @@ export default async function GeneralSecretaryPage() {
             </h1>
 
             <div className="space-y-8 text-charcoal/90 text-[18px] md:text-[20px] leading-[1.9] font-light italic">
-              <p className="border-l-4 border-[#B78B5A] pl-6">
+              <p>
                 &ldquo;Architects play a vital role in shaping up the society through their endeavour in practising architecture, interior and landscape. They are in endless quest of creating habitats which could serve for the better living of people on one hand and on the other they keep trying to upgrade the standards of built environment with means available to them.&rdquo;
               </p>
               <p>
