@@ -44,7 +44,7 @@ export default async function PresidentPage() {
             </h1>
 
             <div className="space-y-8 text-charcoal/90 text-[18px] md:text-[20px] leading-[1.9] font-light italic">
-              <p className="border-l-4 border-[#B78B5A] pl-6">
+              <p>
                 &ldquo;Architecture and Town Planning has always been practiced by human beings in all parts of the world since ancient times. Monuments like Taj Mahal, Leaning Tower of Pisa, Pyramids of Egypt, Colosseum of Rome, Great Wall of China etc and cultures like Sindhu Ghati, Mohan Jodaro &amp; Hadaapa, City of Babylon, etc are the biggest examples of Architectural legacy, high-grade town planning skills and great knowledge of mankind of all ages.&rdquo;
               </p>
               <p>
