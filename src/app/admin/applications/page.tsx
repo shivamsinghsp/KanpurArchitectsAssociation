@@ -30,7 +30,7 @@ export default function ApplicationsPage() {
     if (res.success) {
       fetchApplications();
     } else {
-      alert("Failed to update status.");
+      alert(`Failed to update status: ${res.error}`);
     }
   };
 

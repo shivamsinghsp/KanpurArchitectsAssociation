@@ -50,7 +50,7 @@ export async function POST(req: Request) {
     const resetLink = `${baseUrl}/reset-password?token=${resetToken}`;
 
     // Send the email
-    const emailSent = await sendPasswordResetEmail(architect.email, architect.name, resetLink);
+    const emailSent = await sendPasswordResetEmail(architect.email as string, architect.name, resetLink);
 
     if (!emailSent) {
       return NextResponse.json({ error: 'Failed to send email. Please try again later.' }, { status: 500 });

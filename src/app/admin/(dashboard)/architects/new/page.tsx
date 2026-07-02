@@ -10,6 +10,7 @@ export default function AddArchitectPage() {
   const [preview, setPreview] = useState<string | null>(null);
   const [projectPreview, setProjectPreview] = useState<string | null>(null);
   const [maritalStatus, setMaritalStatus] = useState<string>("Single");
+  const [numChildren, setNumChildren] = useState<number>(0);
   const [aadhar, setAadhar] = useState("");
   const [panCard, setPanCard] = useState("");
 
@@ -221,22 +222,37 @@ export default function AddArchitectPage() {
 
               {maritalStatus === "Married" && (
                 <>
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">DOB &quot;Spouse&quot;</label>
-                    <input type="date" name="spouseBirthdate" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-                  </div>
-                  <div className="md:col-span-2">
-                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Child Date of Birth</label>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {[1, 2, 3, 4].map((index) => (
-                        <div key={index} className="flex gap-2 items-center bg-[#F5F0EB]/50 p-2 rounded-xl">
-                          <span className="text-xs font-bold text-[#867C7D] w-6 text-center">{index}</span>
-                          <input type="text" name="childrenNames" placeholder="Child Name" className="w-1/2 px-3 py-2 bg-white border border-transparent rounded-lg text-charcoal text-sm focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-                          <input type="date" name="childrenBirthdates" className="w-1/2 px-3 py-2 bg-white border border-transparent rounded-lg text-charcoal text-sm focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-                        </div>
-                      ))}
+                  <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">DOB &quot;Spouse&quot;</label>
+                      <input type="date" name="spouseBirthdate" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Number of Children</label>
+                      <input 
+                        type="number" 
+                        min="0" 
+                        max="10" 
+                        value={numChildren} 
+                        onChange={(e) => setNumChildren(parseInt(e.target.value) || 0)} 
+                        className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+                      />
                     </div>
                   </div>
+                  
+                  {numChildren > 0 && (
+                    <div className="md:col-span-2 mt-4">
+                      <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Child Date of Birth</label>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {Array.from({ length: numChildren }).map((_, idx) => (
+                          <div key={idx} className="flex flex-col gap-2 bg-[#F5F0EB]/50 p-3 rounded-xl border border-[#867C7D]/10">
+                            <label className="block text-[10px] font-medium text-[#867C7D] tracking-[1px] uppercase">Child {idx + 1} DOB</label>
+                            <input type="date" name="childrenBirthdates" className="w-full px-3 py-2 bg-white border border-transparent rounded-lg text-charcoal text-sm focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </>
               )}
             </div>
