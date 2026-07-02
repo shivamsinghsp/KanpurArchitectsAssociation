@@ -48,14 +48,14 @@ export default async function GeneralSecretaryPage() {
                 &ldquo;Architects play a vital role in shaping up the society through their endeavour in practising architecture, interior and landscape. They are in endless quest of creating habitats which could serve for the better living of people on one hand and on the other they keep trying to upgrade the standards of built environment with means available to them.&rdquo;
               </p>
               <p>
-                It gives me immense pleasure while presenting the website of Kanpur Architect Association in the capacity of General Secretary of KAA. This website is intended to act as a tool for communicating the various events and programmes which I have visioned for updation of architect members of KAA.
+                This gives me immense pleasure while presenting the website of KANPUR ARCHITECT ASSOCIATION in the capacity of general secretary of KAA. This web site is intended to act as tool for communicating the various events and programmes which I have visioned for updation of architect members of KAA.
               </p>
               <p>
                 This also bridges the gap between common man and the fraternity of architects of Kanpur and exposes the common man to the latest in government policies and bye laws for development of all kind of built mass.
               </p>
-              <p> I hope this website will prove to be a milestone in the history of Kanpur Architects Association. </p>
-
-
+              <p>
+                I hope this website will proved to be a milestone in the history of Kanpur Architects association.
+              </p>
             </div>
 
             {/* Signature */}
