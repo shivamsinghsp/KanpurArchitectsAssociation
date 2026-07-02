@@ -144,57 +144,7 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
 
             </div>
 
-            {/* Personal Details */}
-            {(architect.maritalStatus === 'Married' || (architect.children && architect.children.length > 0)) && (
-              <div className="bg-white rounded-[20px] p-6 shadow-sm border border-charcoal/5">
-                <h3 className="text-[12px] font-bold tracking-[1.5px] text-[#867C7D] uppercase mb-6 flex items-center gap-3">
-                  <Heart size={16} className="text-[#B78B5A]" /> Family Details
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {architect.maritalStatus && (
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Status</p>
-                      <p className="text-sm font-semibold text-charcoal">{architect.maritalStatus}</p>
-                    </div>
-                  )}
-                  {architect.marriageAnniversary && (
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Anniversary</p>
-                      <p className="text-sm font-semibold text-charcoal">{new Date(architect.marriageAnniversary).toLocaleDateString()}</p>
-                    </div>
-                  )}
-                  {architect.spouseBirthdate && (
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Spouse Date of Birth</p>
-                      <p className="text-sm font-semibold text-charcoal">{new Date(architect.spouseBirthdate).toLocaleDateString()}</p>
-                    </div>
-                  )}
-                  {architect.children && architect.children.length > 0 && (
-                    <div className="sm:col-span-2 border-t border-charcoal/5 pt-4 mt-2">
-                      <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-3 flex items-center gap-2">
-                        <Users size={12} /> Children
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {architect.children.map((child: any, i: number) => {
-                          const childName = typeof child === 'string' ? child : child.name;
-                          const childBirthdate = typeof child === 'string' ? '' : child.birthdate;
-                          return (
-                            <span key={i} className="bg-[#F5F3EE] px-4 py-2 rounded-full text-xs font-semibold text-charcoal flex items-center gap-2">
-                              {childName}
-                              {childBirthdate && (
-                                <span className="text-[10px] text-[#867C7D] flex items-center gap-1">
-                                  <Cake size={10} /> {new Date(childBirthdate).toLocaleDateString()}
-                                </span>
-                              )}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
+            {/* Family Details removed for privacy */}
 
             <section className="bg-white p-8 md:p-10 rounded-[24px] shadow-sm border border-charcoal/5 flex-grow">
 
