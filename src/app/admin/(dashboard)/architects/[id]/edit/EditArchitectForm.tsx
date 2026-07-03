@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { UploadCloud, ArrowLeft, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { updateArchitect } from "@/app/actions/architectActions";
+import ImageCropperModal from "@/components/ui/ImageCropperModal";
 
 export default function EditArchitectForm({ architect }: { architect: any }) {
   const [loading, setLoading] = useState(false);
@@ -12,12 +13,23 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
   const [numChildren, setNumChildren] = useState<number>(architect.children?.length || 0);
   const [maritalStatus, setMaritalStatus] = useState<string>(architect.maritalStatus || "Single");
 
+  // Cropper states
+  const [uncroppedImageSrc, setUncroppedImageSrc] = useState<string | null>(null);
+  const [croppedImageFile, setCroppedImageFile] = useState<File | null>(null);
+
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       const url = URL.createObjectURL(file);
-      setPreview(url);
+      setUncroppedImageSrc(url);
+      e.target.value = "";
     }
+  };
+
+  const handleCropComplete = (croppedFile: File, croppedImageUrl: string) => {
+    setCroppedImageFile(croppedFile);
+    setPreview(croppedImageUrl);
+    setUncroppedImageSrc(null);
   };
 
   const handleProjectImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -32,6 +44,11 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
     e.preventDefault();
     setLoading(true);
     const formData = new FormData(e.currentTarget);
+
+    if (croppedImageFile) {
+      formData.set("image", croppedImageFile);
+    }
+
     try {
       await updateArchitect(architect._id, formData);
     } catch (error) {
@@ -65,7 +82,7 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
             {/* Image Upload - 1/3 width */}
             <div className="w-full md:w-1/3 flex flex-col shrink-0">
               <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Profile Image</label>
-              <div className="aspect-[4/5] w-full border-2 border-dashed border-[#867C7D]/20 rounded-2xl bg-[#F5F0EB]/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-[#F5F0EB] transition-colors">
+              <div className="aspect-square w-full border-2 border-dashed border-[#867C7D]/20 rounded-2xl bg-[#F5F0EB]/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-[#F5F0EB] transition-colors">
                 
                 {preview ? (
                   <div className="absolute inset-0 w-full h-full">
@@ -79,8 +96,8 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
                     <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#867C7D] mx-auto mb-3 shadow-sm group-hover:scale-110 transition-transform">
                       <UploadCloud size={20} />
                     </div>
-                    <p className="font-medium text-[13px] text-charcoal mb-1">Upload Photo</p>
-                    <p className="text-[10px] text-[#867C7D]">PNG, JPG up to 5MB</p>
+                    <p className="text-xs font-bold text-charcoal tracking-wide">UPLOAD</p>
+                    <p className="text-[10px] text-[#867C7D] mt-1">1:1 Square</p>
                   </div>
                 )}
                 
@@ -89,7 +106,7 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
                   name="image" 
                   accept="image/*"
                   onChange={handleImageChange}
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                 />
               </div>
             </div>
@@ -352,6 +369,15 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
           </button>
         </div>
       </form>
+      
+      {uncroppedImageSrc && (
+        <ImageCropperModal
+          imageSrc={uncroppedImageSrc}
+          onClose={() => setUncroppedImageSrc(null)}
+          onCropComplete={handleCropComplete}
+          aspect={1}
+        />
+      )}
     </div>
   );
 }

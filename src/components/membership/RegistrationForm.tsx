@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Send, UploadCloud, Loader2, CheckCircle2 } from 'lucide-react';
 import { submitApplication } from '@/app/actions/applicationActions';
+import ImageCropperModal from '@/components/ui/ImageCropperModal';
 
 export function RegistrationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -12,6 +13,11 @@ export function RegistrationForm() {
   const [errorMsg, setErrorMsg] = useState("");
   const [preview, setPreview] = useState<string | null>(null);
   const [projectPreview, setProjectPreview] = useState<string | null>(null);
+  
+  // Cropper states
+  const [uncroppedImageSrc, setUncroppedImageSrc] = useState<string | null>(null);
+  const [croppedImageFile, setCroppedImageFile] = useState<File | null>(null);
+
   
   const [numChildren, setNumChildren] = useState<number>(0);
   const [maritalStatus, setMaritalStatus] = useState<string>("Single");
@@ -43,8 +49,17 @@ export function RegistrationForm() {
     const file = e.target.files?.[0];
     if (file) {
       const url = URL.createObjectURL(file);
-      setPreview(url);
+      setUncroppedImageSrc(url);
+      
+      // Reset current file input value to allow selecting the same file again if canceled
+      e.target.value = "";
     }
+  };
+
+  const handleCropComplete = (croppedFile: File, croppedImageUrl: string) => {
+    setCroppedImageFile(croppedFile);
+    setPreview(croppedImageUrl);
+    setUncroppedImageSrc(null);
   };
 
   const handleProjectImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -61,6 +76,11 @@ export function RegistrationForm() {
     setErrorMsg("");
 
     const formData = new FormData(e.currentTarget);
+    
+    // Replace the image file in formData with our cropped file if it exists
+    if (croppedImageFile) {
+      formData.set("image", croppedImageFile);
+    }
 
     try {
       const result = await submitApplication(formData);
@@ -164,7 +184,7 @@ export function RegistrationForm() {
                       type="file" 
                       name="image" 
                       accept="image/*"
-                      required
+                      required={!croppedImageFile}
                       onChange={handleImageChange}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                     />
@@ -436,6 +456,14 @@ export function RegistrationForm() {
           </form>
         </motion.div>
       </div>
+
+      {uncroppedImageSrc && (
+        <ImageCropperModal
+          imageSrc={uncroppedImageSrc}
+          onClose={() => setUncroppedImageSrc(null)}
+          onCropComplete={handleCropComplete}
+        />
+      )}
     </div>
   );
 }
