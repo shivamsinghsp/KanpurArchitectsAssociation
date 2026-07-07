@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { UploadCloud, ArrowLeft, Loader2, Plus, Trash2, Image as ImageIcon, X, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { createEvent } from "@/app/actions/eventActions";
+import imageCompression from 'browser-image-compression';
 
 export default function AddEventPage() {
   const [loading, setLoading] = useState(false);
@@ -67,15 +68,44 @@ export default function AddEventPage() {
     setLoading(true);
     const formData = new FormData(e.currentTarget);
     
-    // Attach schedule as JSON string (strip temporary IDs)
-    const scheduleToSave = schedule.map(({ id, ...rest }) => rest);
+    // Attach schedule as JSON string (strip temporary IDs and empty entries)
+    const scheduleToSave = schedule
+      .filter(s => s.time.trim() !== "" && s.activity.trim() !== "")
+      .map(({ id, ...rest }) => rest);
     formData.append("schedule", JSON.stringify(scheduleToSave));
 
     // Clear the original gallery file input as we handle it manually
     formData.delete("gallery");
-    newFiles.forEach(item => {
-      formData.append("gallery", item.file);
-    });
+    
+    // Compress new gallery files
+    for (const item of newFiles) {
+      try {
+        const compressedFile = await imageCompression(item.file, {
+          maxSizeMB: 0.8,
+          maxWidthOrHeight: 1920,
+          useWebWorker: true
+        });
+        formData.append("gallery", compressedFile);
+      } catch (error) {
+        console.error("Gallery compression error:", error);
+        formData.append("gallery", item.file); // Fallback
+      }
+    }
+
+    // Compress cover image if it exists in the form
+    const coverImageFile = formData.get("coverImage") as File;
+    if (coverImageFile && coverImageFile.size > 0) {
+      try {
+        const compressedCover = await imageCompression(coverImageFile, {
+          maxSizeMB: 0.8,
+          maxWidthOrHeight: 1920,
+          useWebWorker: true
+        });
+        formData.set("coverImage", compressedCover);
+      } catch (error) {
+        console.error("Cover compression error:", error);
+      }
+    }
 
     try {
       await createEvent(formData);
