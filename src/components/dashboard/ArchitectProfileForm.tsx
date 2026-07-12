@@ -15,6 +15,10 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
   
   const [numChildren, setNumChildren] = useState<number>(architect.children?.length || 0);
   const [maritalStatus, setMaritalStatus] = useState<string>(architect.maritalStatus || "Single");
+  const [aadharFileName, setAadharFileName] = useState<string | null>(null);
+  const [panCardFileName, setPanCardFileName] = useState<string | null>(null);
+  const [academicDegreeFileName, setAcademicDegreeFileName] = useState<string | null>(null);
+  const [coaFileName, setCoaFileName] = useState<string | null>(null);
   
   // Cropper states
   const [uncroppedImageSrc, setUncroppedImageSrc] = useState<string | null>(null);
@@ -78,6 +82,16 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
   const archTags = Array.isArray(architect.tags) ? architect.tags : [];
   const presetTagsUsed = allTags.filter(t => archTags.includes(t));
   const otherTags = archTags.filter((t: string) => !allTags.includes(t)).join(", ");
+
+  const getDownloadUrl = (url: string) => {
+    if (!url) return '';
+    return `/api/download?url=${encodeURIComponent(url)}`;
+  };
+
+  const getPreviewUrl = (url: string) => {
+    if (!url) return '';
+    return `/document-preview?url=${encodeURIComponent(url)}`;
+  };
 
   return (
     <div className="bg-white rounded-[24px] shadow-sm border border-charcoal/5 p-8 md:p-12">
@@ -263,9 +277,113 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
               <input type="text" name="graduationYear" required defaultValue={architect.graduationYear} placeholder="YYYY" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
             </div>
 
-            <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration No. *</label>
-              <input type="text" name="coaRegistration" required defaultValue={architect.coaRegistration} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+
+          </div>
+
+          <hr className="border-[#867C7D]/10" />
+
+          {/* Secure Identity Documents */}
+          <div>
+            <h3 className="text-[14px] font-bold text-charcoal uppercase tracking-[1.5px] mb-6 flex items-center gap-2">
+              Identity Verification
+              <span className="bg-red-100 text-red-600 text-[9px] px-2 py-1 rounded-full tracking-widest font-bold">SECURE & PRIVATE</span>
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 p-6 border border-red-100 bg-red-50/50 rounded-2xl">
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Aadhar Document</label>
+                <div className="relative w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                  <span className="text-sm truncate text-[#867C7D] pr-4">{aadharFileName || "Upload PDF/Image"}</span>
+                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                  <input 
+                    type="file" 
+                    name="aadhar" 
+                    accept="image/*,application/pdf"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setAadharFileName(e.target.files?.[0]?.name || null)}
+                  />
+                </div>
+                {architect.aadhar && architect.aadhar.startsWith('http') && (
+                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
+                    <span className="text-green-600">✓ Document Uploaded</span>
+                    <span className="text-gray-300">|</span>
+                    <a href={getPreviewUrl(architect.aadhar)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
+                    <span className="text-gray-300">|</span>
+                    <a href={getDownloadUrl(architect.aadhar)} className="text-blue-600 hover:underline uppercase">Download</a>
+                  </div>
+                )}
+              </div>
+              
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">PAN Card Document</label>
+                <div className="relative w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                  <span className="text-sm truncate text-[#867C7D] pr-4">{panCardFileName || "Upload PDF/Image"}</span>
+                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                  <input 
+                    type="file" 
+                    name="panCard" 
+                    accept="image/*,application/pdf"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setPanCardFileName(e.target.files?.[0]?.name || null)}
+                  />
+                </div>
+                {architect.panCard && architect.panCard.startsWith('http') && (
+                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
+                    <span className="text-green-600">✓ Document Uploaded</span>
+                    <span className="text-gray-300">|</span>
+                    <a href={getPreviewUrl(architect.panCard)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
+                    <span className="text-gray-300">|</span>
+                    <a href={getDownloadUrl(architect.panCard)} className="text-blue-600 hover:underline uppercase">Download</a>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration Document</label>
+                <div className="relative w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                  <span className="text-sm truncate text-[#867C7D] pr-4">{coaFileName || "Upload PDF/Image"}</span>
+                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                  <input 
+                    type="file" 
+                    name="coaRegistration" 
+                    accept="image/*,application/pdf"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setCoaFileName(e.target.files?.[0]?.name || null)}
+                  />
+                </div>
+                {architect.coaRegistration && architect.coaRegistration.startsWith('http') && (
+                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
+                    <span className="text-green-600">✓ Document Uploaded</span>
+                    <span className="text-gray-300">|</span>
+                    <a href={getPreviewUrl(architect.coaRegistration)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
+                    <span className="text-gray-300">|</span>
+                    <a href={getDownloadUrl(architect.coaRegistration)} className="text-blue-600 hover:underline uppercase">Download</a>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Academic Degree Document</label>
+                <div className="relative w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                  <span className="text-sm truncate text-[#867C7D] pr-4">{academicDegreeFileName || "Upload PDF/Image"}</span>
+                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                  <input 
+                    type="file" 
+                    name="academicDegree" 
+                    accept="image/*,application/pdf"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setAcademicDegreeFileName(e.target.files?.[0]?.name || null)}
+                  />
+                </div>
+                {architect.academicDegree && architect.academicDegree.startsWith('http') && (
+                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
+                    <span className="text-green-600">✓ Document Uploaded</span>
+                    <span className="text-gray-300">|</span>
+                    <a href={getPreviewUrl(architect.academicDegree)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
+                    <span className="text-gray-300">|</span>
+                    <a href={getDownloadUrl(architect.academicDegree)} className="text-blue-600 hover:underline uppercase">Download</a>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 

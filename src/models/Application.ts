@@ -20,9 +20,10 @@ export interface IApplication extends Document {
   maritalStatus?: string;
   spouseBirthdate?: string;
   children?: { name: string; birthdate?: string }[];
-  marksheet?: string;
+
   aadhar?: string;
   panCard?: string;
+  academicDegree?: string;
   marriageAnniversary?: string;
   status: 'pending' | 'approved' | 'rejected';
   createdAt: Date;
@@ -49,9 +50,10 @@ const ApplicationSchema: Schema = new Schema(
     maritalStatus: { type: String, enum: ['Single', 'Married'] },
     spouseBirthdate: { type: String },
     children: [{ name: { type: String }, birthdate: { type: String } }],
-    marksheet: { type: String },
+
     aadhar: { type: String },
     panCard: { type: String },
+    academicDegree: { type: String },
     marriageAnniversary: { type: String },
     status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
   },

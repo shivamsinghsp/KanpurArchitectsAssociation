@@ -14,6 +14,10 @@ export default function SettingsPage() {
     sitePhone: "",
     siteAddress: "",
     workingHours: "",
+    instagram: "",
+    facebook: "",
+    youtube: "",
+    whatsapp: "",
   });
 
   useEffect(() => {
@@ -24,6 +28,10 @@ export default function SettingsPage() {
         sitePhone: settings.sitePhone,
         siteAddress: settings.siteAddress,
         workingHours: settings.workingHours,
+        instagram: settings.instagram || "",
+        facebook: settings.facebook || "",
+        youtube: settings.youtube || "",
+        whatsapp: settings.whatsapp || "",
       });
       setFetching(false);
     }
@@ -119,6 +127,56 @@ export default function SettingsPage() {
                 required 
                 rows={3}
                 className="w-full bg-[#F5F3EE] border-none rounded-xl px-4 py-3 text-[14px] text-charcoal focus:ring-2 focus:ring-[#B78B5A] resize-none" 
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          <h2 className="text-[14px] font-bold text-charcoal tracking-[1.5px] uppercase border-b border-black/5 pb-2">Social Media & Footer Links</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-[11px] font-bold tracking-[1.5px] text-[#867C7D] uppercase mb-2">Instagram URL</label>
+              <input 
+                name="instagram" 
+                value={formData.instagram}
+                onChange={handleChange}
+                placeholder="https://instagram.com/yourhandle"
+                className="w-full bg-[#F5F3EE] border-none rounded-xl px-4 py-3 text-[14px] text-charcoal focus:ring-2 focus:ring-[#B78B5A]" 
+              />
+            </div>
+            
+            <div>
+              <label className="block text-[11px] font-bold tracking-[1.5px] text-[#867C7D] uppercase mb-2">Facebook URL</label>
+              <input 
+                name="facebook" 
+                value={formData.facebook}
+                onChange={handleChange}
+                placeholder="https://facebook.com/yourpage"
+                className="w-full bg-[#F5F3EE] border-none rounded-xl px-4 py-3 text-[14px] text-charcoal focus:ring-2 focus:ring-[#B78B5A]" 
+              />
+            </div>
+            
+            <div>
+              <label className="block text-[11px] font-bold tracking-[1.5px] text-[#867C7D] uppercase mb-2">YouTube URL</label>
+              <input 
+                name="youtube" 
+                value={formData.youtube}
+                onChange={handleChange}
+                placeholder="https://youtube.com/c/yourchannel"
+                className="w-full bg-[#F5F3EE] border-none rounded-xl px-4 py-3 text-[14px] text-charcoal focus:ring-2 focus:ring-[#B78B5A]" 
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold tracking-[1.5px] text-[#867C7D] uppercase mb-2">WhatsApp URL</label>
+              <input 
+                name="whatsapp" 
+                value={formData.whatsapp}
+                onChange={handleChange}
+                placeholder="https://wa.me/910000000000"
+                className="w-full bg-[#F5F3EE] border-none rounded-xl px-4 py-3 text-[14px] text-charcoal focus:ring-2 focus:ring-[#B78B5A]" 
               />
             </div>
           </div>

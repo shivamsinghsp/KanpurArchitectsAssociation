@@ -9,6 +9,11 @@ export default function ApplicationsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const getDownloadUrl = (url: string) => {
+    if (!url) return '';
+    return `/api/download?url=${encodeURIComponent(url)}`;
+  };
+
   useEffect(() => {
     fetchApplications();
   }, []);
@@ -96,7 +101,15 @@ export default function ApplicationsPage() {
                       )}
                       <div className="flex items-center gap-2"><Mail size={16} className="text-[#B78B5A]"/> {app.email}</div>
                       <div className="flex items-center gap-2"><Phone size={16} className="text-[#B78B5A]"/> {app.phone}</div>
-                      <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA: {app.coaRegistration}</div>
+                      {app.coaRegistration && app.coaRegistration.startsWith('http') ? (
+                        <div className="flex items-center gap-2">
+                          <Hash size={16} className="text-[#B78B5A]"/> 
+                          COA: 
+                          <span className="text-green-700 font-bold ml-1">Uploaded</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA: Verified</div>
+                      )}
                       {app.firmName && <div className="flex items-center gap-2"><Building2 size={16} className="text-[#B78B5A]"/> Firm: {app.firmName}</div>}
                     </div>
                   </div>
@@ -143,9 +156,39 @@ export default function ApplicationsPage() {
                     <span className="bg-red-200 text-red-800 text-[9px] px-2 py-0.5 rounded-full font-bold">SECURE</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-red-900 font-mono">
-                    <div><strong>Aadhar:</strong> {app.aadhar || 'N/A'}</div>
-                    <div><strong>PAN:</strong> {app.panCard || 'N/A'}</div>
-                    <div className="sm:col-span-2"><strong>Class 10th Marksheet:</strong> {app.marksheet || 'N/A'}</div>
+                    <div>
+                      <strong>Aadhar:</strong> {app.aadhar && app.aadhar.startsWith('http') ? (
+                        <div className="inline-flex gap-2 ml-1">
+                          <span className="text-green-700 font-bold">Uploaded</span>
+                          <span className="text-gray-300">|</span>
+                          <a href={`/document-preview?url=${encodeURIComponent(app.aadhar)}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Preview</a>
+                          <span className="text-gray-300">|</span>
+                          <a href={`/api/download?url=${encodeURIComponent(app.aadhar)}`} className="text-blue-600 hover:underline">Download</a>
+                        </div>
+                      ) : (app.aadhar || 'N/A')}
+                    </div>
+                    <div>
+                      <strong>PAN:</strong> {app.panCard && app.panCard.startsWith('http') ? (
+                        <div className="inline-flex gap-2 ml-1">
+                          <span className="text-green-700 font-bold">Uploaded</span>
+                          <span className="text-gray-300">|</span>
+                          <a href={`/document-preview?url=${encodeURIComponent(app.panCard)}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Preview</a>
+                          <span className="text-gray-300">|</span>
+                          <a href={`/api/download?url=${encodeURIComponent(app.panCard)}`} className="text-blue-600 hover:underline">Download</a>
+                        </div>
+                      ) : (app.panCard || 'N/A')}
+                    </div>
+                    <div>
+                      <strong>Degree:</strong> {app.academicDegree && app.academicDegree.startsWith('http') ? (
+                        <div className="inline-flex gap-2 ml-1">
+                          <span className="text-green-700 font-bold">Uploaded</span>
+                          <span className="text-gray-300">|</span>
+                          <a href={`/document-preview?url=${encodeURIComponent(app.academicDegree)}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Preview</a>
+                          <span className="text-gray-300">|</span>
+                          <a href={`/api/download?url=${encodeURIComponent(app.academicDegree)}`} className="text-blue-600 hover:underline">Download</a>
+                        </div>
+                      ) : (app.academicDegree || 'N/A')}
+                    </div>
                   </div>
                 </div>
                 

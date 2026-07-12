@@ -10,6 +10,10 @@ const defaultSettings: Record<string, string> = {
   sitePhone: '+91 512 XXX XXXX',
   siteAddress: 'Kanpur Architect Council, Civil Lines, Kanpur, UP 208001',
   workingHours: 'Mon-Sat, 10:00 AM — 6:00 PM',
+  instagram: 'https://instagram.com',
+  facebook: 'https://facebook.com',
+  youtube: 'https://youtube.com',
+  whatsapp: 'https://wa.me/910000000000',
 };
 
 export async function getSettings() {

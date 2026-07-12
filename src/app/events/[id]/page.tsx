@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   };
 }
 
+export const revalidate = 300;
+
 export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
@@ -34,7 +36,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
     notFound();
   }
 
-  const serializedEvent = JSON.parse(JSON.stringify(event));
+  const serializedEvent = { ...event, _id: event._id.toString(), date: event.date?.toISOString(), createdAt: event.createdAt?.toISOString(), updatedAt: event.updatedAt?.toISOString() };
 
   return <EventDetailsView event={serializedEvent} />;
 }

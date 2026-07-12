@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
       query.status = status;
     }
 
-    const events = await Event.find(query).sort({ startDate: 1 });
+    const events = await Event.find(query).sort({ startDate: 1 }).lean();
 
     return apiSuccess({ events });
   } catch (error) {

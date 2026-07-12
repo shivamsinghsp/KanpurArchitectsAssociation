@@ -6,10 +6,30 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-export async function uploadImageToCloudinary(fileBuffer: Buffer, folder: string = "kanpur-architects"): Promise<string> {
+export async function uploadImageToCloudinary(fileBuffer: Buffer, folder: string = "kanpur-architects", fileName?: string): Promise<string> {
   return new Promise((resolve, reject) => {
+    let public_id = `doc_${Date.now()}_${Math.random().toString(36).substring(7)}`;
+    let format = undefined;
+    let resource_type: "image" | "raw" | "auto" = "image";
+
+    if (fileName) {
+      format = fileName.split('.').pop()?.toLowerCase();
+      // PDFs must be uploaded as "raw" so Cloudinary serves them correctly
+      // for inline browser viewing instead of mangling them through the image pipeline
+      if (format === 'pdf') {
+        resource_type = "raw";
+      }
+    }
+
+    const options: any = { 
+      folder, 
+      resource_type,
+      public_id,
+      ...(format && { format })
+    };
+
     const uploadStream = cloudinary.uploader.upload_stream(
-      { folder },
+      options,
       (error, result) => {
         if (error) return reject(error);
         if (result) return resolve(result.secure_url);

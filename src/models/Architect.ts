@@ -29,9 +29,10 @@ export interface IArchitect extends Document {
   maritalStatus?: string;
   spouseBirthdate?: string;
   children?: { name: string; birthdate?: string }[];
-  marksheet?: string;
+
   aadhar?: string;
   panCard?: string;
+  academicDegree?: string;
   marriageAnniversary?: string;
   resetPasswordToken?: string;
   resetPasswordExpires?: Date;
@@ -70,9 +71,10 @@ const ArchitectSchema: Schema = new Schema(
     maritalStatus: { type: String, enum: ['Single', 'Married'] },
     spouseBirthdate: { type: String },
     children: [{ name: { type: String }, birthdate: { type: String } }],
-    marksheet: { type: String },
+
     aadhar: { type: String },
     panCard: { type: String },
+    academicDegree: { type: String },
     marriageAnniversary: { type: String },
     resetPasswordToken: { type: String },
     resetPasswordExpires: { type: Date },
