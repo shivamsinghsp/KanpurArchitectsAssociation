@@ -6,14 +6,14 @@ import { connectToDatabase } from '@/lib/db';
 import Event from '@/models/Event';
 import { getActiveAdsForPage } from '@/app/actions/adActions';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export default async function EventsPage() {
   await connectToDatabase();
   const dbEvents = await Event.find().sort({ date: 1 }).lean();
 
-  // Serialize Mongoose docs for Client Component
-  const serializedEvents = JSON.parse(JSON.stringify(dbEvents));
+  // Serialize Mongoose docs for Client Component manually for performance
+  const serializedEvents = dbEvents.map(e => ({ ...e, _id: e._id.toString(), date: e.date?.toISOString(), createdAt: e.createdAt?.toISOString(), updatedAt: e.updatedAt?.toISOString() }));
 
   const ads = await getActiveAdsForPage('events');
 

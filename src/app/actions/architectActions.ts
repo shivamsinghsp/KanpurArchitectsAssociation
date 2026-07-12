@@ -43,7 +43,7 @@ export async function createArchitect(formData: FormData) {
   const studio = formData.get("studio") as string || formData.get("organizationName") as string || "Independent Architect";
   const email = formData.get("email") as string;
   const phone = formData.get("phone") as string;
-  const coaRegistration = formData.get("coaRegistration") as string;
+
   const officeLocation = formData.get("officeLocation") as string;
   const residentialAddress = formData.get("residentialAddress") as string;
   const experience = parseInt(formData.get("experience") as string) || 0;
@@ -70,8 +70,7 @@ export async function createArchitect(formData: FormData) {
     .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
     .filter(c => c.birthdate !== "");
 
-  const aadhar = formData.get("aadhar") as string;
-  const panCard = formData.get("panCard") as string;
+
 
   // Handle Profile Image Upload
   const imageFile = formData.get("image") as File;
@@ -93,14 +92,33 @@ export async function createArchitect(formData: FormData) {
     latestProjectImageUrl = await uploadImageToCloudinary(buffer, "projects");
   }
 
-  // Handle Marksheet Image Upload
-  const marksheetFile = formData.get("marksheet") as File;
-  let marksheetUrl = "";
+  // Handle Identity Documents Upload
+  const aadharFile = formData.get("aadhar") as File;
+  let aadharUrl = "";
+  if (aadharFile && aadharFile.size > 0) {
+    const arrayBuffer = await aadharFile.arrayBuffer();
+    aadharUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", aadharFile.name);
+  }
 
-  if (marksheetFile && marksheetFile.size > 0) {
-    const arrayBuffer = await marksheetFile.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-    marksheetUrl = await uploadImageToCloudinary(buffer, "marksheets");
+  const panCardFile = formData.get("panCard") as File;
+  let panCardUrl = "";
+  if (panCardFile && panCardFile.size > 0) {
+    const arrayBuffer = await panCardFile.arrayBuffer();
+    panCardUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", panCardFile.name);
+  }
+
+  const coaRegistrationFile = formData.get("coaRegistration") as File;
+  let coaRegistrationUrl = "";
+  if (coaRegistrationFile && coaRegistrationFile.size > 0) {
+    const arrayBuffer = await coaRegistrationFile.arrayBuffer();
+    coaRegistrationUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", coaRegistrationFile.name);
+  }
+
+  const academicDegreeFile = formData.get("academicDegree") as File;
+  let academicDegreeUrl = "";
+  if (academicDegreeFile && academicDegreeFile.size > 0) {
+    const arrayBuffer = await academicDegreeFile.arrayBuffer();
+    academicDegreeUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", academicDegreeFile.name);
   }
 
   // Generate a simple secure 8-character password
@@ -116,7 +134,10 @@ export async function createArchitect(formData: FormData) {
     email,
     password: hashedPassword,
     phone,
-    coaRegistration,
+    coaRegistration: coaRegistrationUrl,
+    aadhar: aadharUrl,
+    panCard: panCardUrl,
+    academicDegree: academicDegreeUrl,
     officeLocation,
     residentialAddress,
     experience,
@@ -139,9 +160,7 @@ export async function createArchitect(formData: FormData) {
     spouseBirthdate,
     marriageAnniversary,
     children,
-    aadhar,
-    panCard,
-    marksheet: marksheetUrl,
+
   });
 
   // Send the email if they provided an email address
@@ -163,7 +182,7 @@ export async function updateArchitect(id: string, formData: FormData) {
   const studio = formData.get("studio") as string || formData.get("organizationName") as string || "Independent Architect";
   const email = formData.get("email") as string;
   const phone = formData.get("phone") as string;
-  const coaRegistration = formData.get("coaRegistration") as string;
+
   const officeLocation = formData.get("officeLocation") as string;
   const residentialAddress = formData.get("residentialAddress") as string;
   const experience = parseInt(formData.get("experience") as string) || 0;
@@ -188,27 +207,42 @@ export async function updateArchitect(id: string, formData: FormData) {
     .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
     .filter(c => c.birthdate !== "");
 
-  const aadhar = formData.get("aadhar") as string;
-  const panCard = formData.get("panCard") as string;
+
 
   const latestProjectName = formData.get("latestProjectName") as string;
 
   // Handle Profile Image Upload
   const imageFile = formData.get("image") as File;
   let updateData: any = {
-    name, studio, email, phone, coaRegistration,
+    name, studio, email, phone,
     officeLocation, residentialAddress, latestProjectName,
     pincode, employmentType, organizationName, university, graduationYear,
-    dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children,
-    aadhar, panCard
+    dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
   };
 
-  // Handle Marksheet Image Upload
-  const marksheetFile = formData.get("marksheet") as File;
-  if (marksheetFile && marksheetFile.size > 0) {
-    const arrayBuffer = await marksheetFile.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-    updateData.marksheet = await uploadImageToCloudinary(buffer, "marksheets");
+  // Handle Identity Documents Upload
+  const aadharFile = formData.get("aadhar") as File;
+  if (aadharFile && aadharFile.size > 0) {
+    const arrayBuffer = await aadharFile.arrayBuffer();
+    updateData.aadhar = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", aadharFile.name);
+  }
+
+  const panCardFile = formData.get("panCard") as File;
+  if (panCardFile && panCardFile.size > 0) {
+    const arrayBuffer = await panCardFile.arrayBuffer();
+    updateData.panCard = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", panCardFile.name);
+  }
+
+  const coaRegistrationFile = formData.get("coaRegistration") as File;
+  if (coaRegistrationFile && coaRegistrationFile.size > 0) {
+    const arrayBuffer = await coaRegistrationFile.arrayBuffer();
+    updateData.coaRegistration = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", coaRegistrationFile.name);
+  }
+
+  const academicDegreeFile = formData.get("academicDegree") as File;
+  if (academicDegreeFile && academicDegreeFile.size > 0) {
+    const arrayBuffer = await academicDegreeFile.arrayBuffer();
+    updateData.academicDegree = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", academicDegreeFile.name);
   }
 
   if (imageFile && imageFile.size > 0) {
@@ -259,7 +293,7 @@ export async function updateArchitectProfile(formData: FormData) {
   const name = formData.get("name") as string;
   const studio = formData.get("studio") as string || formData.get("organizationName") as string || "Independent Architect";
   const phone = formData.get("phone") as string;
-  const coaRegistration = formData.get("coaRegistration") as string;
+
   const officeLocation = formData.get("officeLocation") as string;
   const residentialAddress = formData.get("residentialAddress") as string;
   const experience = parseInt(formData.get("experience") as string) || 0;
@@ -287,11 +321,36 @@ export async function updateArchitectProfile(formData: FormData) {
   const latestProjectName = formData.get("latestProjectName") as string;
 
   let updateData: any = {
-    name, studio, phone, coaRegistration,
+    name, studio, phone,
     officeLocation, residentialAddress, latestProjectName,
     pincode, employmentType, organizationName, university, graduationYear,
     dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
   };
+
+  // Handle Secure Identity Documents Uploads
+  const coaRegistrationFile = formData.get("coaRegistration") as File;
+  if (coaRegistrationFile && coaRegistrationFile.size > 0) {
+    const arrayBuffer = await coaRegistrationFile.arrayBuffer();
+    updateData.coaRegistration = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", coaRegistrationFile.name);
+  }
+
+  const aadharFile = formData.get("aadhar") as File;
+  if (aadharFile && aadharFile.size > 0) {
+    const arrayBuffer = await aadharFile.arrayBuffer();
+    updateData.aadhar = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", aadharFile.name);
+  }
+
+  const panCardFile = formData.get("panCard") as File;
+  if (panCardFile && panCardFile.size > 0) {
+    const arrayBuffer = await panCardFile.arrayBuffer();
+    updateData.panCard = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", panCardFile.name);
+  }
+
+  const academicDegreeFile = formData.get("academicDegree") as File;
+  if (academicDegreeFile && academicDegreeFile.size > 0) {
+    const arrayBuffer = await academicDegreeFile.arrayBuffer();
+    updateData.academicDegree = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", academicDegreeFile.name);
+  }
 
   // Handle Profile Image Upload
   const imageFile = formData.get("image") as File;

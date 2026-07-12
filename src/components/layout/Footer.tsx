@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Asterisk, Home, Play, Star } from 'lucide-react';
+import { FaInstagram, FaFacebookF, FaYoutube, FaWhatsapp } from 'react-icons/fa';
 import { getSettings } from '@/app/actions/settingActions';
 
 export function Footer() {
@@ -93,10 +93,15 @@ export function Footer() {
               </p>
 
               <div className="flex gap-3">
-                {[Asterisk, Home, Play, Star].map((Icon, idx) => (
-                  <div key={idx} className="w-[32px] h-[32px] rounded-[8px] border border-[#867C7D]/15 flex items-center justify-center text-[#867C7D] hover:border-[#A89292] hover:text-[#A89292] hover:bg-white transition-all duration-300 cursor-pointer bg-white/50 shadow-sm">
-                    <Icon size={14} strokeWidth={2} />
-                  </div>
+                {[
+                  { Icon: FaInstagram, link: settings.instagram || "#", hoverColor: "hover:text-[#E1306C] hover:border-[#E1306C]/30" },
+                  { Icon: FaFacebookF, link: settings.facebook || "#", hoverColor: "hover:text-[#1877F2] hover:border-[#1877F2]/30" },
+                  { Icon: FaYoutube, link: settings.youtube || "#", hoverColor: "hover:text-[#FF0000] hover:border-[#FF0000]/30" },
+                  { Icon: FaWhatsapp, link: settings.whatsapp || "#", hoverColor: "hover:text-[#25D366] hover:border-[#25D366]/30" }
+                ].map((social, idx) => (
+                  <a key={idx} href={social.link} target="_blank" rel="noopener noreferrer" className={`w-[32px] h-[32px] rounded-[8px] border border-[#867C7D]/15 flex items-center justify-center text-[#867C7D] hover:bg-white transition-all duration-300 cursor-pointer bg-white/50 shadow-sm ${social.hoverColor}`}>
+                    <social.Icon size={14} />
+                  </a>
                 ))}
               </div>
             </div>

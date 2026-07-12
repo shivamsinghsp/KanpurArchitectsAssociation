@@ -13,10 +13,10 @@ export default async function DashboardPage() {
   try {
     const payload = await verifyArchitectAuth();
     await connectToDatabase();
-    const doc = await Architect.findById(payload.id);
+    const doc = await Architect.findById(payload.id).lean();
     if (!doc) throw new Error("Not found");
     
-    architect = JSON.parse(JSON.stringify(doc));
+    architect = { ...doc, _id: doc._id.toString(), createdAt: doc.createdAt?.toISOString(), updatedAt: doc.updatedAt?.toISOString() };
   } catch (err) {
     redirect('/login');
   }

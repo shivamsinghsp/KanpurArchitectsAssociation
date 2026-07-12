@@ -42,7 +42,7 @@ export async function submitApplication(formData: FormData) {
     const name = formData.get("name") as string;
     const email = formData.get("email") as string;
     const phone = formData.get("phone") as string;
-    const coaRegistration = formData.get("coaRegistration") as string;
+
     const firmName = formData.get("studio") as string || formData.get("organizationName") as string || formData.get("firmName") as string;
     const officeLocation = formData.get("officeLocation") as string;
     const residentialAddress = formData.get("residentialAddress") as string;
@@ -63,8 +63,7 @@ export async function submitApplication(formData: FormData) {
     const dateOfBirth = formData.get("dateOfBirth") as string;
     const maritalStatus = formData.get("maritalStatus") as string;
     const spouseBirthdate = formData.get("spouseBirthdate") as string;
-    const aadhar = formData.get("aadhar") as string;
-    const panCard = formData.get("panCard") as string;
+
     const marriageAnniversary = formData.get("marriageAnniversary") as string;
     const childrenNames = formData.getAll("childrenNames") as string[];
     const childrenBirthdates = formData.getAll("childrenBirthdates") as string[];
@@ -72,13 +71,33 @@ export async function submitApplication(formData: FormData) {
       .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
       .filter(c => c.name !== "");
 
-    // Handle Marksheet Image Upload
-    const marksheetFile = formData.get("marksheet") as File;
-    let marksheetUrl = "";
-    if (marksheetFile && marksheetFile.size > 0) {
-      const arrayBuffer = await marksheetFile.arrayBuffer();
-      const buffer = Buffer.from(arrayBuffer);
-      marksheetUrl = await uploadImageToCloudinary(buffer, "marksheets");
+    // Handle Identity Documents Upload
+    const aadharFile = formData.get("aadhar") as File;
+    let aadharUrl = "";
+    if (aadharFile && aadharFile.size > 0) {
+      const arrayBuffer = await aadharFile.arrayBuffer();
+      aadharUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", aadharFile.name);
+    }
+
+    const panCardFile = formData.get("panCard") as File;
+    let panCardUrl = "";
+    if (panCardFile && panCardFile.size > 0) {
+      const arrayBuffer = await panCardFile.arrayBuffer();
+      panCardUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", panCardFile.name);
+    }
+
+    const coaRegistrationFile = formData.get("coaRegistration") as File;
+    let coaRegistrationUrl = "";
+    if (coaRegistrationFile && coaRegistrationFile.size > 0) {
+      const arrayBuffer = await coaRegistrationFile.arrayBuffer();
+      coaRegistrationUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", coaRegistrationFile.name);
+    }
+
+    const academicDegreeFile = formData.get("academicDegree") as File;
+    let academicDegreeUrl = "";
+    if (academicDegreeFile && academicDegreeFile.size > 0) {
+      const arrayBuffer = await academicDegreeFile.arrayBuffer();
+      academicDegreeUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", academicDegreeFile.name);
     }
 
     // Handle Profile Image Upload
@@ -105,7 +124,7 @@ export async function submitApplication(formData: FormData) {
       name,
       email,
       phone,
-      coaRegistration,
+      coaRegistration: coaRegistrationUrl,
       firmName,
       officeLocation,
       residentialAddress,
@@ -124,9 +143,9 @@ export async function submitApplication(formData: FormData) {
       maritalStatus,
       spouseBirthdate,
       children,
-      marksheet: marksheetUrl,
-      aadhar,
-      panCard,
+      aadhar: aadharUrl,
+      panCard: panCardUrl,
+      academicDegree: academicDegreeUrl,
       marriageAnniversary,
     };
 
@@ -208,9 +227,10 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
         maritalStatus: app.maritalStatus,
         spouseBirthdate: app.spouseBirthdate,
         children: app.children || [],
-        marksheet: app.marksheet,
+
         aadhar: app.aadhar,
         panCard: app.panCard,
+        academicDegree: app.academicDegree,
         marriageAnniversary: app.marriageAnniversary,
         initials: getInitials(app.name),
         avatarColor: getRandomColor(),

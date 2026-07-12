@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
       query.isActive = status === 'active';
     }
 
-    const architects = await Architect.find(query).sort({ displayOrder: 1, createdAt: -1 });
+    const architects = await Architect.find(query).sort({ displayOrder: 1, createdAt: -1 }).lean();
 
     return apiSuccess({ architects });
   } catch (error) {

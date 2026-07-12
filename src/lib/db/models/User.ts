@@ -27,7 +27,6 @@ const UserSchema = new Schema<IUser>(
   { timestamps: true }
 );
 
-UserSchema.index({ phone: 1 }, { unique: true });
 UserSchema.index({ role: 1 });
 
 export const User = mongoose.models.User || mongoose.model<IUser>('User', UserSchema);

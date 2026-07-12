@@ -100,7 +100,7 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
                 {architect.coaRegistration && (
                   <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
                     <Hash className="text-[#B78B5A] shrink-0" size={18} />
-                    <span>COA: {architect.coaRegistration}</span>
+                    <span>COA: Verified</span>
                   </div>
                 )}
                 {architect.dateOfBirth && (

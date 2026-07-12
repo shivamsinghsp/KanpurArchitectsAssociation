@@ -12,40 +12,20 @@ export default function AddArchitectPage() {
   const [projectPreview, setProjectPreview] = useState<string | null>(null);
   const [maritalStatus, setMaritalStatus] = useState<string>("Single");
   const [numChildren, setNumChildren] = useState<number>(0);
-  const [aadhar, setAadhar] = useState("");
-  const [panCard, setPanCard] = useState("");
-  
-  // Cropper states
+
+  // Document file names
+  const [aadharFileName, setAadharFileName] = useState<string | null>(null);
+  const [panCardFileName, setPanCardFileName] = useState<string | null>(null);
+  const [academicDegreeFileName, setAcademicDegreeFileName] = useState<string | null>(null);
+  const [coaFileName, setCoaFileName] = useState<string | null>(null);
   const [uncroppedImageSrc, setUncroppedImageSrc] = useState<string | null>(null);
   const [croppedImageFile, setCroppedImageFile] = useState<File | null>(null);
-
-  const handleAadharChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value.replace(/\D/g, '');
-    const formattedValue = value.replace(/(\d{4})(?=\d)/g, '$1 ').substring(0, 14);
-    setAadhar(formattedValue);
-  };
-
-  const handlePanChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    let formatted = "";
-    for (let i = 0; i < value.length; i++) {
-      if (i < 5) {
-        if (/[A-Z]/.test(value[i])) formatted += value[i];
-      } else if (i < 9) {
-        if (/[0-9]/.test(value[i])) formatted += value[i];
-      } else if (i === 9) {
-        if (/[A-Z]/.test(value[i])) formatted += value[i];
-      }
-    }
-    setPanCard(formatted.substring(0, 10));
-  };
 
   const [formValues, setFormValues] = useState({
     name: "",
     organizationName: "",
     university: "",
     graduationYear: "",
-    coaRegistration: "",
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -188,10 +168,7 @@ export default function AddArchitectPage() {
                 <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Year of Graduation</label>
                 <input type="text" name="graduationYear" placeholder="YYYY" value={formValues.graduationYear} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
               </div>
-              <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Registration No. COA</label>
-                <input type="text" name="coaRegistration" placeholder="CA/YYYY/XXXXX" value={formValues.coaRegistration} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
-              </div>
+
 
               <div className="md:col-span-2">
                 <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Employment</label>
@@ -281,39 +258,60 @@ export default function AddArchitectPage() {
               Identity Verification
               <span className="bg-red-100 text-red-600 text-[9px] px-2 py-1 rounded-full tracking-widest font-bold">SECURE & PRIVATE</span>
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
               <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Aadhar Number</label>
-                <input 
-                  type="text" 
-                  name="aadhar" 
-                  value={aadhar}
-                  onChange={handleAadharChange}
-                  placeholder="XXXX XXXX XXXX" 
-                  className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors font-mono" 
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Pan Card Number</label>
-                <input 
-                  type="text" 
-                  name="panCard" 
-                  value={panCard}
-                  onChange={handlePanChange}
-                  placeholder="ABCDE1234F" 
-                  className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors uppercase font-mono" 
-                />
-              </div>
-              <div className="md:col-span-2">
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Class 10th Marksheet Image</label>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Aadhar Document</label>
                 <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
-                  <span className="text-sm truncate text-[#867C7D] pr-4">Upload Image (JPG, PNG)</span>
+                  <span className="text-sm truncate text-[#867C7D] pr-4">{aadharFileName || "Upload PDF/Image"}</span>
                   <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
                   <input 
                     type="file" 
-                    name="marksheet" 
-                    accept="image/*"
+                    name="aadhar" 
+                    accept="image/*,application/pdf"
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setAadharFileName(e.target.files?.[0]?.name || null)}
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">PAN Card Document</label>
+                <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                  <span className="text-sm truncate text-[#867C7D] pr-4">{panCardFileName || "Upload PDF/Image"}</span>
+                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                  <input 
+                    type="file" 
+                    name="panCard" 
+                    accept="image/*,application/pdf"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setPanCardFileName(e.target.files?.[0]?.name || null)}
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Academic Degree Document</label>
+                <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                  <span className="text-sm truncate text-[#867C7D] pr-4">{academicDegreeFileName || "Upload PDF/Image"}</span>
+                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                  <input 
+                    type="file" 
+                    name="academicDegree" 
+                    accept="image/*,application/pdf"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setAcademicDegreeFileName(e.target.files?.[0]?.name || null)}
+                  />
+                </div>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration Document</label>
+                <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                  <span className="text-sm truncate text-[#867C7D] pr-4">{coaFileName || "Upload PDF/Image"}</span>
+                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                  <input 
+                    type="file" 
+                    name="coaRegistration" 
+                    accept="image/*,application/pdf"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setCoaFileName(e.target.files?.[0]?.name || null)}
                   />
                 </div>
               </div>
@@ -412,8 +410,8 @@ export default function AddArchitectPage() {
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">University</span>
                   </div>
                   <div className="flex flex-col items-center text-center">
-                    <span className="text-charcoal text-[11px] font-bold">{formValues.coaRegistration || "N/A"}</span>
-                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">COA No.</span>
+                    <span className="text-charcoal text-[11px] font-bold">Verified</span>
+                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">COA Status</span>
                   </div>
                 </div>
 

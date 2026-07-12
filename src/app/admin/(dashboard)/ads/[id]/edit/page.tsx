@@ -167,7 +167,7 @@ export default function EditAdPage() {
         <div className="pt-4 border-t border-black/5">
           <label className="block text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase mb-4">Target Placements</label>
           <div className="flex flex-wrap gap-4">
-            {['homepage', 'membership', 'events'].map((placement) => (
+            {['homepage', 'membership', 'events', 'members'].map((placement) => (
               <label 
                 key={placement} 
                 className={`flex items-center gap-3 px-5 py-3 rounded-xl border cursor-pointer transition-colors ${

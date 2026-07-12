@@ -143,7 +143,7 @@ export default function NewAdPage() {
           <p className="text-[12px] text-[#A89292] mb-4">Select where this ad should appear. Selecting 'Homepage' will also make it act as the fallback for other minor pages.</p>
           
           <div className="flex flex-wrap gap-4">
-            {['homepage', 'membership', 'events'].map((placement) => (
+            {['homepage', 'membership', 'events', 'members'].map((placement) => (
               <label 
                 key={placement} 
                 className={`flex items-center gap-3 px-5 py-3 rounded-xl border cursor-pointer transition-colors ${

@@ -3,11 +3,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { connectToDatabase } from '@/lib/db';
 import Architect from '@/models/Architect';
+import { AdBanner } from "@/components/home/AdBanner";
+import { getActiveAdsForPage } from "@/app/actions/adActions";
 
 export const dynamic = 'force-dynamic';
 
 export default async function MembersPage() {
   await connectToDatabase();
+  const ads = await getActiveAdsForPage('members');
 
   // Fetch all other Members (Architects)
   const rawArchitects = await Architect.find().collation({ locale: 'en', strength: 2 }).sort({ name: 1 }).lean();
@@ -67,8 +70,14 @@ export default async function MembersPage() {
       </section>
 
       {/* General Members / Architects Directory */}
-      <section className="relative z-20 -mt-8 md:-mt-12 bg-white rounded-t-[40px] md:rounded-t-[60px] py-20 md:py-32">
+      <section className="relative z-20 -mt-8 md:-mt-12 bg-white rounded-t-[40px] md:rounded-t-[60px] py-16 md:py-24">
         <div className="container mx-auto px-6 md:px-12">
+          
+          {/* Ad Campaign Section */}
+          <div className="mb-16">
+            <AdBanner ads={ads} />
+          </div>
+
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
             <div>
               <div className="flex items-center gap-4 mb-4">
