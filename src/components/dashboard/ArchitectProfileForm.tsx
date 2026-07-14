@@ -260,16 +260,35 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
 
           {/* Educational Details */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">University / Institute of Graduation *</label>
-              <input type="text" name="university" required defaultValue={architect.university} placeholder="University Name" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+            <div className="space-y-6">
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">University / Institute of Graduation *</label>
+                <input type="text" name="university" required defaultValue={architect.university} placeholder="University Name" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Academic Degree Document</label>
+                <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                  <span className="text-sm truncate text-[#867C7D] pr-4">{academicDegreeFileName || "Upload PDF/Image"}</span>
+                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                  <input 
+                    type="file" 
+                    name="academicDegree" 
+                    accept="image/*,application/pdf"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                    onChange={(e) => setAcademicDegreeFileName(e.target.files?.[0]?.name || null)}
+                  />
+                </div>
+                {architect.academicDegree && architect.academicDegree.startsWith('http') && (
+                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
+                    <span className="text-green-600">✓ Document Uploaded</span>
+                  </div>
+                )}
+              </div>
             </div>
             <div>
               <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Year of Graduation *</label>
               <input type="text" name="graduationYear" required defaultValue={architect.graduationYear} placeholder="YYYY" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
             </div>
-
-
           </div>
 
           <hr className="border-[#867C7D]/10" />
@@ -341,25 +360,7 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
                 )}
               </div>
 
-              <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Academic Degree Document</label>
-                <div className="relative w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
-                  <span className="text-sm truncate text-[#867C7D] pr-4">{academicDegreeFileName || "Upload PDF/Image"}</span>
-                  <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
-                  <input 
-                    type="file" 
-                    name="academicDegree" 
-                    accept="image/*,application/pdf"
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
-                    onChange={(e) => setAcademicDegreeFileName(e.target.files?.[0]?.name || null)}
-                  />
-                </div>
-                {architect.academicDegree && architect.academicDegree.startsWith('http') && (
-                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
-                    <span className="text-green-600">✓ Document Uploaded</span>
-                  </div>
-                )}
-              </div>
+
             </div>
           </div>
 
