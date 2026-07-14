@@ -83,15 +83,7 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
   const presetTagsUsed = allTags.filter(t => archTags.includes(t));
   const otherTags = archTags.filter((t: string) => !allTags.includes(t)).join(", ");
 
-  const getDownloadUrl = (url: string) => {
-    if (!url) return '';
-    return `/api/download?url=${encodeURIComponent(url)}`;
-  };
 
-  const getPreviewUrl = (url: string) => {
-    if (!url) return '';
-    return `/document-preview?url=${encodeURIComponent(url)}`;
-  };
 
   return (
     <div className="bg-white rounded-[24px] shadow-sm border border-charcoal/5 p-8 md:p-12">
@@ -305,10 +297,6 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
                 {architect.aadhar && architect.aadhar.startsWith('http') && (
                   <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
                     <span className="text-green-600">✓ Document Uploaded</span>
-                    <span className="text-gray-300">|</span>
-                    <a href={getPreviewUrl(architect.aadhar)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
-                    <span className="text-gray-300">|</span>
-                    <a href={getDownloadUrl(architect.aadhar)} className="text-blue-600 hover:underline uppercase">Download</a>
                   </div>
                 )}
               </div>
@@ -329,10 +317,6 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
                 {architect.panCard && architect.panCard.startsWith('http') && (
                   <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
                     <span className="text-green-600">✓ Document Uploaded</span>
-                    <span className="text-gray-300">|</span>
-                    <a href={getPreviewUrl(architect.panCard)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
-                    <span className="text-gray-300">|</span>
-                    <a href={getDownloadUrl(architect.panCard)} className="text-blue-600 hover:underline uppercase">Download</a>
                   </div>
                 )}
               </div>
@@ -353,10 +337,6 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
                 {architect.coaRegistration && architect.coaRegistration.startsWith('http') && (
                   <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
                     <span className="text-green-600">✓ Document Uploaded</span>
-                    <span className="text-gray-300">|</span>
-                    <a href={getPreviewUrl(architect.coaRegistration)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
-                    <span className="text-gray-300">|</span>
-                    <a href={getDownloadUrl(architect.coaRegistration)} className="text-blue-600 hover:underline uppercase">Download</a>
                   </div>
                 )}
               </div>
@@ -377,10 +357,6 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
                 {architect.academicDegree && architect.academicDegree.startsWith('http') && (
                   <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
                     <span className="text-green-600">✓ Document Uploaded</span>
-                    <span className="text-gray-300">|</span>
-                    <a href={getPreviewUrl(architect.academicDegree)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
-                    <span className="text-gray-300">|</span>
-                    <a href={getDownloadUrl(architect.academicDegree)} className="text-blue-600 hover:underline uppercase">Download</a>
                   </div>
                 )}
               </div>
