@@ -166,8 +166,13 @@ export function EventsGrid({ events = [] }: { events?: any[] }) {
   const today = new Date();
   today.setHours(0,0,0,0);
 
-  const upcomingEvents = events.filter(e => new Date(e.date) >= today);
-  const pastEvents = events.filter(e => new Date(e.date) < today);
+  const upcomingEvents = events
+    .filter(e => new Date(e.date) >= today)
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    
+  const pastEvents = events
+    .filter(e => new Date(e.date) < today)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   const currentEvents = activeTab === "Upcoming Events" ? upcomingEvents : activeTab === "Past Events" ? pastEvents : [];
   const displayedEvents = currentEvents.slice(0, visibleCount);
