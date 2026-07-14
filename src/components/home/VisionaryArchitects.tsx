@@ -1,99 +1,47 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { connectToDatabase } from '@/lib/db';
-import Architect from '@/models/Architect';
 
-export const dynamic = 'force-dynamic';
-
-export async function VisionaryArchitects() {
-  await connectToDatabase();
-  const rawArchitects = await Architect.find({}).sort({ createdAt: -1 }).limit(6).lean();
-  
-  const architects = rawArchitects.map(doc => {
-    const arch = { ...doc } as any;
-    arch.id = arch._id.toString();
-    return arch;
-  });
-
+export function VisionaryArchitects() {
   return (
-    <section id="visionaries" className="bg-[#F5F3EE] py-24 px-6 md:px-12 w-full">
-      <div className="max-w-[1200px] mx-auto">
-        {/* Header Section */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
-          <div>
-            <p className="text-[#B78B5A] text-[10px] md:text-[11px] font-bold tracking-[2px] uppercase mb-3">
-              Featured Talent
-            </p>
-            <h2 className="text-charcoal font-display text-4xl md:text-5xl lg:text-[56px] uppercase leading-[1.1] tracking-wide flex flex-col md:flex-row gap-0 md:gap-4">
-              <span>Visionary</span>
-              <span className="text-[#B78B5A] italic">Architects</span>
+    <section className="bg-[#F5F0EB] py-10 w-full">
+      <div className="w-full max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16">
+        <div
+          className="w-full rounded-[28px] relative overflow-hidden flex flex-col md:flex-row items-center justify-between px-8 py-8 md:px-16 md:py-12 lg:px-24 lg:py-12 shadow-xl"
+          style={{
+            background:
+              "linear-gradient(135deg, #1a3a4a 0%, #2a5a6a 30%, #3a7a8a 60%, #4a8a9a 100%)",
+          }}
+        >
+          {/* Decorative Background Elements */}
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-white/[0.04] rounded-full translate-x-1/3 pointer-events-none"></div>
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[380px] h-[380px] bg-white/[0.06] rounded-full translate-x-1/4 pointer-events-none"></div>
+          <div className="absolute -left-20 -bottom-20 w-[300px] h-[300px] bg-white/[0.03] rounded-full pointer-events-none"></div>
+
+          {/* Subtle shimmer line */}
+          <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"></div>
+
+          {/* Text Content */}
+          <div className="relative z-10 max-w-[650px] mb-6 md:mb-0">
+            <h2 className="text-white font-display text-[30px] md:text-[38px] lg:text-[44px] leading-[1.1] tracking-wide mb-3 italic">
+              Our Members
             </h2>
+            <p className="text-white/80 text-[13px] md:text-[14px] leading-[1.7] font-light max-w-[520px] tracking-wide">
+              Meet the talented architects and professionals driving innovation
+              and collaboration in Kanpur&apos;s architectural landscape.
+            </p>
           </div>
-          <Link href="/members" className="border border-black/10 rounded-[50px] px-8 py-[10px] text-[10px] font-bold tracking-[1.5px] uppercase text-charcoal hover:bg-white transition-colors duration-200">
-            View All &rarr;
-          </Link>
-        </div>
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {architects.map((architect) => (
-            <div key={architect.id} className="bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col border border-black/5">
-              
-              {/* Cover Image Placeholder matching the abstract style */}
-              <div className={`h-[220px] w-full relative ${architect.coverGradient || 'bg-charcoal'} flex items-center justify-center overflow-hidden`}>
-                 {architect.image ? (
-                   <img src={architect.image} alt={architect.name} className="w-full h-full object-cover object-top" />
-                 ) : (
-                   <>
-                     <div className="absolute w-[40%] h-[60%] bg-black/20 bottom-0 left-[20%]"></div>
-                     <div className="absolute w-[30%] h-[100%] bg-black/10 right-[15%]"></div>
-                   </>
-                 )}
-              </div>
-
-              {/* Content area */}
-              <div className="p-8 pt-10 relative flex flex-col flex-grow bg-white">
-                {/* Avatar overlapping cover */}
-                <div className={`absolute -top-[24px] left-8 w-[48px] h-[48px] rounded-full ${architect.avatarColor || 'bg-charcoal'} border-[3px] border-white flex items-center justify-center text-white font-display text-sm z-10 shadow-sm`}>
-                  {architect.initials}
-                </div>
-
-                <div className="mb-4">
-                  <h3 className="text-charcoal font-display text-[20px] tracking-wide mb-[2px] uppercase">
-                    {architect.name}
-                  </h3>
-                  <p className="text-[#B78B5A] text-[9px] tracking-[1.5px] uppercase font-bold">
-                    {architect.studio}
-                  </p>
-                </div>
-
-                {/* Stats */}
-                <div className="flex justify-around items-center mb-8 border-t border-[rgba(0,0,0,0.04)] pt-6 mt-auto">
-                  <div className="flex flex-col items-center text-center max-w-[50%]">
-                    <span className="text-charcoal text-[11px] font-bold truncate w-full" title={architect.university || "N/A"}>
-                      {architect.university || "N/A"}
-                    </span>
-                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">University</span>
-                  </div>
-                  <div className="flex flex-col items-center text-center">
-                    <span className="text-charcoal text-[11px] font-bold">{architect.graduationYear || "N/A"}</span>
-                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">Graduation</span>
-                  </div>
-                </div>
-
-                {/* Action Button */}
-                <Link href={`/architects/${architect.id}`} className="w-full mt-auto block bg-[#F5F3EE] hover:bg-[#EBE8E1] transition-colors duration-200 text-[#B78B5A] text-[10px] font-bold tracking-[1.5px] uppercase py-[12px] rounded-[8px] text-center">
-                  View Profile &rarr;
-                </Link>
-              </div>
-            </div>
-          ))}
-
-          {architects.length === 0 && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 text-center py-20 text-[#867C7D]">
-              <p>No verified architects have been added to the directory yet.</p>
-            </div>
-          )}
+          {/* Action Button */}
+          <div className="relative z-10 shrink-0 md:ml-8">
+            <Link
+              href="/members"
+              className="bg-white hover:bg-gray-50 transition-all duration-300 hover:scale-105 rounded-[50px] px-10 py-[16px] text-[#1a3a4a] text-[12px] font-bold tracking-[0.2em] uppercase shadow-lg inline-block"
+            >
+              View More &rarr;
+            </Link>
+          </div>
         </div>
       </div>
     </section>
