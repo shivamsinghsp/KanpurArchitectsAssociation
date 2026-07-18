@@ -70,6 +70,8 @@ export async function createArchitect(formData: FormData) {
     .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
     .filter(c => c.birthdate !== "");
 
+  const coaNumber = formData.get("coaNumber") as string;
+
 
 
   // Handle Profile Image Upload
@@ -135,6 +137,7 @@ export async function createArchitect(formData: FormData) {
     password: hashedPassword,
     phone,
     coaRegistration: coaRegistrationUrl,
+    coaNumber,
     aadhar: aadharUrl,
     panCard: panCardUrl,
     academicDegree: academicDegreeUrl,
@@ -207,6 +210,8 @@ export async function updateArchitect(id: string, formData: FormData) {
     .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
     .filter(c => c.birthdate !== "");
 
+  const coaNumber = formData.get("coaNumber") as string;
+
 
 
   const latestProjectName = formData.get("latestProjectName") as string;
@@ -215,7 +220,7 @@ export async function updateArchitect(id: string, formData: FormData) {
   const imageFile = formData.get("image") as File;
   let updateData: any = {
     name, studio, email, phone,
-    officeLocation, residentialAddress, latestProjectName,
+    officeLocation, residentialAddress, latestProjectName, coaNumber,
     pincode, employmentType, organizationName, university, graduationYear,
     dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
   };
@@ -318,11 +323,13 @@ export async function updateArchitectProfile(formData: FormData) {
     .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
     .filter(c => c.birthdate !== "");
 
+  const coaNumber = formData.get("coaNumber") as string;
+
   const latestProjectName = formData.get("latestProjectName") as string;
 
   let updateData: any = {
     name, studio, phone,
-    officeLocation, residentialAddress, latestProjectName,
+    officeLocation, residentialAddress, latestProjectName, coaNumber,
     pincode, employmentType, organizationName, university, graduationYear,
     dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
   };

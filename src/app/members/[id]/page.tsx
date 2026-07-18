@@ -97,10 +97,13 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
                     <span>{architect.phone}</span>
                   </div>
                 )}
-                {architect.coaRegistration && (
+                {(architect.coaNumber || architect.coaRegistration) && (
                   <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
                     <Hash className="text-[#B78B5A] shrink-0" size={18} />
-                    <span>COA: Verified</span>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">COA No.</p>
+                      <p className="font-bold text-charcoal">{architect.coaNumber || 'Verified'}</p>
+                    </div>
                   </div>
                 )}
                 {architect.dateOfBirth && (

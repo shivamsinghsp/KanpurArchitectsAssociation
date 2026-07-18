@@ -143,6 +143,10 @@ export default function AddArchitectPage() {
                     <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Mob. No. *</label>
                     <input type="text" name="phone" required placeholder="Mobile Number" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
                   </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA No.</label>
+                    <input type="text" name="coaNumber" placeholder="e.g. CA/2021/12345" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  </div>
                 </div>
               </div>
             </div>
