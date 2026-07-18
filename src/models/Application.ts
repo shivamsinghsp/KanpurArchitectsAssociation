@@ -5,6 +5,7 @@ export interface IApplication extends Document {
   email: string;
   phone: string;
   coaRegistration: string;
+  coaNumber?: string;
   firmName?: string;
   officeLocation: string;
   residentialAddress?: string;
@@ -35,6 +36,7 @@ const ApplicationSchema: Schema = new Schema(
     email: { type: String, required: true },
     phone: { type: String, required: true },
     coaRegistration: { type: String, required: true },
+    coaNumber: { type: String },
     firmName: { type: String },
     officeLocation: { type: String, required: true },
     residentialAddress: { type: String },

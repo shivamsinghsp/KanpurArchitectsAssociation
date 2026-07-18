@@ -7,6 +7,7 @@ export interface IArchitect extends Document {
   password?: string;
   phone?: string;
   coaRegistration?: string;
+  coaNumber?: string;
   studio: string;
   officeLocation?: string;
   residentialAddress?: string;
@@ -49,6 +50,7 @@ const ArchitectSchema: Schema = new Schema(
     password: { type: String },
     phone: { type: String },
     coaRegistration: { type: String },
+    coaNumber: { type: String },
     studio: { type: String, required: true },
     officeLocation: { type: String },
     residentialAddress: { type: String },

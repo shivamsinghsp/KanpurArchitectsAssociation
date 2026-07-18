@@ -54,6 +54,7 @@ export async function submitApplication(formData: FormData) {
       .map(t => t.trim())
       .filter(t => t !== "");
     const latestProjectName = formData.get("latestProjectName") as string;
+    const coaNumber = formData.get("coaNumber") as string;
 
     const pincode = formData.get("pincode") as string;
     const university = formData.get("university") as string;
@@ -125,6 +126,7 @@ export async function submitApplication(formData: FormData) {
       email,
       phone,
       coaRegistration: coaRegistrationUrl,
+      coaNumber,
       firmName,
       officeLocation,
       residentialAddress,
@@ -212,6 +214,7 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
         password: hashedPassword,
         phone: app.phone,
         coaRegistration: app.coaRegistration,
+        coaNumber: app.coaNumber,
         officeLocation: app.officeLocation,
         residentialAddress: app.residentialAddress,
         role: "Member",

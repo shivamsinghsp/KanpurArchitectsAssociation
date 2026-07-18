@@ -211,6 +211,11 @@ export function RegistrationForm() {
                       </div>
                     </div>
                   </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA No. *</label>
+                    <input type="text" name="coaNumber" required placeholder="e.g. CA/2021/12345" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  </div>
                 </div>
               </div>
 
@@ -306,24 +311,9 @@ export function RegistrationForm() {
                     <input type="text" name="university" required placeholder="University Name" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Academic Degree Document *</label>
-                    <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
-                      <span className="text-sm truncate text-[#867C7D] pr-4">{academicDegreeFileName || "Upload PDF/Image"}</span>
-                      <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
-                      <input 
-                        type="file" 
-                        name="academicDegree" 
-                        accept="image/*,application/pdf"
-                        required
-                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
-                        onChange={(e) => setAcademicDegreeFileName(e.target.files?.[0]?.name || null)}
-                      />
-                    </div>
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Year of Graduation *</label>
+                    <input type="text" name="graduationYear" required placeholder="YYYY" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
                   </div>
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Year of Graduation *</label>
-                  <input type="text" name="graduationYear" required placeholder="YYYY" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
                 </div>
               </div>
 
@@ -380,6 +370,21 @@ export function RegistrationForm() {
                         required
                         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
                         onChange={(e) => setCoaFileName(e.target.files?.[0]?.name || null)}
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Academic Degree Document *</label>
+                    <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
+                      <span className="text-sm truncate text-[#867C7D] pr-4">{academicDegreeFileName || "Upload PDF/Image"}</span>
+                      <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
+                      <input 
+                        type="file" 
+                        name="academicDegree" 
+                        accept="image/*,application/pdf"
+                        required
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                        onChange={(e) => setAcademicDegreeFileName(e.target.files?.[0]?.name || null)}
                       />
                     </div>
                   </div>

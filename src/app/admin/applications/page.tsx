@@ -101,14 +101,20 @@ export default function ApplicationsPage() {
                       )}
                       <div className="flex items-center gap-2"><Mail size={16} className="text-[#B78B5A]"/> {app.email}</div>
                       <div className="flex items-center gap-2"><Phone size={16} className="text-[#B78B5A]"/> {app.phone}</div>
-                      {app.coaRegistration && app.coaRegistration.startsWith('http') ? (
+                      {app.coaNumber ? (
+                        <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA No: <span className="font-bold text-charcoal">{app.coaNumber}</span>
+                          {app.coaRegistration && app.coaRegistration.startsWith('http') && (
+                            <span className="text-green-700 font-bold ml-1">(Doc Uploaded)</span>
+                          )}
+                        </div>
+                      ) : app.coaRegistration && app.coaRegistration.startsWith('http') ? (
                         <div className="flex items-center gap-2">
                           <Hash size={16} className="text-[#B78B5A]"/> 
                           COA: 
                           <span className="text-green-700 font-bold ml-1">Uploaded</span>
                         </div>
                       ) : (
-                        <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA: Verified</div>
+                        <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA: N/A</div>
                       )}
                       {app.firmName && <div className="flex items-center gap-2"><Building2 size={16} className="text-[#B78B5A]"/> Firm: {app.firmName}</div>}
                     </div>
@@ -156,6 +162,20 @@ export default function ApplicationsPage() {
                     <span className="bg-red-200 text-red-800 text-[9px] px-2 py-0.5 rounded-full font-bold">SECURE</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-red-900 font-mono">
+                    <div>
+                      <strong>COA No:</strong> <span className="font-bold">{app.coaNumber || 'N/A'}</span>
+                    </div>
+                    <div>
+                      <strong>COA Doc:</strong> {app.coaRegistration && app.coaRegistration.startsWith('http') ? (
+                        <div className="inline-flex gap-2 ml-1">
+                          <span className="text-green-700 font-bold">Uploaded</span>
+                          <span className="text-gray-300">|</span>
+                          <a href={`/document-preview?url=${encodeURIComponent(app.coaRegistration)}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Preview</a>
+                          <span className="text-gray-300">|</span>
+                          <a href={`/api/download?url=${encodeURIComponent(app.coaRegistration)}`} className="text-blue-600 hover:underline">Download</a>
+                        </div>
+                      ) : 'N/A'}
+                    </div>
                     <div>
                       <strong>Aadhar:</strong> {app.aadhar && app.aadhar.startsWith('http') ? (
                         <div className="inline-flex gap-2 ml-1">
