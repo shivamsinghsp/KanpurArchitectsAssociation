@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Mail, Phone, MapPin, Hash, Briefcase, Award, Calendar, Heart, Users, GraduationCap, Building2, Cake } from 'lucide-react';
@@ -8,20 +9,27 @@ import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
+import { createPageMetadata } from '@/lib/metadata';
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   await connectToDatabase();
-  
+
   try {
     const architect = await Architect.findById(id);
-    if (!architect) return { title: 'Not Found' };
-    
-    return {
-      title: `${architect.name} - Kanpur Architect Association`,
-      description: `View the professional profile of ${architect.name}.`,
-    };
-  } catch (e) {
-    return { title: 'Not Found' };
+    if (!architect) {
+      return createPageMetadata({ title: 'Member Not Found', path: `/members/${id}`, noIndex: true });
+    }
+
+    return createPageMetadata({
+      title: architect.name,
+      description: `View the professional profile of ${architect.name} at the Kanpur Architect Association.`,
+      path: `/members/${id}`,
+      image: architect.image,
+      type: 'profile',
+    });
+  } catch {
+    return createPageMetadata({ title: 'Member Not Found', path: `/members/${id}`, noIndex: true });
   }
 }
 
@@ -41,9 +49,9 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
   }
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-[#F5F3EE] selection:bg-[#B78B5A] selection:text-white">
+    <div className="pt-32 pb-24 min-h-screen bg-surface-alt selection:bg-bronze selection:text-white">
       <div className="container mx-auto px-6 max-w-6xl">
-        <Link href="/members" className="inline-flex items-center gap-2 text-[#867C7D] hover:text-[#B78B5A] transition-colors text-[11px] font-bold tracking-[0.2em] uppercase mb-10">
+        <Link href="/members" className="inline-flex items-center gap-2 text-graphite hover:text-bronze transition-colors text-[11px] font-bold tracking-[0.2em] uppercase mb-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm">
           <ArrowLeft size={16} /> Back to Directory
         </Link>
         
@@ -52,9 +60,9 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
           <div className="lg:col-span-1 space-y-6">
             <div className="bg-white p-8 rounded-[24px] text-center shadow-xl shadow-black/5 border border-charcoal/5">
               
-              <div className="w-48 h-48 mx-auto rounded-full mb-6 relative overflow-hidden shadow-sm border-[4px] border-[#F5F3EE]">
+              <div className="w-48 h-48 mx-auto rounded-full mb-6 relative overflow-hidden shadow-sm border-4 border-surface-alt">
                 {architect.image ? (
-                  <img src={architect.image} alt={architect.name} className="w-full h-full object-cover object-top" />
+                  <Image src={architect.image} alt={architect.name} fill className="object-cover object-top" sizes="192px" />
                 ) : (
                   <div className={`w-full h-full flex items-center justify-center text-white text-5xl font-display ${architect.avatarColor || 'bg-charcoal'}`}>
                     {architect.initials}
@@ -154,8 +162,8 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
               {architect.latestProjectName && architect.latestProjectImage ? (
                 <>
                   <h2 className="text-[20px] font-display font-bold text-charcoal mb-6 uppercase tracking-wide mt-12">Featured Project</h2>
-                  <div className="rounded-[16px] overflow-hidden border border-charcoal/5 shadow-sm group cursor-pointer relative aspect-video">
-                    <img src={architect.latestProjectImage} alt={architect.latestProjectName} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="rounded-2xl overflow-hidden border border-charcoal/5 shadow-sm group relative aspect-video">
+                    <Image src={architect.latestProjectImage} alt={architect.latestProjectName || 'Featured project'} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width: 1024px) 100vw, 66vw" />
                     <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent"></div>
                     <div className="absolute bottom-6 left-6 right-6">
                       <p className="text-white font-display text-[20px] tracking-wide shadow-sm">{architect.latestProjectName}</p>

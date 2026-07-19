@@ -6,8 +6,40 @@ import Link from "next/link";
 import { updateArchitect } from "@/app/actions/architectActions";
 import ImageCropperModal from "@/components/ui/ImageCropperModal";
 
-export default function EditArchitectForm({ architect }: { architect: any }) {
+type ArchitectChild = string | { name?: string; birthdate?: string };
+
+type ArchitectFormData = {
+  _id: string;
+  name?: string;
+  email?: string;
+  phone?: string;
+  dateOfBirth?: string;
+  coaNumber?: string;
+  marriageAnniversary?: string;
+  spouseBirthdate?: string;
+  children?: ArchitectChild[];
+  officeLocation?: string;
+  residentialAddress?: string;
+  pincode?: string;
+  employmentType?: string;
+  organizationName?: string;
+  studio?: string;
+  university?: string;
+  graduationYear?: string;
+  aadhar?: string;
+  panCard?: string;
+  coaRegistration?: string;
+  academicDegree?: string;
+  latestProjectName?: string;
+  image?: string | null;
+  latestProjectImage?: string | null;
+  maritalStatus?: string;
+  tags?: string[];
+};
+
+export default function EditArchitectForm({ architect }: { architect: ArchitectFormData }) {
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [preview, setPreview] = useState<string | null>(architect.image || null);
   const [projectPreview, setProjectPreview] = useState<string | null>(architect.latestProjectImage || null);
   const [numChildren, setNumChildren] = useState<number>(architect.children?.length || 0);
@@ -49,6 +81,7 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
     const formData = new FormData(e.currentTarget);
 
     if (croppedImageFile) {
@@ -63,7 +96,7 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
       
       console.error(error);
       setLoading(false);
-      alert("Failed to update member");
+      setErrorMsg("Failed to update member. Please try again.");
     }
   };
 
@@ -90,6 +123,12 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
           <p className="text-[#867C7D] text-sm">Update the architect profile details.</p>
         </div>
       </div>
+
+      {errorMsg && (
+        <div className="mb-6 p-4 bg-red-50 text-red-600 rounded-xl text-sm font-medium border border-red-100">
+          {errorMsg}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="bg-white rounded-[24px] border border-[#867C7D]/10 shadow-sm p-8 max-w-4xl">
         <div className="flex flex-col gap-8">
@@ -209,7 +248,11 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
                             <input 
                               type="text" 
                               name="childrenNames" 
-                              defaultValue={architect.children?.[idx]?.name || architect.children?.[idx] || ""}
+                              defaultValue={
+                                typeof architect.children?.[idx] === 'string'
+                                  ? architect.children[idx]
+                                  : architect.children?.[idx]?.name || ""
+                              }
                               placeholder={`Child ${idx + 1} Name`} 
                               className="w-full px-4 py-3 bg-white border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
                             />
@@ -219,7 +262,11 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
                             <input 
                               type="date" 
                               name="childrenBirthdates" 
-                              defaultValue={architect.children?.[idx]?.birthdate || ""}
+                              defaultValue={
+                                typeof architect.children?.[idx] === 'string'
+                                  ? ""
+                                  : architect.children?.[idx]?.birthdate || ""
+                              }
                               className="w-full px-4 py-3 bg-white border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
                             />
                           </div>
@@ -433,7 +480,7 @@ export default function EditArchitectForm({ architect }: { architect: any }) {
                   <input type="text" name="latestProjectName" defaultValue={architect.latestProjectName} placeholder="e.g. Skyline Residency" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
                 </div>
                 <p className="text-sm text-[#867C7D] leading-relaxed">
-                  This project will be prominently featured next to the member's profile card on the members directory page. Providing a high-quality landscape image is recommended.
+                  This project will be prominently featured next to the member&apos;s profile card on the members directory page. Providing a high-quality landscape image is recommended.
                 </p>
               </div>
             </div>

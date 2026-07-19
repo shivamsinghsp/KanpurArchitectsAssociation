@@ -8,6 +8,7 @@ import imageCompression from 'browser-image-compression';
 
 export default function AddEventPage() {
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [coverPreview, setCoverPreview] = useState<string | null>(null);
   const [newFiles, setNewFiles] = useState<{ file: File; url: string }[]>([]);
   const [schedule, setSchedule] = useState<{ id: string; time: string; activity: string }[]>([]);
@@ -66,6 +67,7 @@ export default function AddEventPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
     const formData = new FormData(e.currentTarget);
     
     // Attach schedule as JSON string (strip temporary IDs and empty entries)
@@ -113,7 +115,7 @@ export default function AddEventPage() {
       if ((error as Error).message === "NEXT_REDIRECT") throw error;
       console.error(error);
       setLoading(false);
-      alert("Failed to create event");
+      setErrorMsg("Failed to create event. Please try again.");
     }
   };
 
@@ -128,6 +130,12 @@ export default function AddEventPage() {
           <p className="text-[#867C7D] text-sm">Add a new event with banners, galleries, and schedules.</p>
         </div>
       </div>
+
+      {errorMsg && (
+        <div className="mb-6 p-4 bg-red-50 text-red-600 rounded-xl text-sm font-medium border border-red-100">
+          {errorMsg}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="bg-white rounded-[24px] border border-[#867C7D]/10 shadow-sm p-8 max-w-5xl mx-auto">
         <div className="flex flex-col gap-10">
@@ -285,7 +293,7 @@ export default function AddEventPage() {
 
             {schedule.length === 0 ? (
               <div className="text-center py-8 text-[12px] text-[#867C7D] bg-[#F5F0EB]/30 rounded-xl border border-[#867C7D]/10">
-                No schedule added. Click "Add Row" to create timeline entries.
+                No schedule added. Click &quot;Add Row&quot; to create timeline entries.
               </div>
             ) : (
               <div className="space-y-3">

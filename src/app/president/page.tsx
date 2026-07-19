@@ -1,10 +1,18 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
 import { AdBanner } from '@/components/home/AdBanner';
 import { getActiveAdsForPage } from '@/app/actions/adActions';
+import { createPageMetadata } from '@/lib/metadata';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = createPageMetadata({
+  title: 'President — Ar. Anil Kumar Verma',
+  description: 'Message from Ar. Anil Kumar Verma, President of the Kanpur Architect Association.',
+  path: '/president',
+  image: '/Anil Kumar Verma.jpg.jpeg',
+});
 
 export default async function PresidentPage() {
   const ads = await getActiveAdsForPage('president');
@@ -15,9 +23,9 @@ export default async function PresidentPage() {
 
         {/* Back Link */}
         <div className="mb-12">
-          <Link href="/" className="inline-flex items-center gap-2 text-[#867C7D] hover:text-[#B78B5A] transition-colors text-[11px] font-bold tracking-[0.2em] uppercase">
+          <Link href="/members" className="inline-flex items-center gap-2 text-graphite hover:text-bronze transition-colors text-[11px] font-bold tracking-[0.2em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm">
             <ChevronLeft size={16} />
-            Back to Home
+            Back to Members
           </Link>
         </div>
 

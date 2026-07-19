@@ -4,20 +4,29 @@ import { notFound } from "next/navigation";
 import { EventDetailsView } from "@/components/events/EventDetailsView";
 import { Metadata } from "next";
 
+import { createPageMetadata } from '@/lib/metadata';
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  
-  if (id.length !== 24) return { title: "Event Not Found" };
+
+  if (id.length !== 24) {
+    return createPageMetadata({ title: 'Event Not Found', path: `/events/${id}`, noIndex: true });
+  }
 
   await connectToDatabase();
   const event = await Event.findById(id);
-  
-  if (!event) return { title: "Event Not Found" };
 
-  return {
-    title: `${event.title} | Kanpur Architect Association`,
-    description: event.description?.substring(0, 150) || `Join us for the ${event.title}`,
-  };
+  if (!event) {
+    return createPageMetadata({ title: 'Event Not Found', path: `/events/${id}`, noIndex: true });
+  }
+
+  return createPageMetadata({
+    title: event.title,
+    description: event.description?.substring(0, 160) || `Join us for ${event.title} in Kanpur.`,
+    path: `/events/${id}`,
+    image: event.coverImage,
+    type: 'article',
+  });
 }
 
 export const revalidate = 300;

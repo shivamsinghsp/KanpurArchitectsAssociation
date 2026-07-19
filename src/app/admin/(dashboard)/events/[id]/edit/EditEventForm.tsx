@@ -6,16 +6,35 @@ import Link from "next/link";
 import { updateEvent } from "@/app/actions/eventActions";
 import imageCompression from 'browser-image-compression';
 
-export default function EditEventForm({ eventData }: { eventData: any }) {
+type ScheduleItem = { time: string; activity: string };
+type EventFormData = {
+  _id: string;
+  title?: string;
+  category?: string;
+  organizer?: string;
+  date?: string | Date;
+  time?: string;
+  venue?: string;
+  description?: string;
+  coverImage?: string;
+  gallery?: string[];
+  schedule?: ScheduleItem[];
+};
+
+export default function EditEventForm({ eventData }: { eventData: EventFormData }) {
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [coverPreview, setCoverPreview] = useState<string | null>(eventData.coverImage || null);
   
   const initialGallery = Array.isArray(eventData.gallery) ? eventData.gallery : [];
   const [existingGallery, setExistingGallery] = useState<string[]>(initialGallery);
   const [newFiles, setNewFiles] = useState<{ file: File; url: string }[]>([]);
   
-  const [schedule, setSchedule] = useState<{ id: string; time: string; activity: string }[]>(
-    (Array.isArray(eventData.schedule) ? eventData.schedule : []).map((s: any) => ({ ...s, id: Math.random().toString(36).substring(7) }))
+  const [schedule, setSchedule] = useState<{ id: string; time: string; activity: string }[]>(() =>
+    (Array.isArray(eventData.schedule) ? eventData.schedule : []).map((item, index) => ({
+      ...item,
+      id: `schedule-${index}`,
+    }))
   );
 
   const handleCoverChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -93,6 +112,7 @@ export default function EditEventForm({ eventData }: { eventData: any }) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
     const formData = new FormData(e.currentTarget);
     const scheduleToSave = schedule
       .filter(s => s.time.trim() !== "" && s.activity.trim() !== "")
@@ -139,7 +159,7 @@ export default function EditEventForm({ eventData }: { eventData: any }) {
       if ((error as Error).message === "NEXT_REDIRECT") throw error;
       console.error(error);
       setLoading(false);
-      alert("Failed to update event: " + (error as Error).message);
+      setErrorMsg(`Failed to update event: ${(error as Error).message}`);
     }
   };
 
@@ -154,6 +174,12 @@ export default function EditEventForm({ eventData }: { eventData: any }) {
           <p className="text-[#867C7D] text-sm">Update event details, banner, and schedule.</p>
         </div>
       </div>
+
+      {errorMsg && (
+        <div className="mb-6 p-4 bg-red-50 text-red-600 rounded-xl text-sm font-medium border border-red-100">
+          {errorMsg}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="bg-white rounded-[24px] border border-[#867C7D]/10 shadow-sm p-8 max-w-5xl mx-auto">
         <div className="flex flex-col gap-10">
@@ -337,7 +363,7 @@ export default function EditEventForm({ eventData }: { eventData: any }) {
 
             {schedule.length === 0 ? (
               <div className="text-center py-8 text-[12px] text-[#867C7D] bg-[#F5F0EB]/30 rounded-xl border border-[#867C7D]/10">
-                No schedule added. Click "Add Row" to create timeline entries.
+                No schedule added. Click &quot;Add Row&quot; to create timeline entries.
               </div>
             ) : (
               <div className="space-y-3">

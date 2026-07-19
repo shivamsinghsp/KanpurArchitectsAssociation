@@ -2,9 +2,24 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+
+type ArchitectRecord = {
+  id?: string;
+  name: string;
+  image?: string;
+  coverGradient?: string;
+  studio?: string;
+  role?: string;
+  initials?: string;
+  avatarColor?: string;
+  tags?: string[];
+  university?: string;
+  graduationYear?: string;
+};
 
 interface ArchitectGridProps {
-  architects: any[];
+  architects: ArchitectRecord[];
 }
 
 export function ArchitectGrid({ architects }: ArchitectGridProps) {
@@ -28,7 +43,7 @@ export function ArchitectGrid({ architects }: ArchitectGridProps) {
               {/* Cover Image */}
               <div className={`h-[220px] w-full relative ${architect.coverGradient || 'bg-charcoal'} flex items-center justify-center overflow-hidden`}>
                  {architect.image ? (
-                   <img src={architect.image} alt={architect.name} className="w-full h-full object-cover object-top" />
+                   <Image src={architect.image} alt={architect.name} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 33vw" />
                  ) : (
                    <>
                      <div className="absolute w-[40%] h-[60%] bg-black/20 bottom-0 left-[20%]"></div>

@@ -30,21 +30,21 @@ export async function getDashboardStats() {
         type: 'architect',
         title: `${a.name} registered as an architect`,
         date: a.createdAt,
-        color: 'bg-lime'
+        color: 'bg-bronze'
       })),
       ...recentEvents.map(e => ({
         id: e._id.toString(),
         type: 'event',
         title: `New Event created: "${e.title}"`,
         date: e.createdAt,
-        color: 'bg-blue-500'
+        color: 'bg-graphite'
       })),
       ...recentInquiries.map(i => ({
         id: i._id.toString(),
         type: 'inquiry',
         title: `New Inquiry from ${i.name}`,
         date: i.createdAt,
-        color: 'bg-error'
+        color: 'bg-rose'
       }))
     ].sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime()).slice(0, 8); // Top 8 recent
 

@@ -45,7 +45,7 @@ export const columns: ColumnDef<ArchitectColumnData>[] = [
     header: "Featured",
     cell: ({ row }) => {
       return row.getValue("featured") ? (
-        <Badge className="bg-lime text-charcoal hover:bg-lime/80">Featured</Badge>
+        <Badge className="bg-bronze text-white hover:bg-bronze/80">Featured</Badge>
       ) : null;
     },
   },

@@ -3,11 +3,50 @@
 import { useEffect, useState } from "react";
 import { getApplications, updateApplicationStatus, deleteApplication } from "@/app/actions/applicationActions";
 import { Check, X, Trash2, Clock, MapPin, Building2, Phone, Mail, Hash } from "lucide-react";
+import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
+
+type ApplicationChild = string | { name?: string; birthdate?: string };
+
+type ApplicationRecord = {
+  id: string;
+  name: string;
+  status?: string;
+  image?: string;
+  officeLocation?: string;
+  residentialAddress?: string;
+  email?: string;
+  phone?: string;
+  coaNumber?: string;
+  coaRegistration?: string;
+  firmName?: string;
+  university?: string;
+  graduationYear?: string;
+  employmentType?: string;
+  organizationName?: string;
+  pincode?: string;
+  dateOfBirth?: string;
+  maritalStatus?: string;
+  marriageAnniversary?: string;
+  spouseBirthdate?: string;
+  children?: ApplicationChild[];
+  aadhar?: string;
+  panCard?: string;
+  academicDegree?: string;
+  latestProjectImage?: string;
+  latestProjectName?: string;
+  createdAt?: string;
+};
 
 export default function ApplicationsPage() {
-  const [applications, setApplications] = useState<any[]>([]);
+  const [applications, setApplications] = useState<ApplicationRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
+  const [confirmAction, setConfirmAction] = useState<{
+    id: string;
+    type: "approve" | "reject" | "delete";
+  } | null>(null);
+  const [isUpdating, setIsUpdating] = useState(false);
 
   const getDownloadUrl = (url: string) => {
     if (!url) return '';
@@ -15,52 +54,86 @@ export default function ApplicationsPage() {
   };
 
   useEffect(() => {
-    fetchApplications();
+    let cancelled = false;
+
+    (async () => {
+      try {
+        const data = await getApplications();
+        if (!cancelled) setApplications(data as ApplicationRecord[]);
+      } catch {
+        if (!cancelled) setError("Failed to fetch applications.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const fetchApplications = async () => {
-    try {
-      const data = await getApplications();
-      setApplications(data);
-    } catch (err: any) {
-      setError("Failed to fetch applications.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleStatusChange = async (id: string, status: 'approved' | 'rejected') => {
-    if (!confirm(`Are you sure you want to mark this application as ${status}?`)) return;
-    const res = await updateApplicationStatus(id, status);
-    if (res.success) {
-      fetchApplications();
-    } else {
-      alert(`Failed to update status: ${res.error}`);
-    }
+  const handleStatusChange = async (id: string, status: "approved" | "rejected") => {
+    setConfirmAction({ id, type: status === "approved" ? "approve" : "reject" });
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to permanently delete this application?")) return;
-    const res = await deleteApplication(id);
-    if (res.success) {
-      fetchApplications();
-    } else {
-      alert("Failed to delete application.");
+    setConfirmAction({ id, type: "delete" });
+  };
+
+  const runConfirmedAction = async () => {
+    if (!confirmAction) return;
+
+    setIsUpdating(true);
+    setActionError("");
+
+    try {
+      if (confirmAction.type === "delete") {
+        const res = await deleteApplication(confirmAction.id);
+        if (!res.success) {
+          setActionError(res.error || "Failed to delete application.");
+          return;
+        }
+      } else {
+        const status = confirmAction.type === "approve" ? "approved" : "rejected";
+        const res = await updateApplicationStatus(confirmAction.id, status);
+        if (!res.success) {
+          setActionError(res.error || `Failed to update status.`);
+          return;
+        }
+      }
+
+      setConfirmAction(null);
+      const data = await getApplications();
+      setApplications(data as ApplicationRecord[]);
+    } catch {
+      setActionError("Something went wrong. Please try again.");
+    } finally {
+      setIsUpdating(false);
     }
   };
 
   if (loading) {
-    return <div className="p-10 text-charcoal">Loading applications...</div>;
+    return <div className="py-10 text-charcoal">Loading applications...</div>;
   }
 
+  const confirmCopy =
+    confirmAction?.type === "approve"
+      ? "Approve this membership application?"
+      : confirmAction?.type === "reject"
+        ? "Reject this membership application?"
+        : "Permanently delete this application?";
+
   return (
-    <div className="p-10 max-w-[1400px] mx-auto">
+    <div className="space-y-6">
       <div className="mb-10">
         <h1 className="text-3xl font-display text-charcoal mb-2">Membership Applications</h1>
         <p className="text-[#867C7D]">Review and manage new member registrations.</p>
       </div>
 
-      {error && <div className="p-4 bg-red-50 text-red-600 mb-6 rounded-lg">{error}</div>}
+      {error && <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-100">{error}</div>}
+      {actionError && !confirmAction && (
+        <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-100">{actionError}</div>
+      )}
 
       <div className="grid grid-cols-1 gap-6">
         {applications.length === 0 ? (
@@ -144,7 +217,7 @@ export default function ApplicationsPage() {
                         <div><strong>Anniversary:</strong> {app.marriageAnniversary || 'N/A'}</div>
                         <div><strong>Spouse DOB:</strong> {app.spouseBirthdate || 'N/A'}</div>
                         <div className="sm:col-span-2">
-                          <strong>Children:</strong> {app.children?.length ? app.children.map((c: any) => {
+                          <strong>Children:</strong> {app.children?.length ? app.children.map((c: ApplicationChild) => {
                             const name = typeof c === 'string' ? c : c.name;
                             const birthdate = typeof c === 'string' ? '' : c.birthdate;
                             return birthdate ? `${name} (DOB: ${birthdate})` : name;
@@ -223,7 +296,7 @@ export default function ApplicationsPage() {
                 )}
 
                 <div className="text-xs text-[#867C7D] flex items-center gap-1 pt-2">
-                  <Clock size={12} /> Applied on: {new Date(app.createdAt).toLocaleDateString()}
+                  <Clock size={12} /> Applied on: {app.createdAt ? new Date(app.createdAt).toLocaleDateString() : 'N/A'}
                 </div>
               </div>
 
@@ -256,6 +329,32 @@ export default function ApplicationsPage() {
           ))
         )}
       </div>
+
+      <ConfirmDialog
+        open={!!confirmAction}
+        title={
+          confirmAction?.type === "delete"
+            ? "Delete Application"
+            : confirmAction?.type === "approve"
+              ? "Approve Application"
+              : "Reject Application"
+        }
+        message={actionError || confirmCopy}
+        confirmLabel={
+          confirmAction?.type === "delete"
+            ? "Delete"
+            : confirmAction?.type === "approve"
+              ? "Approve"
+              : "Reject"
+        }
+        variant={confirmAction?.type === "approve" ? "default" : "danger"}
+        isLoading={isUpdating}
+        onConfirm={runConfirmedAction}
+        onCancel={() => {
+          setConfirmAction(null);
+          setActionError("");
+        }}
+      />
     </div>
   );
 }

@@ -6,7 +6,38 @@ import { Send, UploadCloud, Loader2 } from 'lucide-react';
 import { updateArchitectProfile } from '@/app/actions/architectActions';
 import ImageCropperModal from '@/components/ui/ImageCropperModal';
 
-export function ArchitectProfileForm({ architect }: { architect: any }) {
+type ArchitectChild = string | { name?: string; birthdate?: string };
+
+type ArchitectFormData = {
+  _id?: string;
+  name?: string;
+  email?: string;
+  phone?: string;
+  dateOfBirth?: string;
+  coaNumber?: string;
+  marriageAnniversary?: string;
+  spouseBirthdate?: string;
+  children?: ArchitectChild[];
+  officeLocation?: string;
+  residentialAddress?: string;
+  pincode?: string;
+  employmentType?: string;
+  organizationName?: string;
+  studio?: string;
+  university?: string;
+  graduationYear?: string;
+  aadhar?: string;
+  panCard?: string;
+  coaRegistration?: string;
+  academicDegree?: string;
+  latestProjectName?: string;
+  image?: string | null;
+  latestProjectImage?: string | null;
+  maritalStatus?: string;
+  tags?: string[];
+};
+
+export function ArchitectProfileForm({ architect }: { architect: ArchitectFormData }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -67,8 +98,8 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
       } else {
         setErrorMsg("Something went wrong updating your profile.");
       }
-    } catch (err: any) {
-      setErrorMsg(err.message || "Something went wrong.");
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setIsSubmitting(false);
     }
@@ -102,8 +133,8 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
         <div className="flex flex-col gap-8">
           <div className="flex flex-col md:flex-row gap-8">
             <div className="w-full md:w-1/3 flex flex-col shrink-0">
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Profile Image</label>
-              <div className="aspect-square w-full border-2 border-dashed border-[#867C7D]/20 rounded-2xl bg-[#F5F0EB]/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-[#F5F0EB] transition-colors">
+              <label className="input-label">Profile Image</label>
+              <div className="aspect-square w-full border-2 border-dashed border-graphite/20 rounded-2xl bg-beige/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-beige transition-colors">
                 {preview ? (
                   <div className="absolute inset-0 w-full h-full">
                     <img src={preview} alt="Preview" className="w-full h-full object-cover" />
@@ -126,27 +157,27 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
 
             <div className="w-full md:w-2/3 space-y-6">
               <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Full Name *</label>
-                <input type="text" name="name" required defaultValue={architect.name} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                <label className="input-label">Full Name *</label>
+                <input type="text" name="name" required defaultValue={architect.name} className="input-field" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Email Address</label>
+                  <label className="input-label">Email Address</label>
                   <input type="email" disabled defaultValue={architect.email} className="w-full px-4 py-3 bg-gray-100 border border-transparent rounded-xl text-gray-500 cursor-not-allowed" />
                   <p className="text-[10px] text-gray-400 mt-1">Email cannot be changed.</p>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Phone Number *</label>
-                  <input type="text" name="phone" required defaultValue={architect.phone} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  <label className="input-label">Phone Number *</label>
+                  <input type="text" name="phone" required defaultValue={architect.phone} className="input-field" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Date of Birth *</label>
-                  <input type="date" name="dateOfBirth" defaultValue={architect.dateOfBirth} required className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  <label className="input-label">Date of Birth *</label>
+                  <input type="date" name="dateOfBirth" defaultValue={architect.dateOfBirth} required className="input-field" />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Status *</label>
+                  <label className="input-label">Status *</label>
                   <div className="flex gap-4 items-center h-full pt-1">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="radio" name="maritalStatus" value="Single" checked={maritalStatus === "Single"} onChange={() => setMaritalStatus("Single")} className="text-charcoal focus:ring-charcoal" />
@@ -169,28 +200,28 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Marriage Anniversary</label>
-                  <input type="date" name="marriageAnniversary" defaultValue={architect.marriageAnniversary} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  <label className="input-label">Marriage Anniversary</label>
+                  <input type="date" name="marriageAnniversary" defaultValue={architect.marriageAnniversary} className="input-field" />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Spouse Date of Birth</label>
-                  <input type="date" name="spouseBirthdate" defaultValue={architect.spouseBirthdate} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  <label className="input-label">Spouse Date of Birth</label>
+                  <input type="date" name="spouseBirthdate" defaultValue={architect.spouseBirthdate} className="input-field" />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Number of Children</label>
+                  <label className="input-label">Number of Children</label>
                   <input 
                     type="number" 
                     min="0" 
                     max="10" 
                     value={numChildren} 
                     onChange={(e) => setNumChildren(parseInt(e.target.value) || 0)} 
-                    className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+                    className="input-field" 
                   />
                 </div>
                 
                 {numChildren > 0 && (
                   <div className="md:col-span-2">
-                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-3">Children Details</label>
+                    <label className="input-label mb-3">Children Details</label>
                     <div className="space-y-4">
                       {Array.from({ length: numChildren }).map((_, idx) => (
                         <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-[#F5F0EB]/40 rounded-xl border border-[#867C7D]/10">
@@ -199,10 +230,14 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
                             <input 
                               type="text" 
                               name="childrenNames" 
-                              defaultValue={architect.children?.[idx]?.name || architect.children?.[idx] || ""}
+                              defaultValue={
+                                typeof architect.children?.[idx] === 'string'
+                                  ? architect.children[idx]
+                                  : architect.children?.[idx]?.name || ""
+                              }
                               placeholder={`Child ${idx + 1} Name`} 
                               required
-                              className="w-full px-4 py-3 bg-white border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+                              className="input-field bg-white" 
                             />
                           </div>
                           <div>
@@ -210,8 +245,12 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
                             <input 
                               type="date" 
                               name="childrenBirthdates" 
-                              defaultValue={architect.children?.[idx]?.birthdate || ""}
-                              className="w-full px-4 py-3 bg-white border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+                              defaultValue={
+                                typeof architect.children?.[idx] === 'string'
+                                  ? ""
+                                  : architect.children?.[idx]?.birthdate || ""
+                              }
+                              className="input-field bg-white" 
                             />
                           </div>
                         </div>
@@ -227,20 +266,20 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
           {/* Employment & Address Details */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Office Location *</label>
-              <input type="text" name="officeLocation" required defaultValue={architect.officeLocation} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              <label className="input-label">Office Location *</label>
+              <input type="text" name="officeLocation" required defaultValue={architect.officeLocation} className="input-field" />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Residential Address</label>
-              <input type="text" name="residentialAddress" defaultValue={architect.residentialAddress} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              <label className="input-label">Residential Address</label>
+              <input type="text" name="residentialAddress" defaultValue={architect.residentialAddress} className="input-field" />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Pincode *</label>
-              <input type="text" name="pincode" required defaultValue={architect.pincode} placeholder="e.g. 208001" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              <label className="input-label">Pincode *</label>
+              <input type="text" name="pincode" required defaultValue={architect.pincode} placeholder="e.g. 208001" className="input-field" />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Employment Type *</label>
+              <label className="input-label">Employment Type *</label>
               <div className="grid grid-cols-2 gap-2 mt-2">
                 {["Self", "Private", "Corporation", "Government"].map(type => (
                   <label key={type} className="flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-[#F5F0EB] transition-colors">
@@ -251,8 +290,8 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
               </div>
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Name of Organization / Studio *</label>
-              <input type="text" name="organizationName" required defaultValue={architect.organizationName || architect.studio} placeholder="e.g. Skyline Architecture" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              <label className="input-label">Name of Organization / Studio *</label>
+              <input type="text" name="organizationName" required defaultValue={architect.organizationName || architect.studio} placeholder="e.g. Skyline Architecture" className="input-field" />
             </div>
           </div>
 
@@ -262,11 +301,11 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-6">
               <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">University / Institute of Graduation *</label>
-                <input type="text" name="university" required defaultValue={architect.university} placeholder="University Name" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                <label className="input-label">University / Institute of Graduation *</label>
+                <input type="text" name="university" required defaultValue={architect.university} placeholder="University Name" className="input-field" />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Academic Degree Document</label>
+                <label className="input-label">Academic Degree Document</label>
                 <div className="relative w-full px-4 py-3 bg-[#F5F0EB] border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
                   <span className="text-sm truncate text-[#867C7D] pr-4">{academicDegreeFileName || "Upload PDF/Image"}</span>
                   <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
@@ -286,8 +325,8 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
               </div>
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Year of Graduation *</label>
-              <input type="text" name="graduationYear" required defaultValue={architect.graduationYear} placeholder="YYYY" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              <label className="input-label">Year of Graduation *</label>
+              <input type="text" name="graduationYear" required defaultValue={architect.graduationYear} placeholder="YYYY" className="input-field" />
             </div>
           </div>
 
@@ -301,7 +340,7 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 p-6 border border-red-100 bg-red-50/50 rounded-2xl">
               <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Aadhar Document</label>
+                <label className="input-label">Aadhar Document</label>
                 <div className="relative w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
                   <span className="text-sm truncate text-[#867C7D] pr-4">{aadharFileName || "Upload PDF/Image"}</span>
                   <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
@@ -321,7 +360,7 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
               </div>
               
               <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">PAN Card Document</label>
+                <label className="input-label">PAN Card Document</label>
                 <div className="relative w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
                   <span className="text-sm truncate text-[#867C7D] pr-4">{panCardFileName || "Upload PDF/Image"}</span>
                   <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
@@ -341,7 +380,7 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration Document</label>
+                <label className="input-label">COA Registration Document</label>
                 <div className="relative w-full px-4 py-3 bg-white border border-[#867C7D]/10 rounded-xl text-charcoal focus-within:border-[#867C7D]/30 transition-colors flex items-center justify-between overflow-hidden group">
                   <span className="text-sm truncate text-[#867C7D] pr-4">{coaFileName || "Upload PDF/Image"}</span>
                   <UploadCloud size={18} className="text-[#867C7D] group-hover:scale-110 transition-transform shrink-0" />
@@ -370,7 +409,7 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
             <h3 className="text-[14px] font-bold text-charcoal uppercase tracking-[1.5px] mb-6">Latest Featured Project</h3>
             <div className="flex flex-col md:flex-row gap-8">
               <div className="w-full md:w-1/3 flex flex-col shrink-0">
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Project Image</label>
+                <label className="input-label">Project Image</label>
                 <div className="aspect-[4/3] w-full border-2 border-dashed border-[#867C7D]/20 rounded-2xl bg-[#F5F0EB]/50 flex flex-col items-center justify-center relative overflow-hidden group hover:bg-[#F5F0EB] transition-colors">
                   {projectPreview ? (
                     <div className="absolute inset-0 w-full h-full">
@@ -393,8 +432,8 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
 
               <div className="w-full md:w-2/3 space-y-6 flex flex-col justify-center">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Latest Project Name</label>
-                  <input type="text" name="latestProjectName" defaultValue={architect.latestProjectName} placeholder="e.g. Skyline Residency" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  <label className="input-label">Latest Project Name</label>
+                  <input type="text" name="latestProjectName" defaultValue={architect.latestProjectName} placeholder="e.g. Skyline Residency" className="input-field" />
                 </div>
               </div>
             </div>
@@ -405,12 +444,12 @@ export function ArchitectProfileForm({ architect }: { architect: any }) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full md:w-auto bg-charcoal hover:bg-[#2A2A2A] disabled:bg-[#867C7D] transition-colors rounded-full px-12 py-[18px] text-[12px] font-bold tracking-[0.2em] uppercase text-white flex items-center justify-center gap-3 shadow-md hover:shadow-lg"
+            className="w-full md:w-auto bg-charcoal hover:bg-charcoal/90 disabled:bg-graphite transition-colors rounded-full px-12 py-4 text-[12px] font-bold tracking-[0.2em] uppercase text-white flex items-center justify-center gap-3 shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 focus-visible:ring-offset-2"
           >
             {isSubmitting ? (
               <><Loader2 size={16} className="animate-spin" /> Saving...</>
             ) : (
-              <>Save Changes <Send size={16} className="text-[#B78B5A]" /></>
+              <>Save Changes <Send size={16} className="text-bronze" /></>
             )}
           </button>
         </div>

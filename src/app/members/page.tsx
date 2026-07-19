@@ -5,6 +5,14 @@ import { connectToDatabase } from '@/lib/db';
 import Architect from '@/models/Architect';
 import { AdBanner } from "@/components/home/AdBanner";
 import { getActiveAdsForPage } from "@/app/actions/adActions";
+import { createPageMetadata } from '@/lib/metadata';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = createPageMetadata({
+  title: 'Our Members',
+  description: 'Browse the Kanpur Architect Association directory of registered architects and design professionals.',
+  path: '/members',
+});
 
 export const dynamic = 'force-dynamic';
 
@@ -14,11 +22,9 @@ export default async function MembersPage() {
 
   // Fetch all other Members (Architects)
   const rawArchitects = await Architect.find().collation({ locale: 'en', strength: 2 }).sort({ name: 1 }).lean();
-  const members = rawArchitects.map(doc => {
-    const arch = { ...doc } as any;
-    arch.id = arch._id.toString();
-    delete arch._id;
-    return arch;
+  const members = rawArchitects.map((doc) => {
+    const { _id, ...rest } = doc as typeof doc & { _id: { toString(): string } };
+    return { ...rest, id: _id.toString() };
   });
 
   // Group members by first letter
@@ -33,9 +39,8 @@ export default async function MembersPage() {
   const sortedLetters = Object.keys(groupedMembers).sort();
 
   return (
-    <div className="min-h-screen bg-[#F5F0EB]">
-      {/* Hero Section for Members Page */}
-      <section className="relative min-h-[107vh] flex items-center justify-center pt-32 pb-32 md:pt-40 md:pb-48 overflow-hidden bg-charcoal text-white w-full">
+    <div className="min-h-screen bg-beige">
+      <section className="relative min-h-[85vh] flex items-center justify-center pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden bg-charcoal text-white w-full">
         <div className="absolute inset-0 z-0">
           <Image
             src="/kanpur-central-station.png"
@@ -51,15 +56,15 @@ export default async function MembersPage() {
         <div className="container mx-auto px-6 md:px-12 relative z-10 w-full">
           <div className="max-w-4xl mx-auto text-center">
             <div className="flex items-center justify-center gap-4 mb-6">
-              <span className="w-12 h-[1px] bg-[#B78B5A]"></span>
-              <p className="text-[#B78B5A] text-[11px] font-bold tracking-[0.3em] uppercase">
+              <span className="w-12 h-px bg-white/90"></span>
+              <p className="text-white text-[11px] font-bold tracking-[0.3em] uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
                 Kanpur Architect Association
               </p>
-              <span className="w-12 h-[1px] bg-[#B78B5A]"></span>
+              <span className="w-12 h-px bg-white/90"></span>
             </div>
 
             <h1 className="font-display text-[48px] md:text-[72px] lg:text-[84px] leading-[1.05] uppercase tracking-wide mb-8 drop-shadow-lg">
-              Our <span className="text-[#E5B869] italic drop-shadow-md">Members</span>
+              Our <span className="text-bronze-light italic drop-shadow-md">Members</span>
             </h1>
 
             <p className="text-white text-[16px] md:text-[18px] leading-[1.7] font-normal max-w-2xl mx-auto drop-shadow-md">
@@ -109,7 +114,7 @@ export default async function MembersPage() {
                 </div>
               ) : (
                 sortedLetters.map((letter) => (
-                  <div key={letter} id={`section-${letter}`} className="scroll-mt-32">
+                  <div key={letter} id={`section-${letter}`} className="scroll-mt-36">
                     {/* Letter Heading */}
                     <div className="flex items-center gap-6 mb-8">
                       <h2 className="text-5xl md:text-6xl font-display text-charcoal">{letter}</h2>
@@ -117,7 +122,7 @@ export default async function MembersPage() {
                     </div>
 
                     <div className="flex flex-col gap-8">
-                      {groupedMembers[letter].map((member: any) => (
+                      {groupedMembers[letter].map((member) => (
                         <Link href={`/members/${member.id}`} key={member.id} className="group relative bg-[#F5F0EB] rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 flex flex-col md:flex-row min-h-[240px] cursor-pointer ring-1 ring-black/5">
 
                           {/* Left Side - Architect Profile */}
@@ -147,7 +152,7 @@ export default async function MembersPage() {
                             <p className="text-[#867C7D] text-[12px] uppercase tracking-[1.5px] font-semibold mb-4">{member.studio}</p>
 
                             <div className="space-y-2 text-[13px] text-charcoal/80 mt-auto pt-4 border-t border-[#867C7D]/10">
-                              {member.experience > 0 && (
+                              {(member.experience ?? 0) > 0 && (
                                 <div className="flex items-center gap-3">
                                   <svg className="w-4 h-4 text-[#B78B5A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                                   <span>{member.experience}+ Years Exp.</span>
@@ -198,7 +203,7 @@ export default async function MembersPage() {
 
             {/* Right Column: Sticky Alphabetical Index */}
             <div className="hidden lg:block lg:w-[15%] relative">
-              <div className="sticky top-32 bg-white rounded-3xl border border-charcoal/5 shadow-sm p-6">
+              <div className="sticky top-36 bg-white rounded-3xl border border-charcoal/5 shadow-sm p-6">
                 <h3 className="text-[9px] font-bold text-[#867C7D] tracking-[2px] uppercase mb-6 text-center">Directory Index</h3>
                 <div className="flex flex-col items-center gap-2">
                   {sortedLetters.map(letter => (

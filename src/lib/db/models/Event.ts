@@ -64,7 +64,6 @@ const EventSchema = new Schema<IEvent>(
   { timestamps: true }
 );
 
-EventSchema.index({ slug: 1 }, { unique: true });
 EventSchema.index({ startDate: 1, endDate: 1 });
 EventSchema.index({ status: 1, isActive: 1 });
 EventSchema.index({ category: 1 });

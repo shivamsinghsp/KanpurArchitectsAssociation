@@ -72,8 +72,8 @@ export function RegistrationForm() {
       } else {
         setErrorMsg(result.error || "Something went wrong.");
       }
-    } catch (err: any) {
-      setErrorMsg(err.message || "Something went wrong.");
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setIsSubmitting(false);
     }
@@ -178,24 +178,24 @@ export function RegistrationForm() {
                 <div className="w-full md:w-2/3 space-y-6">
                   <div>
                     <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Name in full (block capitals) *</label>
-                    <input type="text" name="name" required placeholder="Surname First Middle" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors uppercase" />
+                    <input type="text" name="name" required placeholder="Surname First Middle" className="input-field uppercase" />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Email Address *</label>
-                      <input type="email" name="email" required placeholder="hello@example.com" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                      <input type="email" name="email" required placeholder="hello@example.com" className="input-field" />
                     </div>
                     <div>
                       <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Mobile Number *</label>
-                      <input type="text" name="phone" required placeholder="+91 98765 43210" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                      <input type="text" name="phone" required placeholder="+91 98765 43210" className="input-field" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Date of Birth *</label>
-                      <input type="date" name="dateOfBirth" required className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                      <input type="date" name="dateOfBirth" required className="input-field" />
                     </div>
                     <div>
                       <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Status *</label>
@@ -214,7 +214,7 @@ export function RegistrationForm() {
 
                   <div>
                     <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA No. *</label>
-                    <input type="text" name="coaNumber" required placeholder="e.g. CA/2021/12345" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                    <input type="text" name="coaNumber" required placeholder="e.g. CA/2021/12345" className="input-field" />
                   </div>
                 </div>
               </div>
@@ -227,11 +227,11 @@ export function RegistrationForm() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Marriage Anniversary</label>
-                      <input type="date" name="marriageAnniversary" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                      <input type="date" name="marriageAnniversary" className="input-field" />
                     </div>
                     <div>
                       <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Spouse Date of Birth</label>
-                      <input type="date" name="spouseBirthdate" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                      <input type="date" name="spouseBirthdate" className="input-field" />
                     </div>
                     <div>
                       <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Number of Children</label>
@@ -241,7 +241,7 @@ export function RegistrationForm() {
                         max="10" 
                         value={numChildren} 
                         onChange={(e) => setNumChildren(parseInt(e.target.value) || 0)} 
-                        className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+                        className="input-field" 
                       />
                     </div>
                     
@@ -256,7 +256,7 @@ export function RegistrationForm() {
                                 <input 
                                   type="date" 
                                   name="childrenBirthdates" 
-                                  className="w-full px-4 py-3 bg-white border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+                                  className="input-field bg-white" 
                                 />
                               </div>
                             </div>
@@ -273,15 +273,15 @@ export function RegistrationForm() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Office Address *</label>
-                  <input type="text" name="officeLocation" required placeholder="Office Address" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  <input type="text" name="officeLocation" required placeholder="Office Address" className="input-field" />
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Residential Address</label>
-                  <input type="text" name="residentialAddress" placeholder="Residential Address" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  <input type="text" name="residentialAddress" placeholder="Residential Address" className="input-field" />
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Pincode *</label>
-                  <input type="text" name="pincode" required placeholder="e.g. 208001" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  <input type="text" name="pincode" required placeholder="e.g. 208001" className="input-field" />
                 </div>
 
                 <div>
@@ -297,7 +297,7 @@ export function RegistrationForm() {
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Name of Organization / Studio *</label>
-                  <input type="text" name="organizationName" required placeholder="e.g. Skyline Architecture" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                  <input type="text" name="organizationName" required placeholder="e.g. Skyline Architecture" className="input-field" />
                 </div>
               </div>
 
@@ -308,11 +308,11 @@ export function RegistrationForm() {
                 <div className="space-y-6">
                   <div>
                     <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">University / Institute of Graduation *</label>
-                    <input type="text" name="university" required placeholder="University Name" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                    <input type="text" name="university" required placeholder="University Name" className="input-field" />
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Year of Graduation *</label>
-                    <input type="text" name="graduationYear" required placeholder="YYYY" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                    <input type="text" name="graduationYear" required placeholder="YYYY" className="input-field" />
                   </div>
                 </div>
               </div>
@@ -434,7 +434,7 @@ export function RegistrationForm() {
                   <div className="w-full md:w-2/3 space-y-6 flex flex-col justify-center">
                     <div>
                       <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Latest Project Name</label>
-                      <input type="text" name="latestProjectName" placeholder="e.g. Skyline Residency" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                      <input type="text" name="latestProjectName" placeholder="e.g. Skyline Residency" className="input-field" />
                     </div>
                     <p className="text-sm text-[#867C7D] leading-relaxed">
                       This project will be prominently featured next to your profile card on the members directory page. Providing a high-quality landscape image is recommended.
