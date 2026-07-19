@@ -66,7 +66,7 @@ export default function AdminCMSPage() {
             Edit the text content displayed on each public page section.
           </p>
         </div>
-        <Button className="bg-lime text-charcoal hover:bg-lime/80 font-medium">
+        <Button className="bg-bronze text-white hover:bg-bronze/80 font-medium">
           + New Section
         </Button>
       </div>
@@ -78,7 +78,7 @@ export default function AdminCMSPage() {
               <div>
                 <div className="flex items-center gap-3 mb-1">
                   <h3 className="text-lg font-bold text-ivory">{section.title}</h3>
-                  <Badge className={section.isActive ? 'bg-lime text-charcoal' : 'bg-gray-600 text-gray-300'}>
+                  <Badge className={section.isActive ? 'bg-bronze text-white' : 'bg-gray-600 text-gray-300'}>
                     {section.isActive ? 'Active' : 'Inactive'}
                   </Badge>
                 </div>
@@ -111,10 +111,10 @@ export default function AdminCMSPage() {
                   <textarea
                     defaultValue={section.content.body}
                     rows={4}
-                    className="w-full bg-charcoal border border-white/10 rounded-md px-3 py-2 text-ivory text-sm focus:outline-none focus:border-lime"
+                    className="w-full bg-charcoal border border-white/10 rounded-md px-3 py-2 text-ivory text-sm focus:outline-none focus:border-bronze focus-visible:ring-2 focus-visible:ring-bronze/30"
                   />
                 </div>
-                <Button className="bg-lime text-charcoal hover:bg-lime/80 font-medium gap-2">
+                <Button className="bg-bronze text-white hover:bg-bronze/80 font-medium gap-2">
                   <Save size={16} /> Save Changes
                 </Button>
               </div>

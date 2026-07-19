@@ -41,7 +41,7 @@ export const eventColumns: ColumnDef<EventColumnData>[] = [
       return (
         <Badge 
           variant={status === "published" ? "default" : status === "draft" ? "secondary" : "destructive"}
-          className={status === "published" ? "bg-lime text-charcoal hover:bg-lime/80" : ""}
+          className={status === "published" ? "bg-bronze text-white hover:bg-bronze/80" : ""}
         >
           {status.charAt(0).toUpperCase() + status.slice(1)}
         </Badge>

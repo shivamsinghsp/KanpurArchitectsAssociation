@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Info, Mountain, Triangle, Circle, BarChart3 } from "lucide-react";
+import Image from "next/image";
+import { Info, Mountain, Triangle, Circle } from "lucide-react";
 
 const brands = [
   {
@@ -58,7 +59,7 @@ export function BrandSlider() {
           Corporate Partners
         </p> */}
         <h2 className="font-display text-[28px] md:text-[36px] leading-[1.1] uppercase text-charcoal tracking-wide">
-          Supported <span className="text-[#B78B5A] italic">By</span>
+          Supported <span className="display-accent">By</span>
         </h2>
       </div>
 
@@ -67,12 +68,13 @@ export function BrandSlider() {
           <div key={index} className="w-[100px] md:w-[140px] mx-3 md:mx-4 shrink-0 group cursor-pointer flex flex-col items-center gap-3 md:gap-4">
 
             {/* Box Container */}
-            <div className={`w-[80px] h-[80px] md:w-[110px] md:h-[110px] rounded-[20px] md:rounded-[28px] overflow-hidden border border-charcoal/5 shadow-[0_4px_15px_rgba(0,0,0,0.04)] group-hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)] group-hover:-translate-y-1 transition-all duration-300 flex items-center justify-center p-4 bg-gradient-to-br ${brand.bgGradient} bg-white`}>
-              <img
+            <div className={`w-[80px] h-[80px] md:w-[110px] md:h-[110px] rounded-[20px] md:rounded-[28px] overflow-hidden border border-charcoal/5 shadow-[0_4px_15px_rgba(0,0,0,0.04)] group-hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)] group-hover:-translate-y-1 transition-all duration-300 flex items-center justify-center p-4 bg-gradient-to-br ${brand.bgGradient} bg-white relative`}>
+              <Image
                 src={brand.logo}
                 alt={`${brand.name} logo`}
-                className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 ease-out drop-shadow-sm"
-                loading="lazy"
+                fill
+                sizes="110px"
+                className="object-contain p-2 group-hover:scale-110 transition-transform duration-500 ease-out drop-shadow-sm"
               />
             </div>
 

@@ -121,7 +121,7 @@ export function ArchitectForm() {
           />
         </div>
 
-        <Button type="submit" className="bg-lime text-charcoal hover:bg-lime/80 font-medium">
+        <Button type="submit" className="bg-bronze text-white hover:bg-bronze/80 font-medium">
           Save Architect
         </Button>
       </form>

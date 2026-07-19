@@ -42,25 +42,25 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F5F3EE] flex flex-col items-center justify-center p-6 selection:bg-[#B78B5A] selection:text-white relative">
-      <Link href="/" className="absolute top-8 left-8 md:top-12 md:left-12 flex items-center gap-2 text-[#867C7D] hover:text-[#B78B5A] transition-colors text-[11px] font-bold tracking-[0.2em] uppercase z-10">
+    <main className="auth-shell">
+      <Link href="/" className="auth-back-link">
         <ArrowLeft size={16} />
         Back to Home
       </Link>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md bg-white rounded-[24px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-charcoal/5 p-10 md:p-12 text-center"
+        className="auth-card"
       >
         <div className="flex justify-center mb-8">
           <div className="relative w-20 h-20">
-             <Image src="/Logo.png" alt="Logo" fill className="object-contain" />
+            <Image src="/Logo.png" alt="Logo" fill className="object-contain" sizes="80px" />
           </div>
         </div>
 
         <h1 className="font-display text-3xl text-charcoal mb-3">Members Login</h1>
-        <p className="text-[#867C7D] text-sm mb-10 leading-relaxed">
+        <p className="text-graphite text-sm mb-10 leading-relaxed">
           Sign in to manage your architect profile and portfolio.
         </p>
 
@@ -72,39 +72,37 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-6 text-left">
           <div>
-            <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Email Address</label>
-            <input 
-              type="email" 
-              required 
+            <label htmlFor="login-email" className="input-label">Email Address</label>
+            <input
+              id="login-email"
+              type="email"
+              required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="hello@example.com" 
-              className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+              placeholder="hello@example.com"
+              className="input-field"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Password</label>
-            <input 
-              type="password" 
-              required 
+            <label htmlFor="login-password" className="input-label">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••" 
-              className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" 
+              placeholder="••••••••"
+              className="input-field"
             />
             <div className="flex justify-end mt-2">
-              <Link href="/forgot-password" className="text-[#B78B5A] text-[11px] font-bold tracking-wide hover:underline transition-colors">
+              <Link href="/forgot-password" className="text-bronze text-[11px] font-bold tracking-wide hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm">
                 Forgot Password?
               </Link>
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full flex items-center justify-center gap-2 bg-charcoal hover:bg-[#2A2A2A] text-white py-4 rounded-xl text-[12px] font-bold tracking-[0.2em] uppercase transition-colors disabled:opacity-70 mt-4"
-          >
+          <button type="submit" disabled={isLoading} className="auth-submit">
             {isLoading ? (
               <><Loader2 size={16} className="animate-spin" /> Authenticating...</>
             ) : (

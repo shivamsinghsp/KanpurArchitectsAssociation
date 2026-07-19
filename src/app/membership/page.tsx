@@ -3,6 +3,14 @@ import Image from 'next/image';
 import { AdBanner } from '@/components/home/AdBanner';
 import { RegistrationForm } from '@/components/membership/RegistrationForm';
 import { getActiveAdsForPage } from '@/app/actions/adActions';
+import { createPageMetadata } from '@/lib/metadata';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = createPageMetadata({
+  title: 'Membership Application',
+  description: 'Apply to join the Kanpur Architect Association and connect with the city’s architecture community.',
+  path: '/membership',
+});
 
 export const dynamic = 'force-dynamic';
 
@@ -11,7 +19,7 @@ export default async function MembershipPage() {
 
   return (
     <>
-      <div className="relative min-h-[90vh] lg:h-screen lg:min-h-[700px] bg-ivory flex items-center justify-center overflow-hidden w-full pt-24 pb-12 lg:pt-20 lg:pb-0">
+      <div className="relative min-h-[80vh] lg:min-h-[720px] bg-ivory flex items-center justify-center overflow-hidden w-full pt-24 pb-12 lg:pt-20 lg:pb-16">
         
         {/* Subtle Background Pattern/Texture */}
         <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" 
@@ -25,18 +33,18 @@ export default async function MembershipPage() {
             <div className="w-full lg:w-1/2 flex flex-col justify-center max-w-2xl">
               
               <div className="flex items-center gap-4 mb-6">
-                <span className="w-12 h-[1px] bg-[#B78B5A]"></span>
-                <p className="text-[#B78B5A] text-[12px] md:text-[14px] font-bold tracking-[0.3em] uppercase">
+                <span className="w-12 h-px bg-bronze-accessible"></span>
+                <p className="label-caps-accent text-[12px] md:text-[14px] tracking-[0.3em]">
                   Membership Application
                 </p>
               </div>
 
               <h1 className="font-display text-[42px] md:text-[56px] lg:text-[72px] leading-[1.05] uppercase tracking-tight text-charcoal mb-6">
                 Elevate Your <br />
-                <span className="text-[#B78B5A] italic font-light">Practice</span>
+                <span className="display-accent font-light">Practice</span>
               </h1>
 
-              <p className="text-[#5A5A5A] text-[15px] md:text-[17px] leading-[1.8] font-light mb-10 max-w-[90%]">
+              <p className="text-charcoal/75 text-[15px] md:text-[17px] leading-[1.8] font-light mb-10 max-w-[90%]">
                 Join the <strong className="text-charcoal font-medium">Kanpur Architect Association</strong> and become part of a prestigious community dedicated to shaping the city&rsquo;s skyline. Access exclusive resources, professional networking, and industry leadership.
               </p>
 
@@ -48,7 +56,7 @@ export default async function MembershipPage() {
             </div>
 
             {/* Right Image Column */}
-            <div className="w-full lg:w-1/2 relative h-[450px] md:h-[550px] lg:h-[calc(100vh-200px)] lg:max-h-[680px] rounded-[32px] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)] group">
+            <div className="w-full lg:w-1/2 relative h-[400px] md:h-[500px] lg:h-[560px] lg:max-h-[680px] rounded-[32px] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)] group">
               <Image
                 src="/JK Temple.jpeg"
                 alt="JK Temple Kanpur Architecture"

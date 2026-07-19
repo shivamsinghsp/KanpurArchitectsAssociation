@@ -5,6 +5,14 @@ import { EventsGrid } from '@/components/events/EventsGrid';
 import { connectToDatabase } from '@/lib/db';
 import Event from '@/models/Event';
 import { getActiveAdsForPage } from '@/app/actions/adActions';
+import { createPageMetadata } from '@/lib/metadata';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = createPageMetadata({
+  title: 'Architecture Events',
+  description: 'Discover upcoming architectural events, workshops, and gatherings in Kanpur.',
+  path: '/events',
+});
 
 export const revalidate = 300;
 
@@ -20,7 +28,7 @@ export default async function EventsPage() {
   return (
     <>
       {/* Hero Section — Full-screen light layout */}
-      <div className="min-h-screen bg-[#F5F0EB] text-charcoal relative overflow-hidden flex flex-col justify-center">
+      <div className="min-h-[85vh] bg-beige text-charcoal relative overflow-hidden flex flex-col justify-center">
 
         {/* Background Building Image */}
         <div className="absolute inset-0 w-full h-full z-0">
@@ -33,10 +41,9 @@ export default async function EventsPage() {
             priority
           />
           {/* Dark gradient overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1A1A1A]/90 via-[#1A1A1A]/60 to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/90 via-transparent to-[#1A1A1A]/30"></div>
-          {/* Mobile dark overlay */}
-          <div className="md:hidden absolute inset-0 bg-[#1A1A1A]/50"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/60 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-charcoal/30"></div>
+          <div className="md:hidden absolute inset-0 bg-charcoal/50"></div>
         </div>
 
         {/* Main Content */}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Users, Calendar, Settings, Home, LayoutDashboard, Megaphone, Mail, Star } from "lucide-react";
+import { Users, Calendar, Settings, Home, LayoutDashboard, Megaphone, Mail, Star, X } from "lucide-react";
 
 const navItems = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
@@ -15,37 +15,55 @@ const navItems = [
   { name: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
-export function AdminSidebar() {
+interface AdminSidebarProps {
+  open?: boolean;
+  onNavigate?: () => void;
+}
+
+export function AdminSidebar({ open = false, onNavigate }: AdminSidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="w-64 bg-charcoal text-white flex flex-col h-full shrink-0 shadow-2xl z-30">
-      <div className="p-8 border-b border-white/10 flex items-center justify-between">
+    <aside
+      className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-charcoal text-white flex flex-col h-full shrink-0 shadow-2xl transform transition-transform duration-200 ease-out ${
+        open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+      }`}
+    >
+      <div className="p-6 lg:p-8 border-b border-white/10 flex items-center justify-between">
         <div>
           <h2 className="font-display tracking-widest uppercase text-xl text-white">
-            Kanpur<span className="text-[#A89292]">.</span>
+            Kanpur<span className="text-rose">.</span>
           </h2>
-          <p className="text-[10px] text-[#867C7D] font-bold tracking-[2px] uppercase mt-1">Admin Panel</p>
+          <p className="text-[10px] text-graphite font-bold tracking-[2px] uppercase mt-1">Admin Panel</p>
         </div>
+        <button
+          type="button"
+          onClick={onNavigate}
+          aria-label="Close menu"
+          className="lg:hidden p-2 text-graphite hover:text-white rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40"
+        >
+          <X size={20} />
+        </button>
       </div>
 
-      <nav className="flex-1 p-6 space-y-3 overflow-y-auto">
+      <nav className="flex-1 p-4 lg:p-6 space-y-2 overflow-y-auto">
         {navItems.map((item) => {
-          // Exact match for dashboard, prefix match for others to keep active state on sub-pages
-          const isActive = item.href === "/admin" 
-            ? pathname === "/admin" 
-            : pathname.startsWith(item.href);
-            
+          const isActive =
+            item.href === "/admin"
+              ? pathname === "/admin"
+              : pathname.startsWith(item.href);
+
           const Icon = item.icon;
-          
+
           return (
             <Link
               key={item.name}
               href={item.href}
-              className={`flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-200 ${
-                isActive 
-                  ? "bg-white/15 text-white font-medium shadow-inner shadow-black/20" 
-                  : "text-[#867C7D] hover:bg-white/5 hover:text-white"
+              onClick={onNavigate}
+              className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 ${
+                isActive
+                  ? "bg-white/15 text-white font-medium shadow-inner shadow-black/20"
+                  : "text-graphite hover:bg-white/5 hover:text-white"
               }`}
             >
               <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
@@ -55,11 +73,12 @@ export function AdminSidebar() {
         })}
       </nav>
 
-      <div className="p-6 border-t border-white/10">
-        <Link 
-          href="/" 
+      <div className="p-4 lg:p-6 border-t border-white/10">
+        <Link
+          href="/"
           target="_blank"
-          className="flex items-center justify-center gap-2 w-full py-3.5 bg-white/5 hover:bg-white/15 rounded-xl text-[11px] font-bold tracking-[1.5px] uppercase text-[#A89292] hover:text-white transition-colors"
+          onClick={onNavigate}
+          className="flex items-center justify-center gap-2 w-full py-3 bg-white/5 hover:bg-white/15 rounded-xl text-[11px] font-bold tracking-[1.5px] uppercase text-rose hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40"
         >
           <Home size={16} />
           View Live Site

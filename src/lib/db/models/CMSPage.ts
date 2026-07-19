@@ -49,7 +49,6 @@ const CMSPageSchema = new Schema<ICMSPage>(
   { timestamps: true }
 );
 
-CMSPageSchema.index({ slug: 1 }, { unique: true });
 CMSPageSchema.index({ sectionType: 1, isActive: 1 });
 
 export const CMSPage =

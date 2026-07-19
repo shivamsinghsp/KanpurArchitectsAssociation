@@ -117,8 +117,7 @@ const ArchitectSchema = new Schema<IArchitect>(
   { timestamps: true }
 );
 
-ArchitectSchema.index({ slug: 1 }, { unique: true });
-ArchitectSchema.index({ name: 'text', 'office.city': 'text', 'company.name': 'text' });
+  ArchitectSchema.index({ name: 'text', 'office.city': 'text', 'company.name': 'text' });
 ArchitectSchema.index({ 'office.location': '2dsphere' });
 ArchitectSchema.index({ isActive: 1, isDeleted: 1 });
 ArchitectSchema.index({ isFeatured: -1, displayOrder: 1 });

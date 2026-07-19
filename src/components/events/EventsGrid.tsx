@@ -20,7 +20,21 @@ const dayHeaders = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 const tabs = ["Upcoming Events", "Past Events", "Events Calendar"] as const;
 type Tab = typeof tabs[number];
 
-export function EventsCalendar({ events = [], standalone = false }: { events?: any[], standalone?: boolean }) {
+type CalendarEvent = {
+  _id?: string;
+  title?: string;
+  date?: string;
+  category?: string;
+  coverImage?: string;
+  gradient?: string;
+  location?: string;
+  venue?: string;
+  time?: string;
+  organizer?: string;
+  description?: string;
+};
+
+export function EventsCalendar({ events = [], standalone = false }: { events?: CalendarEvent[], standalone?: boolean }) {
   const today = new Date();
   const [currentMonth, setCurrentMonth] = useState(today.getMonth());
   const [currentYear, setCurrentYear] = useState(today.getFullYear());
@@ -56,45 +70,47 @@ export function EventsCalendar({ events = [], standalone = false }: { events?: a
     return days;
   }, [currentMonth, currentYear, daysInMonth, firstDayOfMonth, daysInPrevMonth]);
 
-  const monthEvents = events.filter(e => {
+  const monthEvents = events.filter((e) => {
+    if (!e.date) return false;
     const d = new Date(e.date);
     return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
   });
-  const getEventsForDay = (day: number) => monthEvents.filter(e => new Date(e.date).getDate() === day);
+  const getEventsForDay = (day: number) =>
+    monthEvents.filter((e) => e.date && new Date(e.date).getDate() === day);
 
   const content = (
     <div className="w-full">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
         <div className="flex items-center gap-3">
-          <button onClick={prevMonth} className="w-8 h-8 rounded-lg border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-charcoal hover:border-[#867C7D]/40 transition-colors bg-white">
-            <ChevronLeft size={16} />
+          <button type="button" aria-label="Previous month" onClick={prevMonth} className="min-w-11 min-h-11 w-11 h-11 rounded-lg border border-graphite/20 flex items-center justify-center text-graphite hover:text-charcoal hover:border-graphite/40 transition-colors bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40">
+            <ChevronLeft size={16} aria-hidden="true" />
           </button>
           <span className="font-display text-[18px] md:text-[22px] text-charcoal tracking-wide min-w-[140px] text-center uppercase">
             {monthNames[currentMonth]}
           </span>
-          <button onClick={nextMonth} className="w-8 h-8 rounded-lg border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-charcoal hover:border-[#867C7D]/40 transition-colors bg-white">
-            <ChevronRight size={16} />
+          <button type="button" aria-label="Next month" onClick={nextMonth} className="min-w-11 min-h-11 w-11 h-11 rounded-lg border border-graphite/20 flex items-center justify-center text-graphite hover:text-charcoal hover:border-graphite/40 transition-colors bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40">
+            <ChevronRight size={16} aria-hidden="true" />
           </button>
 
           <div className="flex items-center gap-1 ml-4">
-            <button onClick={prevYear} className="w-6 h-6 rounded border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-charcoal transition-colors bg-white">
-              <ChevronLeft size={12} />
+            <button type="button" aria-label="Previous year" onClick={prevYear} className="min-w-11 min-h-11 w-11 h-11 rounded border border-graphite/20 flex items-center justify-center text-charcoal/75 hover:text-charcoal transition-colors bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40">
+              <ChevronLeft size={12} aria-hidden="true" />
             </button>
             <span className="text-charcoal text-[14px] font-medium mx-1 min-w-[50px] text-center">{currentYear}</span>
-            <button onClick={nextYear} className="w-6 h-6 rounded border border-[#867C7D]/20 flex items-center justify-center text-[#7A7275] hover:text-charcoal transition-colors bg-white">
-              <ChevronRight size={12} />
+            <button type="button" aria-label="Next year" onClick={nextYear} className="min-w-11 min-h-11 w-11 h-11 rounded border border-graphite/20 flex items-center justify-center text-charcoal/75 hover:text-charcoal transition-colors bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40">
+              <ChevronRight size={12} aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <button onClick={goToday} className="px-5 py-2 rounded-lg border border-[#867C7D]/20 bg-white text-charcoal text-[11px] font-bold tracking-[1.5px] uppercase hover:bg-[#F5F0EB] transition-colors">
+        <button type="button" onClick={goToday} className="min-h-11 px-5 py-2 rounded-lg border border-graphite/20 bg-white text-charcoal text-[11px] font-bold tracking-[1.5px] uppercase hover:bg-beige transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40">
           Today
         </button>
       </div>
 
       <div className="grid grid-cols-7 border-t border-[#867C7D]/10">
         {dayHeaders.map(d => (
-          <div key={d} className="py-3 text-center text-[9px] md:text-[10px] font-bold tracking-[2px] text-[#7A7275] uppercase border-b border-[#867C7D]/10">
+          <div key={d} className="py-3 text-center text-[9px] md:text-[10px] font-bold tracking-[2px] text-charcoal/75 uppercase border-b border-graphite/10">
             {d}
           </div>
         ))}
@@ -108,7 +124,7 @@ export function EventsCalendar({ events = [], standalone = false }: { events?: a
           return (
             <div
               key={idx}
-              className={`min-h-[80px] md:min-h-[100px] border-b border-r border-[#867C7D]/10 p-1.5 md:p-2 relative ${
+              className={`min-h-[72px] md:min-h-[100px] border-b border-r border-graphite/10 p-1.5 md:p-2 relative ${
                 idx % 7 === 0 ? "" : ""
               }`}
             >
@@ -142,13 +158,13 @@ export function EventsCalendar({ events = [], standalone = false }: { events?: a
   
   if (standalone) {
     return (
-      <section className="bg-[#F5F0EB] py-16 md:py-20 w-full">
+      <section className="bg-beige section-padding w-full">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-16">
           <div className="mb-12">
             <h2 className="text-charcoal font-display text-3xl md:text-4xl uppercase tracking-wide">
               Events Calendar
             </h2>
-            <p className="text-[#7A7275] text-sm mt-2">Discover upcoming architectural events and workshops in Kanpur.</p>
+            <p className="body-muted-accessible mt-2">Discover upcoming architectural events and workshops in Kanpur.</p>
           </div>
           {content}
         </div>
@@ -159,7 +175,7 @@ export function EventsCalendar({ events = [], standalone = false }: { events?: a
   return content;
 }
 
-export function EventsGrid({ events = [] }: { events?: any[] }) {
+export function EventsGrid({ events = [] }: { events?: CalendarEvent[] }) {
   const [activeTab, setActiveTab] = useState<Tab>("Upcoming Events");
   const [visibleCount, setVisibleCount] = useState(6);
 
@@ -167,12 +183,12 @@ export function EventsGrid({ events = [] }: { events?: any[] }) {
   today.setHours(0,0,0,0);
 
   const upcomingEvents = events
-    .filter(e => new Date(e.date) >= today)
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .filter((e) => e.date && new Date(e.date) >= today)
+    .sort((a, b) => new Date(a.date!).getTime() - new Date(b.date!).getTime());
     
   const pastEvents = events
-    .filter(e => new Date(e.date) < today)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .filter((e) => e.date && new Date(e.date) < today)
+    .sort((a, b) => new Date(b.date!).getTime() - new Date(a.date!).getTime());
 
   const currentEvents = activeTab === "Upcoming Events" ? upcomingEvents : activeTab === "Past Events" ? pastEvents : [];
   const displayedEvents = currentEvents.slice(0, visibleCount);
@@ -183,19 +199,22 @@ export function EventsGrid({ events = [] }: { events?: any[] }) {
   };
 
   return (
-    <section className="bg-[#F5F0EB] py-16 md:py-20 w-full">
+    <section className="bg-beige section-padding w-full">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-16">
 
         {/* Tabs */}
-        <div className="flex gap-6 md:gap-8 mb-12 border-b border-[#867C7D]/10 pb-4 overflow-x-auto">
+        <div className="flex gap-6 md:gap-8 mb-12 border-b border-graphite/10 pb-4 overflow-x-auto" role="tablist" aria-label="Events views">
           {tabs.map((tab) => (
             <button
               key={tab}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab}
               onClick={() => handleTabChange(tab)}
-              className={`text-[12px] md:text-[14px] font-bold uppercase tracking-wide pb-2 transition-all relative whitespace-nowrap ${
+              className={`text-[12px] md:text-[14px] font-bold uppercase tracking-wide pb-2 transition-all relative whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm ${
                 activeTab === tab
-                  ? "text-charcoal border-b-[3px] border-[#B78B5A]"
-                  : "text-[#7A7275] hover:text-charcoal"
+                  ? "text-charcoal border-b-[3px] border-bronze-accessible"
+                  : "text-charcoal/70 hover:text-charcoal"
               }`}
             >
               {tab}
@@ -221,6 +240,7 @@ export function EventsGrid({ events = [] }: { events?: any[] }) {
               </div>
             ) : (
               displayedEvents.map((event) => {
+                if (!event.date) return null;
                 const dateObj = new Date(event.date);
                 const day = dateObj.getDate().toString().padStart(2, '0');
                 const month = shortMonthNames[dateObj.getMonth()];
@@ -231,19 +251,19 @@ export function EventsGrid({ events = [] }: { events?: any[] }) {
 
                       {/* Cover Area */}
                       <div className={`relative h-[220px] bg-gradient-to-br ${event.gradient || 'from-charcoal to-black'} border-b border-[#867C7D]/5 flex items-end p-5 overflow-hidden`}>
-                        {event.coverImage && (
+                        {event.coverImage ? (
                           <Image 
                             src={event.coverImage} 
-                            alt={event.title} 
+                            alt={event.title || 'Event'} 
                             fill 
                             sizes="(max-width: 768px) 100vw, 33vw"
                             className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
                           />
-                        )}
+                        ) : null}
                         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent z-0"></div>
                         
                         {/* Category Badge */}
-                        <span className={`absolute z-10 top-4 left-4 text-[9px] font-bold tracking-[1.5px] uppercase px-3 py-1.5 rounded-[6px] border shadow-sm ${categoryColors[event.category] || "bg-white text-[#867C7D]"}`}>
+                        <span className={`absolute z-10 top-4 left-4 text-[9px] font-bold tracking-[1.5px] uppercase px-3 py-1.5 rounded-[6px] border shadow-sm ${categoryColors[event.category || ''] || "bg-white text-[#867C7D]"}`}>
                           {event.category}
                         </span>
 
@@ -261,22 +281,22 @@ export function EventsGrid({ events = [] }: { events?: any[] }) {
                         </h3>
 
                         <div className="space-y-3 mb-6 mt-auto">
-                          <div className="flex items-start gap-3 text-[12px] text-[#7A7275]">
-                            <MapPin size={14} className="text-[#B78B5A] shrink-0 mt-0.5" />
+                          <div className="flex items-start gap-3 text-[12px] text-charcoal/75">
+                            <MapPin size={14} className="text-bronze-accessible shrink-0 mt-0.5" aria-hidden="true" />
                             <span className="leading-snug">{event.venue}</span>
                           </div>
-                          <div className="flex items-center gap-3 text-[12px] text-[#7A7275]">
-                            <Clock size={14} className="text-[#B78B5A] shrink-0" />
+                          <div className="flex items-center gap-3 text-[12px] text-charcoal/75">
+                            <Clock size={14} className="text-bronze-accessible shrink-0" aria-hidden="true" />
                             <span>{event.time}</span>
                           </div>
-                          <div className="flex items-center gap-3 text-[12px] text-[#7A7275]">
-                            <User size={14} className="text-[#B78B5A] shrink-0" />
+                          <div className="flex items-center gap-3 text-[12px] text-charcoal/75">
+                            <User size={14} className="text-bronze-accessible shrink-0" aria-hidden="true" />
                             <span>{event.organizer}</span>
                           </div>
                         </div>
 
                         {/* View Details Text Instead of Register Button */}
-                        <div className="w-full border-t border-[#867C7D]/10 pt-4 text-[10px] font-bold tracking-[1.5px] uppercase text-[#B78B5A] flex justify-between items-center group-hover:text-charcoal transition-colors">
+                        <div className="w-full border-t border-graphite/10 pt-4 text-[10px] font-bold tracking-[1.5px] uppercase text-bronze-accessible flex justify-between items-center group-hover:text-charcoal transition-colors">
                           <span>View Details</span>
                           <ChevronRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
                         </div>
@@ -294,7 +314,7 @@ export function EventsGrid({ events = [] }: { events?: any[] }) {
           <div className="mt-12 flex justify-center">
             <button 
               onClick={() => setVisibleCount(prev => prev + 6)}
-              className="px-8 py-3 bg-white border border-[#B78B5A] text-[#B78B5A] text-[12px] font-bold tracking-[2px] uppercase rounded-[8px] hover:bg-[#B78B5A] hover:text-white transition-colors shadow-sm"
+              className="px-8 py-3 min-h-11 bg-white border border-bronze-accessible text-bronze-accessible text-[12px] font-bold tracking-[2px] uppercase rounded-[8px] hover:bg-bronze-accessible hover:text-white transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40"
             >
               See More Events
             </button>

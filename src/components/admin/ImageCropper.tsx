@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useCallback } from 'react';
-import Cropper from 'react-easy-crop';
-import getCroppedImg from '@/utils/cropImage';
+import Cropper, { type Area } from 'react-easy-crop';
+import getCroppedImg from '@/lib/utils/cropImage';
 import { X, Crop as CropIcon } from 'lucide-react';
 import Image from 'next/image';
 
@@ -16,7 +16,7 @@ export default function ImageCropper({ onCropComplete, aspectRatio = 4 / 5, exis
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
   const [finalPreview, setFinalPreview] = useState<string | null>(existingImage || null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -29,15 +29,16 @@ export default function ImageCropper({ onCropComplete, aspectRatio = 4 / 5, exis
     }
   };
 
-  const onCropCompleteHandler = useCallback((croppedArea: any, croppedAreaPixels: any) => {
+  const onCropCompleteHandler = useCallback((_croppedArea: Area, croppedAreaPixels: Area) => {
     setCroppedAreaPixels(croppedAreaPixels);
   }, []);
 
   const showCroppedImage = useCallback(async () => {
     try {
       if (!imageSrc || !croppedAreaPixels) return;
-      const croppedImageBase64 = await getCroppedImg(imageSrc, croppedAreaPixels, 0);
-      if (croppedImageBase64) {
+      const croppedFile = await getCroppedImg(imageSrc, croppedAreaPixels, 0);
+      if (croppedFile) {
+        const croppedImageBase64 = await readFile(croppedFile);
         setFinalPreview(croppedImageBase64);
         if (onCropComplete) {
           onCropComplete(croppedImageBase64);

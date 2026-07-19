@@ -6,6 +6,8 @@ import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle, Clock } from "lu
 import { submitInquiry } from "@/app/actions/inquiryActions";
 import { getSettings } from "@/app/actions/settingActions";
 
+import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
@@ -35,8 +37,12 @@ export default function ContactPage() {
 
   const [typedIndex, setTypedIndex] = useState(0);
   const fullText = "START YOUR PROJECT";
+  const reducedMotion = usePrefersReducedMotion();
+  const visibleTypedCount = reducedMotion ? fullText.length : typedIndex;
 
   React.useEffect(() => {
+    if (reducedMotion) return;
+
     let index = 0;
     const interval = setInterval(() => {
       setTypedIndex(index + 1);
@@ -44,9 +50,9 @@ export default function ContactPage() {
       if (index >= fullText.length) {
         clearInterval(interval);
       }
-    }, 90); // computerized speed
+    }, 90);
     return () => clearInterval(interval);
-  }, []);
+  }, [reducedMotion, fullText.length]);
 
   const [settings, setSettings] = useState<Record<string, string>>({});
 
@@ -82,7 +88,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F0EB] text-charcoal relative overflow-hidden flex flex-col pt-32 pb-24">
+    <div className="min-h-screen bg-beige text-charcoal relative overflow-hidden flex flex-col pt-32 pb-24">
       {/* Background Subtle Grid */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.05] z-0" style={{
         backgroundImage: `
@@ -93,8 +99,8 @@ export default function ContactPage() {
       }}></div>
       
       {/* Decorative Glow Elements */}
-      <div className="absolute top-1/4 left-[10%] w-[300px] h-[300px] bg-[#867C7D]/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
-      <div className="absolute bottom-1/4 right-[10%] w-[350px] h-[350px] bg-[#A89292]/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+      <div className="absolute top-1/4 left-[10%] w-[300px] h-[300px] bg-graphite/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+      <div className="absolute bottom-1/4 right-[10%] w-[350px] h-[350px] bg-rose/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
 
       <div className="container mx-auto px-6 md:px-12 relative z-10 w-full max-w-6xl flex-grow flex flex-col justify-center">
         {/* Header Hero Section */}
@@ -103,7 +109,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-[#867C7D] text-[10px] md:text-[11px] font-bold tracking-[3px] uppercase mb-4"
+            className="text-graphite text-[10px] md:text-[11px] font-bold tracking-[3px] uppercase mb-4"
           >
             Connect With Us
           </motion.p>
@@ -113,13 +119,15 @@ export default function ContactPage() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-display text-[36px] md:text-[52px] lg:text-[60px] leading-[1.1] uppercase tracking-wide mb-6"
           >
-            {fullText.slice(0, Math.min(typedIndex, 11))}
-            {typedIndex > 11 && (
-              <span className="text-[#A89292] italic">
-                {fullText.slice(11, typedIndex)}
+            {fullText.slice(0, Math.min(visibleTypedCount, 11))}
+            {visibleTypedCount > 11 && (
+              <span className="text-rose italic">
+                {fullText.slice(11, visibleTypedCount)}
               </span>
             )}
-            <span className="inline-block w-[3px] h-[32px] md:h-[48px] lg:h-[56px] bg-[#867C7D] ml-1.5 align-middle animate-pulse"></span>
+            {!reducedMotion && (
+              <span className="inline-block w-[3px] h-[32px] md:h-[48px] lg:h-[56px] bg-graphite ml-1.5 align-middle animate-pulse"></span>
+            )}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -151,9 +159,9 @@ export default function ContactPage() {
                   key={idx}
                   target={info.link.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="flex items-start gap-4 p-5 rounded-[20px] bg-white border border-[#867C7D]/10 hover:border-[#867C7D]/30 hover:shadow-lg transition-all duration-300 group block shadow-sm"
+                  className="flex items-start gap-4 p-5 rounded-[20px] bg-white border border-graphite/10 hover:border-graphite/30 hover:shadow-lg transition-all duration-300 group block shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40"
                 >
-                  <div className="w-[44px] h-[44px] rounded-xl bg-[#F5F0EB] border border-[#867C7D]/5 flex items-center justify-center text-[#867C7D] group-hover:bg-[#867C7D] group-hover:text-white transition-all duration-300 shrink-0">
+                  <div className="w-[44px] h-[44px] rounded-xl bg-beige border border-graphite/5 flex items-center justify-center text-graphite group-hover:bg-graphite group-hover:text-white transition-all duration-300 shrink-0">
                     <info.icon size={18} />
                   </div>
                   <div className="space-y-1">
@@ -231,49 +239,53 @@ export default function ContactPage() {
                     )}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-[10px] md:text-[11px] font-bold tracking-[1px] uppercase text-[#7A7275]">Your Name</label>
+                        <label htmlFor="contact-name" className="input-label">Your Name</label>
                         <input
+                          id="contact-name"
                           type="text"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-charcoal focus:border-[#867C7D] focus:outline-none transition-colors placeholder:text-[#A89292]"
+                          className="input-field"
                           placeholder="e.g. Rahul Sharma"
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-[10px] md:text-[11px] font-bold tracking-[1px] uppercase text-[#7A7275]">Email Address</label>
+                        <label htmlFor="contact-email" className="input-label">Email Address</label>
                         <input
+                          id="contact-email"
                           type="email"
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-charcoal focus:border-[#867C7D] focus:outline-none transition-colors placeholder:text-[#A89292]"
+                          className="input-field"
                           placeholder="e.g. rahul@example.com"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[10px] md:text-[11px] font-bold tracking-[1px] uppercase text-[#7A7275]">Subject</label>
+                      <label htmlFor="contact-subject" className="input-label">Subject</label>
                       <input
+                        id="contact-subject"
                         type="text"
                         required
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-charcoal focus:border-[#867C7D] focus:outline-none transition-colors placeholder:text-[#A89292]"
+                        className="input-field"
                         placeholder="e.g. Project Consultation"
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[10px] md:text-[11px] font-bold tracking-[1px] uppercase text-[#7A7275]">Message Details</label>
+                      <label htmlFor="contact-message" className="input-label">Message Details</label>
                       <textarea
+                        id="contact-message"
                         required
                         rows={5}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full bg-[#F5F0EB] border border-transparent rounded-xl px-4 py-3 text-[13px] text-charcoal focus:border-[#867C7D] focus:outline-none transition-colors resize-none placeholder:text-[#A89292]"
+                        className="input-field resize-none"
                         placeholder="Please describe your requirements, timeline, or query here..."
                       ></textarea>
                     </div>
@@ -281,7 +293,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className="w-full bg-[#867C7D] text-white font-bold tracking-[2px] uppercase text-[12px] py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-[#A89292] transition-colors duration-300 disabled:opacity-50"
+                      className="w-full bg-graphite text-white font-bold tracking-[2px] uppercase text-[12px] py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-rose transition-colors duration-300 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 focus-visible:ring-offset-2"
                     >
                       {status === "submitting" ? (
                         <>

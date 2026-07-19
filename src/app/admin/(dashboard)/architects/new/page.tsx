@@ -8,6 +8,7 @@ import ImageCropperModal from "@/components/ui/ImageCropperModal";
 
 export default function AddArchitectPage() {
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [preview, setPreview] = useState<string | null>(null);
   const [projectPreview, setProjectPreview] = useState<string | null>(null);
   const [maritalStatus, setMaritalStatus] = useState<string>("Single");
@@ -61,6 +62,7 @@ export default function AddArchitectPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
     const formData = new FormData(e.currentTarget);
     
     if (croppedImageFile) {
@@ -73,7 +75,7 @@ export default function AddArchitectPage() {
       if ((error as Error).message === "NEXT_REDIRECT") throw error;
       console.error(error);
       setLoading(false);
-      alert("Failed to create member");
+      setErrorMsg("Failed to create member. Please try again.");
     }
   };
 
@@ -97,6 +99,12 @@ export default function AddArchitectPage() {
           <p className="text-[#867C7D] text-sm">Fill in the details — see a live card preview on the right.</p>
         </div>
       </div>
+
+      {errorMsg && (
+        <div className="mb-6 p-4 bg-red-50 text-red-600 rounded-xl text-sm font-medium border border-red-100">
+          {errorMsg}
+        </div>
+      )}
 
       <div className="flex flex-col xl:flex-row gap-8 items-start">
         {/* ======= LEFT: Form ======= */}

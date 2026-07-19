@@ -12,18 +12,19 @@ export default async function EventsAdminPage() {
 
   return (
     <div className="animate-in fade-in duration-500">
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
         <div>
-          <h1 className="font-display text-3xl text-charcoal uppercase tracking-wide">Events Management</h1>
-          <p className="text-[#867C7D] text-sm mt-1">Manage platform events and schedules.</p>
+          <h1 className="font-display text-2xl md:text-3xl text-charcoal uppercase tracking-wide">Events Management</h1>
+          <p className="text-graphite text-sm mt-1">Manage platform events and schedules.</p>
         </div>
-        <Link href="/admin/events/new" className="bg-charcoal text-white px-6 py-3 rounded-xl text-[11px] font-bold tracking-[1.5px] uppercase hover:bg-[#867C7D] transition-colors flex items-center gap-2">
+        <Link href="/admin/events/new" className="bg-charcoal text-white px-6 py-3 rounded-xl text-[11px] font-bold tracking-[1.5px] uppercase hover:bg-graphite transition-colors flex items-center justify-center gap-2 shrink-0">
           <Plus size={16} /> Create Event
         </Link>
       </div>
 
-      <div className="bg-white rounded-[24px] border border-[#867C7D]/10 shadow-sm overflow-hidden">
-        <table className="w-full text-left border-collapse">
+      <div className="card-surface overflow-hidden">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left border-collapse">
           <thead>
             <tr className="bg-[#F5F0EB]/50 border-b border-[#867C7D]/10">
               <th className="p-4 pl-6 text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase">Event Details</th>
@@ -36,7 +37,7 @@ export default async function EventsAdminPage() {
             {events.length === 0 ? (
               <tr>
                 <td colSpan={4} className="p-10 text-center text-[#867C7D]">
-                  No events found. Click "Create Event" to add one.
+                  No events found. Click &quot;Create Event&quot; to add one.
                 </td>
               </tr>
             ) : (
@@ -79,6 +80,7 @@ export default async function EventsAdminPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );
