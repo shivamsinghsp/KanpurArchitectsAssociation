@@ -107,7 +107,7 @@ export default async function ArchitectProfile({ params }: { params: Promise<{ s
                     <Hash className="text-[#B78B5A] shrink-0" size={18} />
                     <div>
                       <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">COA No.</p>
-                      <p className="font-bold text-charcoal">{architect.coaNumber || 'Verified'}</p>
+                      <p className="font-bold text-charcoal">{architect.coaNumber || architect.coaRegistration}</p>
                     </div>
                   </div>
                 )}
