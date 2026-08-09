@@ -2,8 +2,8 @@ import { HeroSection } from "@/components/home/HeroSection";
 import dynamic from 'next/dynamic';
 import { connectToDatabase } from "@/lib/db";
 import Event from "@/models/Event";
-import Founder from "@/models/Founder";
 import { getActiveAdsForPage } from "@/app/actions/adActions";
+import { getFoundingTeam } from "@/app/actions/founderActions";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { createPageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -43,10 +43,11 @@ export default async function Home() {
 
   let serializedEvents: Record<string, unknown>[] = [];
   let serializedFounders: Array<{
-    _id: string;
+    id: string;
     name: string;
     designation?: string;
     image?: string;
+    slot?: number;
   }> = [];
   try {
     await connectToDatabase();
@@ -60,15 +61,7 @@ export default async function Home() {
       updatedAt: e.updatedAt?.toISOString(),
     }));
 
-    const dbFounders = await Founder.find({ isActive: true }).sort({ order: 1 }).lean();
-    serializedFounders = dbFounders.map((f) => ({
-      _id: f._id.toString(),
-      name: f.name ?? '',
-      designation: f.designation,
-      image: f.image,
-      createdAt: f.createdAt?.toISOString(),
-      updatedAt: f.updatedAt?.toISOString(),
-    }));
+    serializedFounders = await getFoundingTeam();
   } catch (error) {
     console.error("Failed to fetch data for homepage:", error);
   }

@@ -19,10 +19,23 @@ export default function ImageCropper({ onCropComplete, aspectRatio = 4 / 5, exis
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
   const [finalPreview, setFinalPreview] = useState<string | null>(existingImage || null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [fileError, setFileError] = useState("");
 
   const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       const file = e.target.files[0];
+      const allowed = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
+      if (!allowed.includes(file.type)) {
+        setFileError("Please choose a JPG, PNG, or WebP image.");
+        e.target.value = "";
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        setFileError("Image must be under 8MB.");
+        e.target.value = "";
+        return;
+      }
+      setFileError("");
       const imageDataUrl = await readFile(file);
       setImageSrc(imageDataUrl);
       setIsModalOpen(true);
@@ -64,7 +77,7 @@ export default function ImageCropper({ onCropComplete, aspectRatio = 4 / 5, exis
             <p className="text-xs text-[#867C7D] mb-4">You will be able to adjust and crop the image perfectly.</p>
             <label className="cursor-pointer bg-white border border-[#867C7D]/20 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-charcoal hover:bg-gray-50 transition-colors">
               Browse Files
-              <input type="file" accept="image/*" onChange={onFileChange} className="hidden" />
+              <input type="file" accept="image/jpeg,image/png,image/webp" onChange={onFileChange} className="hidden" />
             </label>
           </div>
         ) : (
@@ -76,12 +89,16 @@ export default function ImageCropper({ onCropComplete, aspectRatio = 4 / 5, exis
               <p className="text-sm font-bold text-[#B78B5A] uppercase tracking-wide mb-2">Image Cropped & Ready</p>
               <label className="cursor-pointer inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-charcoal hover:text-[#B78B5A] transition-colors border border-charcoal/10 bg-white px-3 py-1.5 rounded-md">
                 Change Image
-                <input type="file" accept="image/*" onChange={onFileChange} className="hidden" />
+                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={onFileChange} className="hidden" />
               </label>
             </div>
           </div>
         )}
       </div>
+
+      {fileError && (
+        <p className="mt-2 text-xs text-red-600 font-medium">{fileError}</p>
+      )}
 
       {/* Cropper Modal */}
       {isModalOpen && imageSrc && (
