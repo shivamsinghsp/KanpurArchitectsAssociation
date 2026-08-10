@@ -4,6 +4,8 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Clock, User, ChevronLeft, ChevronRight, Calendar as CalendarIcon } from "lucide-react";
+import { ArchivesGallery } from "@/components/events/ArchivesGallery";
+import type { ArchiveImageView } from "@/app/actions/archiveActions";
 
 const categoryColors: Record<string, string> = {
   Workshop: "bg-[#867C7D]/10 text-[#867C7D] border-[#867C7D]/20",
@@ -17,7 +19,7 @@ const monthNames = ["January", "February", "March", "April", "May", "June", "Jul
 const shortMonthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const dayHeaders = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
-const tabs = ["Upcoming Events", "Past Events", "Events Calendar"] as const;
+const tabs = ["Upcoming Events", "Past Events", "Events Calendar", "Archives"] as const;
 type Tab = typeof tabs[number];
 
 type CalendarEvent = {
@@ -175,7 +177,13 @@ export function EventsCalendar({ events = [], standalone = false }: { events?: C
   return content;
 }
 
-export function EventsGrid({ events = [] }: { events?: CalendarEvent[] }) {
+export function EventsGrid({
+  events = [],
+  archiveImages = [],
+}: {
+  events?: CalendarEvent[];
+  archiveImages?: ArchiveImageView[];
+}) {
   const [activeTab, setActiveTab] = useState<Tab>("Upcoming Events");
   const [visibleCount, setVisibleCount] = useState(6);
 
@@ -192,6 +200,7 @@ export function EventsGrid({ events = [] }: { events?: CalendarEvent[] }) {
 
   const currentEvents = activeTab === "Upcoming Events" ? upcomingEvents : activeTab === "Past Events" ? pastEvents : [];
   const displayedEvents = currentEvents.slice(0, visibleCount);
+  const showEventCards = activeTab === "Upcoming Events" || activeTab === "Past Events";
 
   const handleTabChange = (tab: Tab) => {
     setActiveTab(tab);
@@ -225,8 +234,11 @@ export function EventsGrid({ events = [] }: { events?: CalendarEvent[] }) {
         {/* Events Calendar View */}
         {activeTab === "Events Calendar" && <EventsCalendar events={events} />}
 
+        {/* Archives Gallery */}
+        {activeTab === "Archives" && <ArchivesGallery images={archiveImages} />}
+
         {/* Cards Grid */}
-        {activeTab !== "Events Calendar" && (
+        {showEventCards && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {currentEvents.length === 0 ? (
               <div className="col-span-1 md:col-span-2 lg:col-span-3 flex flex-col items-center justify-center py-24 md:py-32 px-6 text-center border border-[#867C7D]/10 bg-white rounded-[24px] shadow-sm">
@@ -310,7 +322,7 @@ export function EventsGrid({ events = [] }: { events?: CalendarEvent[] }) {
         )}
 
         {/* Load More Button */}
-        {activeTab !== "Events Calendar" && currentEvents.length > visibleCount && (
+        {showEventCards && currentEvents.length > visibleCount && (
           <div className="mt-12 flex justify-center">
             <button 
               onClick={() => setVisibleCount(prev => prev + 6)}

@@ -3,6 +3,7 @@ import Event from "@/models/Event";
 import Link from "next/link";
 import { Plus, Edit, Calendar } from "lucide-react";
 import { DeleteEventButton } from "@/components/admin/DeleteEventButton";
+import { AdminEventsNav } from "@/components/admin/AdminEventsNav";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,7 @@ export default async function EventsAdminPage() {
 
   return (
     <div className="animate-in fade-in duration-500">
+      <AdminEventsNav />
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
         <div>
           <h1 className="font-display text-2xl md:text-3xl text-charcoal uppercase tracking-wide">Events Management</h1>

@@ -5,6 +5,7 @@ import { EventsGrid } from '@/components/events/EventsGrid';
 import { connectToDatabase } from '@/lib/db';
 import Event from '@/models/Event';
 import { getActiveAdsForPage } from '@/app/actions/adActions';
+import { getArchiveImages } from '@/app/actions/archiveActions';
 import { createPageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 
@@ -18,7 +19,10 @@ export const revalidate = 300;
 
 export default async function EventsPage() {
   await connectToDatabase();
-  const dbEvents = await Event.find().sort({ date: 1 }).lean();
+  const [dbEvents, archiveImages] = await Promise.all([
+    Event.find().sort({ date: 1 }).lean(),
+    getArchiveImages(),
+  ]);
 
   // Serialize Mongoose docs for Client Component manually for performance
   const serializedEvents = dbEvents.map(e => ({ ...e, _id: e._id.toString(), date: e.date?.toISOString(), createdAt: e.createdAt?.toISOString(), updatedAt: e.updatedAt?.toISOString() }));
@@ -69,7 +73,7 @@ export default async function EventsPage() {
       <AdBanner ads={ads} />
 
       {/* Events Grid Section */}
-      <EventsGrid events={serializedEvents} />
+      <EventsGrid events={serializedEvents} archiveImages={archiveImages} />
     </>
   );
 }
