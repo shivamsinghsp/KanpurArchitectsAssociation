@@ -4,9 +4,11 @@ import { connectToDatabase } from "@/lib/db";
 import Event from "@/models/Event";
 import { getActiveAdsForPage } from "@/app/actions/adActions";
 import { getFoundingTeam } from "@/app/actions/founderActions";
+import { getLeadershipProfiles } from "@/app/actions/leadershipActions";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { createPageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
+import type { LeadershipProfileView } from "@/app/actions/leadershipActions";
 
 const FounderShowcase = dynamic(() =>
   import("@/components/home/FounderShowcase").then((mod) => mod.FounderShowcase)
@@ -39,8 +41,6 @@ export const metadata: Metadata = createPageMetadata({
 export const revalidate = 300;
 
 export default async function Home() {
-  const ads = await getActiveAdsForPage('homepage');
-
   let serializedEvents: Record<string, unknown>[] = [];
   let serializedFounders: Array<{
     id: string;
@@ -49,10 +49,19 @@ export default async function Home() {
     image?: string;
     slot?: number;
   }> = [];
+  let leadershipProfiles: LeadershipProfileView[] = [];
+  let ads: Awaited<ReturnType<typeof getActiveAdsForPage>> = [];
+
   try {
     await connectToDatabase();
 
-    const dbEvents = await Event.find().sort({ date: 1 }).lean();
+    const [dbEvents, founders, leaders, homepageAds] = await Promise.all([
+      Event.find().sort({ date: 1 }).select("-__v").lean(),
+      getFoundingTeam(),
+      getLeadershipProfiles(),
+      getActiveAdsForPage("homepage"),
+    ]);
+
     serializedEvents = dbEvents.map((e) => ({
       ...e,
       _id: e._id.toString(),
@@ -60,10 +69,16 @@ export default async function Home() {
       createdAt: e.createdAt?.toISOString(),
       updatedAt: e.updatedAt?.toISOString(),
     }));
-
-    serializedFounders = await getFoundingTeam();
+    serializedFounders = founders;
+    leadershipProfiles = leaders;
+    ads = homepageAds;
   } catch (error) {
-    console.error("Failed to fetch data for homepage:", error);
+    console.error("Failed to fetch homepage data:", error);
+    try {
+      ads = await getActiveAdsForPage("homepage");
+    } catch {
+      ads = [];
+    }
   }
 
   const organizationJsonLd = {
@@ -83,7 +98,7 @@ export default async function Home() {
       />
       <HeroSection />
       <FounderShowcase founders={serializedFounders} />
-      <LeadershipShowcase />
+      <LeadershipShowcase leaders={leadershipProfiles} />
       <AdBanner ads={ads} />
       <WelcomeSection />
       <VisionaryArchitects />

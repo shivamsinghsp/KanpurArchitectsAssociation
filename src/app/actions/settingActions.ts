@@ -16,20 +16,37 @@ const defaultSettings: Record<string, string> = {
   whatsapp: 'https://wa.me/910000000000',
 };
 
+type SettingsCache = {
+  data: Record<string, string>;
+  expiresAt: number;
+};
+
+const SETTINGS_TTL_MS = 60_000;
+let settingsCache: SettingsCache | null = null;
+
 export async function getSettings() {
   try {
+    if (settingsCache && settingsCache.expiresAt > Date.now()) {
+      return settingsCache.data;
+    }
+
     await connectToDatabase();
-    const settings = await Setting.find({});
+    const settings = await Setting.find({}).lean();
     
     const settingsMap = { ...defaultSettings };
-    settings.forEach(s => {
+    settings.forEach((s) => {
       settingsMap[s.key] = s.value;
     });
+
+    settingsCache = {
+      data: settingsMap,
+      expiresAt: Date.now() + SETTINGS_TTL_MS,
+    };
     
     return settingsMap;
   } catch (error) {
     console.error("Error fetching settings:", error);
-    return defaultSettings;
+    return settingsCache?.data || defaultSettings;
   }
 }
 
@@ -45,11 +62,12 @@ export async function updateSettings(data: Record<string, string>) {
         { upsert: true, new: true }
       );
     }
-    
+
+    settingsCache = null;
     revalidatePath('/', 'layout');
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error updating settings:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: error instanceof Error ? error.message : "Update failed" };
   }
 }

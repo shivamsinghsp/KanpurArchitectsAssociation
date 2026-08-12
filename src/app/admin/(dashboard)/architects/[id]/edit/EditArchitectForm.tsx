@@ -5,8 +5,17 @@ import { UploadCloud, ArrowLeft, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { updateArchitect } from "@/app/actions/architectActions";
 import ImageCropperModal from "@/components/ui/ImageCropperModal";
+import type { VerificationDocumentType } from "@/lib/verificationDocuments";
 
 type ArchitectChild = string | { name?: string; birthdate?: string };
+
+type StoredVerificationDoc = {
+  fileId: string;
+  filename: string;
+  mimeType: string;
+  size: number;
+  uploadedAt: string;
+};
 
 type ArchitectFormData = {
   _id: string;
@@ -26,10 +35,7 @@ type ArchitectFormData = {
   studio?: string;
   university?: string;
   graduationYear?: string;
-  aadhar?: string;
-  panCard?: string;
-  coaRegistration?: string;
-  academicDegree?: string;
+  verificationDocuments?: Partial<Record<VerificationDocumentType, StoredVerificationDoc>>;
   latestProjectName?: string;
   image?: string | null;
   latestProjectImage?: string | null;
@@ -44,8 +50,9 @@ export default function EditArchitectForm({ architect }: { architect: ArchitectF
   const [projectPreview, setProjectPreview] = useState<string | null>(architect.latestProjectImage || null);
   const [numChildren, setNumChildren] = useState<number>(architect.children?.length || 0);
   const [maritalStatus, setMaritalStatus] = useState<string>(architect.maritalStatus || "Single");
+  const [docs] = useState(architect.verificationDocuments || {});
 
-  // Document file names
+  // Document file names (pending local selection before save)
   const [aadharFileName, setAadharFileName] = useState<string | null>(null);
   const [panCardFileName, setPanCardFileName] = useState<string | null>(null);
   const [academicDegreeFileName, setAcademicDegreeFileName] = useState<string | null>(null);
@@ -91,25 +98,55 @@ export default function EditArchitectForm({ architect }: { architect: ArchitectF
     try {
       await updateArchitect(architect._id, formData);
     } catch (error) {
-      // Redirects internally throw errors that we should ignore
       if ((error as Error).message === "NEXT_REDIRECT") throw error;
       
       console.error(error);
       setLoading(false);
-      setErrorMsg("Failed to update member. Please try again.");
+      const msg = (error as Error).message || "";
+      setErrorMsg(
+        msg.includes("COA") || msg.includes("upload") || msg.includes("File") || msg.includes("Body exceeded")
+          ? msg
+          : "Failed to update member. If you attached several PDFs, try smaller files or upload one document at a time."
+      );
     }
   };
 
   const hasTag = (tag: string) => architect.tags?.includes(tag);
 
-  const getDownloadUrl = (url: string) => {
-    if (!url) return '';
-    return `/api/download?url=${encodeURIComponent(url)}`;
-  };
+  const getPreviewUrl = (fileId: string) =>
+    `/document-preview?architectId=${encodeURIComponent(architect._id)}&fileId=${encodeURIComponent(fileId)}`;
 
-  const getPreviewUrl = (url: string) => {
-    if (!url) return '';
-    return `/document-preview?url=${encodeURIComponent(url)}`;
+  const getDownloadUrl = (fileId: string) =>
+    `/api/admin/architects/${architect._id}/documents/${fileId}/download`;
+
+  const renderDocStatus = (type: VerificationDocumentType, pendingName: string | null) => {
+    const stored = docs[type];
+    if (stored?.fileId) {
+      return (
+        <div className="flex flex-wrap items-center gap-2 mt-2 text-[10px] font-bold">
+          <span className="text-green-600">✓ Document Uploaded</span>
+          <span className="text-gray-300">|</span>
+          <a href={getPreviewUrl(stored.fileId)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
+          <span className="text-gray-300">|</span>
+          <a href={getDownloadUrl(stored.fileId)} className="text-blue-600 hover:underline uppercase">Download</a>
+          {pendingName && (
+            <span className="text-[#B78B5A] font-medium normal-case tracking-normal">New file selected — save to replace</span>
+          )}
+        </div>
+      );
+    }
+    if (pendingName) {
+      return (
+        <p className="text-[10px] text-[#B78B5A] mt-2 font-medium">
+          Selected: {pendingName} — click Save Changes to upload
+        </p>
+      );
+    }
+    return (
+      <p className="text-[10px] text-amber-700 mt-2 font-medium">
+        No document on file — upload a PDF/image and save.
+      </p>
+    );
   };
 
   return (
@@ -205,8 +242,8 @@ export default function EditArchitectForm({ architect }: { architect: ArchitectF
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA No.</label>
-                <input type="text" name="coaNumber" defaultValue={architect.coaNumber} placeholder="e.g. CA/2021/12345" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA No. *</label>
+                <input type="text" name="coaNumber" required defaultValue={architect.coaNumber} placeholder="e.g. CA/2021/12345" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
               </div>
             </div>
           </div>
@@ -351,15 +388,7 @@ export default function EditArchitectForm({ architect }: { architect: ArchitectF
                     onChange={(e) => setAadharFileName(e.target.files?.[0]?.name || null)}
                   />
                 </div>
-                {architect.aadhar && architect.aadhar.startsWith('http') && (
-                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
-                    <span className="text-green-600">✓ Document Uploaded</span>
-                    <span className="text-gray-300">|</span>
-                    <a href={getPreviewUrl(architect.aadhar)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
-                    <span className="text-gray-300">|</span>
-                    <a href={getDownloadUrl(architect.aadhar)} className="text-blue-600 hover:underline uppercase">Download</a>
-                  </div>
-                )}
+                {renderDocStatus("aadhar", aadharFileName)}
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">PAN Card Document</label>
@@ -374,15 +403,7 @@ export default function EditArchitectForm({ architect }: { architect: ArchitectF
                     onChange={(e) => setPanCardFileName(e.target.files?.[0]?.name || null)}
                   />
                 </div>
-                {architect.panCard && architect.panCard.startsWith('http') && (
-                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
-                    <span className="text-green-600">✓ Document Uploaded</span>
-                    <span className="text-gray-300">|</span>
-                    <a href={getPreviewUrl(architect.panCard)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
-                    <span className="text-gray-300">|</span>
-                    <a href={getDownloadUrl(architect.panCard)} className="text-blue-600 hover:underline uppercase">Download</a>
-                  </div>
-                )}
+                {renderDocStatus("panCard", panCardFileName)}
               </div>
               <div>
                 <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA Registration Document</label>
@@ -397,15 +418,7 @@ export default function EditArchitectForm({ architect }: { architect: ArchitectF
                     onChange={(e) => setCoaFileName(e.target.files?.[0]?.name || null)}
                   />
                 </div>
-                {architect.coaRegistration && architect.coaRegistration.startsWith('http') && (
-                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
-                    <span className="text-green-600">✓ Document Uploaded</span>
-                    <span className="text-gray-300">|</span>
-                    <a href={getPreviewUrl(architect.coaRegistration)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
-                    <span className="text-gray-300">|</span>
-                    <a href={getDownloadUrl(architect.coaRegistration)} className="text-blue-600 hover:underline uppercase">Download</a>
-                  </div>
-                )}
+                {renderDocStatus("coaRegistration", coaFileName)}
               </div>
               
               <div>
@@ -421,15 +434,7 @@ export default function EditArchitectForm({ architect }: { architect: ArchitectF
                     onChange={(e) => setAcademicDegreeFileName(e.target.files?.[0]?.name || null)}
                   />
                 </div>
-                {architect.academicDegree && architect.academicDegree.startsWith('http') && (
-                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
-                    <span className="text-green-600">✓ Document Uploaded</span>
-                    <span className="text-gray-300">|</span>
-                    <a href={getPreviewUrl(architect.academicDegree)} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline uppercase">Preview</a>
-                    <span className="text-gray-300">|</span>
-                    <a href={getDownloadUrl(architect.academicDegree)} className="text-blue-600 hover:underline uppercase">Download</a>
-                  </div>
-                )}
+                {renderDocStatus("academicDegree", academicDegreeFileName)}
               </div>
 
             </div>

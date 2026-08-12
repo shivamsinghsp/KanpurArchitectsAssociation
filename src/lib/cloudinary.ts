@@ -6,33 +6,54 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-export async function uploadImageToCloudinary(fileBuffer: Buffer, folder: string = "kanpur-architects", fileName?: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    let public_id = `doc_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-    let format = undefined;
-    let resource_type: "image" | "raw" | "auto" = "image";
+function detectFormat(fileName?: string, fileBuffer?: Buffer): string | undefined {
+  if (fileName) {
+    const ext = fileName.split('.').pop()?.toLowerCase();
+    if (ext) return ext;
+  }
+  // %PDF
+  if (
+    fileBuffer &&
+    fileBuffer.length >= 4 &&
+    fileBuffer[0] === 0x25 &&
+    fileBuffer[1] === 0x50 &&
+    fileBuffer[2] === 0x44 &&
+    fileBuffer[3] === 0x46
+  ) {
+    return 'pdf';
+  }
+  return undefined;
+}
 
-    if (fileName) {
-      format = fileName.split('.').pop()?.toLowerCase();
-      // PDFs must be uploaded as "raw" so Cloudinary serves them correctly
-      // for inline browser viewing instead of mangling them through the image pipeline
-      if (format === 'pdf') {
-        resource_type = "raw";
-      }
+export async function uploadImageToCloudinary(
+  fileBuffer: Buffer,
+  folder: string = "kanpur-architects",
+  fileName?: string
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const public_id = `img_${Date.now()}_${Math.random().toString(36).substring(7)}`;
+    const format = detectFormat(fileName, fileBuffer);
+
+    // Verification PDFs must NOT use Cloudinary — they go to MongoDB GridFS.
+    // This helper is for website images only.
+    if (format === "pdf") {
+      return reject(new Error("PDF uploads are not allowed through Cloudinary. Use verification document storage."));
     }
 
-    const options: any = { 
-      folder, 
-      resource_type,
+    const options: Record<string, unknown> = {
+      folder,
+      resource_type: "image",
       public_id,
-      ...(format && { format })
+      ...(format ? { format } : {}),
+      type: "upload",
     };
 
     const uploadStream = cloudinary.uploader.upload_stream(
       options,
       (error, result) => {
         if (error) return reject(error);
-        if (result) return resolve(result.secure_url);
+        if (result?.secure_url) return resolve(result.secure_url);
+        return reject(new Error("Cloudinary upload returned no URL"));
       }
     );
     uploadStream.end(fileBuffer);
@@ -47,8 +68,9 @@ export async function deleteImageFromCloudinary(imageUrl: string): Promise<boole
     const folderPath = parts.slice(parts.indexOf('upload') + 2, parts.length - 1).join('/');
     const filename = filenameWithExt.split('.')[0];
     const publicId = folderPath ? `${folderPath}/${filename}` : filename;
+    const resource_type = imageUrl.includes('/raw/upload/') ? 'raw' : 'image';
 
-    await cloudinary.uploader.destroy(publicId);
+    await cloudinary.uploader.destroy(publicId, { resource_type });
     return true;
   } catch (error) {
     console.error("Cloudinary deletion error:", error);

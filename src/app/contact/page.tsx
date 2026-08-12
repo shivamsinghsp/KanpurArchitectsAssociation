@@ -64,26 +64,32 @@ export default function ContactPage() {
     loadSettings();
   }, []);
 
+  const address = settings.siteAddress?.trim();
+  const phone = settings.sitePhone?.trim();
+  const email = settings.siteEmail?.trim();
+
   const contactInfo = [
     {
       icon: MapPin,
       title: "Our Studio",
-      details: settings.siteAddress || "Loading...",
-      link: "https://maps.google.com",
+      details: address || "Loading...",
+      link: address
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+        : "https://www.google.com/maps",
     },
     {
       icon: Phone,
       title: "Call Us",
-      details: settings.sitePhone || "Loading...",
+      details: phone || "Loading...",
       subText: settings.workingHours || "Loading...",
-      link: `tel:${settings.sitePhone?.replace(/[^0-9+]/g, '')}`,
+      link: phone ? `tel:${phone.replace(/[^0-9+]/g, "")}` : "#",
     },
     {
       icon: Mail,
       title: "Email Support",
-      details: settings.siteEmail || "Loading...",
+      details: email || "Loading...",
       subText: "We typically reply within 24 hours",
-      link: `mailto:${settings.siteEmail}`,
+      link: email ? `mailto:${email}` : "#",
     },
   ];
 
@@ -153,14 +159,12 @@ export default function ContactPage() {
             </h3>
 
             <div className="space-y-4">
-              {contactInfo.map((info, idx) => (
-                <a
-                  href={info.link}
-                  key={idx}
-                  target={info.link.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-4 p-5 rounded-[20px] bg-white border border-graphite/10 hover:border-graphite/30 hover:shadow-lg transition-all duration-300 group block shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40"
-                >
+              {contactInfo.map((info, idx) => {
+                const hasLink = Boolean(info.link && info.link !== "#");
+                const sharedClassName =
+                  "flex items-start gap-4 p-5 rounded-[20px] bg-white border border-graphite/10 hover:border-graphite/30 hover:shadow-lg transition-all duration-300 group block shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40";
+                const content = (
+                  <>
                   <div className="w-[44px] h-[44px] rounded-xl bg-beige border border-graphite/5 flex items-center justify-center text-graphite group-hover:bg-graphite group-hover:text-white transition-all duration-300 shrink-0">
                     <info.icon size={18} />
                   </div>
@@ -174,8 +178,29 @@ export default function ContactPage() {
                       </p>
                     )}
                   </div>
+                  </>
+                );
+
+                if (!hasLink) {
+                  return (
+                    <div key={idx} className={sharedClassName}>
+                      {content}
+                    </div>
+                  );
+                }
+
+                return (
+                <a
+                  href={info.link}
+                  key={idx}
+                  target={info.link.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className={sharedClassName}
+                >
+                  {content}
                 </a>
-              ))}
+                );
+              })}
             </div>
 
             {/* Quick architectural note badge */}

@@ -51,6 +51,7 @@ export function HeroSection() {
             fill
             sizes="(max-width: 768px) 180px, (max-width: 1024px) 260px, 300px"
             className="object-contain"
+            priority
           />
         </motion.div>
 

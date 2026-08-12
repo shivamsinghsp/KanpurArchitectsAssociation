@@ -7,6 +7,14 @@ import { verifyAuth, hashPassword } from '@/lib/auth';
 import { uploadImageToCloudinary } from '@/lib/cloudinary';
 import Architect from '@/models/Architect';
 import { sendArchitectWelcomeEmail } from '@/lib/email';
+import { requireCoaNumber } from '@/lib/coa';
+import {
+  applyApplicationVerificationUploadsFromFormData,
+  deleteApplicationVerificationFiles,
+  serializeApplicationVerificationDocuments,
+} from '@/lib/services/applicationVerificationDocs';
+import { VERIFICATION_DOCUMENT_TYPES } from '@/lib/verificationDocuments';
+import { Types } from 'mongoose';
 
 function getInitials(name: string) {
   return name
@@ -46,15 +54,8 @@ export async function submitApplication(formData: FormData) {
     const firmName = formData.get("studio") as string || formData.get("organizationName") as string || formData.get("firmName") as string;
     const officeLocation = formData.get("officeLocation") as string;
     const residentialAddress = formData.get("residentialAddress") as string;
-    const experience = parseInt(formData.get("experience") as string) || 0;
-    const projects = parseInt(formData.get("projects") as string) || 0;
-    const tagsRaw = formData.getAll("tags") as string[];
-    const tags = tagsRaw
-      .flatMap(t => t.split(","))
-      .map(t => t.trim())
-      .filter(t => t !== "");
     const latestProjectName = formData.get("latestProjectName") as string;
-    const coaNumber = formData.get("coaNumber") as string;
+    const coaNumber = requireCoaNumber(formData.get("coaNumber"));
 
     const pincode = formData.get("pincode") as string;
     const university = formData.get("university") as string;
@@ -72,36 +73,12 @@ export async function submitApplication(formData: FormData) {
       .map((n, i) => ({ name: n.trim(), birthdate: childrenBirthdates[i]?.trim() || "" }))
       .filter(c => c.name !== "");
 
-    // Handle Identity Documents Upload
-    const aadharFile = formData.get("aadhar") as File;
-    let aadharUrl = "";
-    if (aadharFile && aadharFile.size > 0) {
-      const arrayBuffer = await aadharFile.arrayBuffer();
-      aadharUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", aadharFile.name);
+    const coaRegistrationFile = formData.get("coaRegistration");
+    if (!(coaRegistrationFile instanceof File) || coaRegistrationFile.size <= 0) {
+      return { success: false, error: "COA Registration document is required." };
     }
 
-    const panCardFile = formData.get("panCard") as File;
-    let panCardUrl = "";
-    if (panCardFile && panCardFile.size > 0) {
-      const arrayBuffer = await panCardFile.arrayBuffer();
-      panCardUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", panCardFile.name);
-    }
-
-    const coaRegistrationFile = formData.get("coaRegistration") as File;
-    let coaRegistrationUrl = "";
-    if (coaRegistrationFile && coaRegistrationFile.size > 0) {
-      const arrayBuffer = await coaRegistrationFile.arrayBuffer();
-      coaRegistrationUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", coaRegistrationFile.name);
-    }
-
-    const academicDegreeFile = formData.get("academicDegree") as File;
-    let academicDegreeUrl = "";
-    if (academicDegreeFile && academicDegreeFile.size > 0) {
-      const arrayBuffer = await academicDegreeFile.arrayBuffer();
-      academicDegreeUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", academicDegreeFile.name);
-    }
-
-    // Handle Profile Image Upload
+    // Profile + project images stay on Cloudinary
     const imageFile = formData.get("image") as File;
     let imageUrl = "";
 
@@ -111,7 +88,6 @@ export async function submitApplication(formData: FormData) {
       imageUrl = await uploadImageToCloudinary(buffer, "applications");
     }
 
-    // Handle Latest Project Image Upload
     const latestProjectImageFile = formData.get("latestProjectImage") as File;
     let latestProjectImageUrl = "";
 
@@ -121,18 +97,15 @@ export async function submitApplication(formData: FormData) {
       latestProjectImageUrl = await uploadImageToCloudinary(buffer, "projects");
     }
 
-    const applicationData = {
+    const application = await Application.create({
       name,
       email,
       phone,
-      coaRegistration: coaRegistrationUrl,
+      coaRegistration: "",
       coaNumber,
       firmName,
       officeLocation,
       residentialAddress,
-      experience,
-      projects,
-      tags,
       latestProjectName,
       latestProjectImage: latestProjectImageUrl,
       image: imageUrl,
@@ -145,19 +118,34 @@ export async function submitApplication(formData: FormData) {
       maritalStatus,
       spouseBirthdate,
       children,
-      aadhar: aadharUrl,
-      panCard: panCardUrl,
-      academicDegree: academicDegreeUrl,
+      aadhar: "",
+      panCard: "",
+      academicDegree: "",
       marriageAnniversary,
-    };
+    });
 
-    await Application.create(applicationData);
+    try {
+      await applyApplicationVerificationUploadsFromFormData(application, formData);
+    } catch (err) {
+      console.error("[verification-docs] application upload failed", err);
+      await deleteApplicationVerificationFiles(application.verificationDocuments);
+      await Application.findByIdAndDelete(application._id);
+      const message = err instanceof Error ? err.message : "Failed to upload verification documents.";
+      return { success: false, error: message };
+    }
+
+    if (!application.verificationDocuments?.coaRegistration?.fileId) {
+      await deleteApplicationVerificationFiles(application.verificationDocuments);
+      await Application.findByIdAndDelete(application._id);
+      return { success: false, error: "COA Registration document is required." };
+    }
+
     revalidatePath('/admin');
     revalidatePath('/admin/applications');
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error submitting application:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: error instanceof Error ? error.message : "Submission failed" };
   }
 }
 
@@ -166,10 +154,15 @@ export async function getApplications() {
     await verifyAuth();
     await connectToDatabase();
     const rawApps = await Application.find({}).lean().sort({ createdAt: -1 });
-    const mapped = rawApps.map((doc: any) => ({
-      ...doc,
-      id: doc._id.toString()
-    }));
+    const mapped = rawApps.map((doc) => {
+      const id = String(doc._id);
+      return {
+        ...doc,
+        id,
+        _id: id,
+        verificationDocuments: serializeApplicationVerificationDocuments(doc.verificationDocuments),
+      };
+    });
     return JSON.parse(JSON.stringify(mapped));
   } catch (error) {
     console.error("Error fetching applications:", error);
@@ -197,14 +190,32 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
       throw new Error("Application not found");
     }
 
-    // If it's already approved, maybe we shouldn't create it again, but we just update status
-    // To prevent duplicate architects if admin clicks multiple times (though UI might hide it)
     if (status === 'approved' && app.status !== 'approved') {
-      // Generate a simple secure 8-character password
       const plainPassword = Math.random().toString(36).slice(-8);
       const hashedPassword = await hashPassword(plainPassword);
 
       const slug = app.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now();
+
+      const verificationDocuments: Record<string, {
+        fileId: Types.ObjectId;
+        filename: string;
+        mimeType: string;
+        size: number;
+        uploadedAt: Date;
+      }> = {};
+
+      for (const type of VERIFICATION_DOCUMENT_TYPES) {
+        const doc = app.verificationDocuments?.[type];
+        if (doc?.fileId) {
+          verificationDocuments[type] = {
+            fileId: doc.fileId,
+            filename: doc.filename,
+            mimeType: doc.mimeType,
+            size: doc.size,
+            uploadedAt: doc.uploadedAt,
+          };
+        }
+      }
 
       await Architect.create({
         name: app.name,
@@ -213,7 +224,7 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
         email: app.email,
         password: hashedPassword,
         phone: app.phone,
-        coaRegistration: app.coaRegistration,
+        coaRegistration: "",
         coaNumber: app.coaNumber,
         officeLocation: app.officeLocation,
         residentialAddress: app.residentialAddress,
@@ -230,17 +241,16 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
         maritalStatus: app.maritalStatus,
         spouseBirthdate: app.spouseBirthdate,
         children: app.children || [],
-
-        aadhar: app.aadhar,
-        panCard: app.panCard,
-        academicDegree: app.academicDegree,
+        aadhar: "",
+        panCard: "",
+        academicDegree: "",
+        verificationDocuments,
         marriageAnniversary: app.marriageAnniversary,
         initials: getInitials(app.name),
         avatarColor: getRandomColor(),
         coverGradient: getRandomGradient(),
       });
 
-      // Send the email if they provided an email address
       if (app.email) {
         await sendArchitectWelcomeEmail(app.email, app.name, plainPassword);
       }
@@ -255,9 +265,9 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
     revalidatePath('/membership');
     revalidatePath('/members');
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error updating application status:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: error instanceof Error ? error.message : "Update failed" };
   }
 }
 
@@ -265,12 +275,16 @@ export async function deleteApplication(id: string) {
   try {
     await verifyAuth();
     await connectToDatabase();
-    await Application.findByIdAndDelete(id);
+    const app = await Application.findById(id);
+    if (app) {
+      await deleteApplicationVerificationFiles(app.verificationDocuments);
+      await app.deleteOne();
+    }
     revalidatePath('/admin');
     revalidatePath('/admin/applications');
     return { success: true };
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error deleting application:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: error instanceof Error ? error.message : "Delete failed" };
   }
 }

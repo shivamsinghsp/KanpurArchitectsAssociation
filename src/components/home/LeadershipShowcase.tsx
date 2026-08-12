@@ -4,27 +4,15 @@ import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import type { LeadershipProfileView } from "@/app/actions/leadershipActions";
 
-const leaders = [
-  {
-    name: "Ar. Anil Kumar Verma",
-    designation: "President",
-    image: "/Anil Kumar Verma.jpg.jpeg",
-    quote:
-      "Architecture and Town Planning has always been practiced by human beings in all parts of the world since ancient times. Monuments like Taj Mahal",
-    href: "/president",
-  },
-  {
-    name: "Ar. Dhirendra K. Mishra",
-    designation: "General Secretary",
-    image: "/Dhirendra Kumar Mishra.jpeg",
-    quote:
-      "Architects play a vital role in shaping up the society through their endeavour in practising architecture, interior and landscape. They are in endless quest",
-    href: "/general-secretary",
-  },
-];
+type Props = {
+  leaders?: LeadershipProfileView[];
+};
 
-export function LeadershipShowcase() {
+export function LeadershipShowcase({ leaders = [] }: Props) {
+  const items = Array.isArray(leaders) ? leaders : [];
+
   return (
     <section id="leadership" className="bg-ivory section-padding-sm w-full">
       <div className="section-container">
@@ -46,9 +34,9 @@ export function LeadershipShowcase() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {leaders.map((leader, index) => (
+          {items.map((leader, index) => (
             <motion.div
-              key={leader.name}
+              key={leader.roleKey}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
@@ -83,7 +71,7 @@ export function LeadershipShowcase() {
 
                   <blockquote className="relative flex-grow text-graphite text-[15px] md:text-base leading-relaxed font-light pl-6 border-l-2 border-bronze/40">
                     <span className="text-bronze/20 font-display text-[40px] absolute -top-3 -left-2 leading-none" aria-hidden="true">&ldquo;</span>
-                    {leader.quote}......{" "}
+                    {leader.shortQuote}......{" "}
                     <span className="text-bronze-accessible font-medium group-hover:text-charcoal transition-colors duration-300">See more</span>
                   </blockquote>
                 </div>

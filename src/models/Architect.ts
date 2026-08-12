@@ -1,4 +1,16 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document, Types } from 'mongoose';
+import type { VerificationDocumentType } from '@/lib/verificationDocuments';
+
+export interface IVerificationDocument {
+  fileId: Types.ObjectId;
+  filename: string;
+  mimeType: string;
+  size: number;
+  uploadedAt: Date;
+  uploadedBy?: Types.ObjectId;
+}
+
+export type IVerificationDocuments = Partial<Record<VerificationDocumentType, IVerificationDocument>>;
 
 export interface IArchitect extends Document {
   name: string;
@@ -6,6 +18,7 @@ export interface IArchitect extends Document {
   email?: string;
   password?: string;
   phone?: string;
+  /** @deprecated Prefer coaNumber + verificationDocuments.coaRegistration */
   coaRegistration?: string;
   coaNumber?: string;
   studio: string;
@@ -15,7 +28,7 @@ export interface IArchitect extends Document {
   avatarColor: string;
   coverGradient: string;
   image?: string; // Cloudinary URL
-  role: string; // 'President', 'General Secretary', 'Member'
+  role: string;
   latestProjectName?: string;
   latestProjectImage?: string; // Cloudinary URL
   experience?: number;
@@ -31,9 +44,13 @@ export interface IArchitect extends Document {
   spouseBirthdate?: string;
   children?: { name: string; birthdate?: string }[];
 
+  /** @deprecated Prefer verificationDocuments.aadhar */
   aadhar?: string;
+  /** @deprecated Prefer verificationDocuments.panCard */
   panCard?: string;
+  /** @deprecated Prefer verificationDocuments.academicDegree */
   academicDegree?: string;
+  verificationDocuments?: IVerificationDocuments;
   marriageAnniversary?: string;
   resetPasswordToken?: string;
   resetPasswordExpires?: Date;
@@ -41,6 +58,18 @@ export interface IArchitect extends Document {
   updatedAt: Date;
   id?: string;
 }
+
+const VerificationDocumentSchema = new Schema(
+  {
+    fileId: { type: Schema.Types.ObjectId, required: true },
+    filename: { type: String, required: true },
+    mimeType: { type: String, required: true },
+    size: { type: Number, required: true },
+    uploadedAt: { type: Date, required: true, default: Date.now },
+    uploadedBy: { type: Schema.Types.ObjectId },
+  },
+  { _id: false }
+);
 
 const ArchitectSchema: Schema = new Schema(
   {
@@ -50,7 +79,7 @@ const ArchitectSchema: Schema = new Schema(
     password: { type: String },
     phone: { type: String },
     coaRegistration: { type: String },
-    coaNumber: { type: String },
+    coaNumber: { type: String, trim: true },
     studio: { type: String, required: true },
     officeLocation: { type: String },
     residentialAddress: { type: String },
@@ -77,6 +106,12 @@ const ArchitectSchema: Schema = new Schema(
     aadhar: { type: String },
     panCard: { type: String },
     academicDegree: { type: String },
+    verificationDocuments: {
+      aadhar: { type: VerificationDocumentSchema, required: false },
+      panCard: { type: VerificationDocumentSchema, required: false },
+      coaRegistration: { type: VerificationDocumentSchema, required: false },
+      academicDegree: { type: VerificationDocumentSchema, required: false },
+    },
     marriageAnniversary: { type: String },
     resetPasswordToken: { type: String },
     resetPasswordExpires: { type: Date },

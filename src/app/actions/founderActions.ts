@@ -48,9 +48,16 @@ function serializeMember(doc: {
  * One-time-safe migration: map legacy founder docs (order/isActive) into unique slots 1–3.
  * Extra records beyond 3 are removed. Records without slots get the next free slot by order.
  */
+let founderMigrationChecked = false;
+
 async function ensureSlotMigration() {
+  if (founderMigrationChecked) return;
+
   const all = await Founder.find().lean();
-  if (all.length === 0) return;
+  if (all.length === 0) {
+    founderMigrationChecked = true;
+    return;
+  }
 
   const withSlot = all.filter((f) => VALID_SLOTS.includes(f.slot as FounderSlot));
   const withoutSlot = all.filter((f) => !VALID_SLOTS.includes(f.slot as FounderSlot));
@@ -65,6 +72,7 @@ async function ensureSlotMigration() {
         seen.add(f.slot);
       }
     }
+    founderMigrationChecked = true;
     return;
   }
 
@@ -101,6 +109,8 @@ async function ensureSlotMigration() {
       await Founder.findByIdAndDelete(extra._id);
     }
   }
+
+  founderMigrationChecked = true;
 }
 
 export async function getFoundingTeamSlots(): Promise<FoundingTeamSlotView[]> {

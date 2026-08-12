@@ -3,6 +3,7 @@ import Architect from "@/models/Architect";
 import Link from "next/link";
 import { Plus, Edit, Trash2 } from "lucide-react";
 import { DeleteArchitectButton } from "@/components/admin/DeleteArchitectButton";
+import { resolveCoaNumber } from "@/lib/coa";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,8 @@ export default async function ArchitectsAdminPage() {
           <thead>
             <tr className="bg-[#F5F0EB]/50 border-b border-[#867C7D]/10">
               <th className="p-4 pl-6 text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase">Profile</th>
+              <th className="p-4 text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase">COA No.</th>
+              <th className="p-4 text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase">Phone</th>
               <th className="p-4 text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase">Firm</th>
               <th className="p-4 text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase">Role</th>
               <th className="p-4 pr-6 text-[10px] font-bold tracking-[1.5px] text-[#867C7D] uppercase text-right">Actions</th>
@@ -35,8 +38,8 @@ export default async function ArchitectsAdminPage() {
           <tbody>
             {architects.length === 0 ? (
               <tr>
-                <td colSpan={4} className="p-10 text-center text-[#867C7D]">
-                  No members found. Click "Add Member" to create one.
+                <td colSpan={6} className="p-10 text-center text-[#867C7D]">
+                  No members found. Click &quot;Add Member&quot; to create one.
                 </td>
               </tr>
             ) : (
@@ -57,6 +60,8 @@ export default async function ArchitectsAdminPage() {
                       </div>
                     </div>
                   </td>
+                  <td className="p-4 text-sm text-charcoal font-medium">{resolveCoaNumber(arch) || '—'}</td>
+                  <td className="p-4 text-sm text-charcoal font-medium">{arch.phone?.trim() || '—'}</td>
                   <td className="p-4 text-sm text-charcoal font-medium">{arch.studio}</td>
                   <td className="p-4">
                     <span className="bg-[#F5F0EB] text-[#867C7D] text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider border border-[#867C7D]/10">
