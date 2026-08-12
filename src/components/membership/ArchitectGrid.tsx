@@ -92,7 +92,7 @@ export function ArchitectGrid({ architects }: ArchitectGridProps) {
                 </div>
 
                 {/* Action Button */}
-                <Link href={`/architects/${architect.id}`} className="w-full mt-auto block bg-[#F5F3EE] hover:bg-[#EBE8E1] transition-colors duration-200 text-[#B78B5A] text-[10px] font-bold tracking-[1.5px] uppercase py-[12px] rounded-[8px] text-center">
+                <Link href={`/members/${architect.id}`} className="w-full mt-auto block bg-[#F5F3EE] hover:bg-[#EBE8E1] transition-colors duration-200 text-[#B78B5A] text-[10px] font-bold tracking-[1.5px] uppercase py-[12px] rounded-[8px] text-center">
                   View Profile &rarr;
                 </Link>
               </div>

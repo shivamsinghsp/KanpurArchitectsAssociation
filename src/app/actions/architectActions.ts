@@ -7,6 +7,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { verifyAuth, verifyArchitectAuth, hashPassword } from "@/lib/auth";
 import { sendArchitectWelcomeEmail } from "@/lib/email";
+import { requireCoaNumber } from "@/lib/coa";
+import { applyVerificationUploadsFromFormData } from "@/lib/services/architectVerificationDocs";
+import { removeVerificationFile } from "@/lib/services/verificationDocumentStorage";
+import { VERIFICATION_DOCUMENT_TYPES } from "@/lib/verificationDocuments";
 
 function getInitials(name: string) {
   return name
@@ -70,11 +74,11 @@ export async function createArchitect(formData: FormData) {
     .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
     .filter(c => c.birthdate !== "");
 
-  const coaNumber = formData.get("coaNumber") as string;
+  const coaNumber = requireCoaNumber(formData.get("coaNumber"));
 
 
 
-  // Handle Profile Image Upload
+  // Profile + project images stay on Cloudinary
   const imageFile = formData.get("image") as File;
   let imageUrl = "";
 
@@ -84,7 +88,6 @@ export async function createArchitect(formData: FormData) {
     imageUrl = await uploadImageToCloudinary(buffer, "architects");
   }
 
-  // Handle Latest Project Image Upload
   const latestProjectImageFile = formData.get("latestProjectImage") as File;
   let latestProjectImageUrl = "";
 
@@ -94,53 +97,20 @@ export async function createArchitect(formData: FormData) {
     latestProjectImageUrl = await uploadImageToCloudinary(buffer, "projects");
   }
 
-  // Handle Identity Documents Upload
-  const aadharFile = formData.get("aadhar") as File;
-  let aadharUrl = "";
-  if (aadharFile && aadharFile.size > 0) {
-    const arrayBuffer = await aadharFile.arrayBuffer();
-    aadharUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", aadharFile.name);
-  }
-
-  const panCardFile = formData.get("panCard") as File;
-  let panCardUrl = "";
-  if (panCardFile && panCardFile.size > 0) {
-    const arrayBuffer = await panCardFile.arrayBuffer();
-    panCardUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", panCardFile.name);
-  }
-
-  const coaRegistrationFile = formData.get("coaRegistration") as File;
-  let coaRegistrationUrl = "";
-  if (coaRegistrationFile && coaRegistrationFile.size > 0) {
-    const arrayBuffer = await coaRegistrationFile.arrayBuffer();
-    coaRegistrationUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", coaRegistrationFile.name);
-  }
-
-  const academicDegreeFile = formData.get("academicDegree") as File;
-  let academicDegreeUrl = "";
-  if (academicDegreeFile && academicDegreeFile.size > 0) {
-    const arrayBuffer = await academicDegreeFile.arrayBuffer();
-    academicDegreeUrl = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", academicDegreeFile.name);
-  }
-
   // Generate a simple secure 8-character password
   const plainPassword = Math.random().toString(36).slice(-8);
   const hashedPassword = await hashPassword(plainPassword);
 
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now();
 
-  await Architect.create({
+  const architect = await Architect.create({
     name,
     slug,
     studio,
     email,
     password: hashedPassword,
     phone,
-    coaRegistration: coaRegistrationUrl,
     coaNumber,
-    aadhar: aadharUrl,
-    panCard: panCardUrl,
-    academicDegree: academicDegreeUrl,
     officeLocation,
     residentialAddress,
     experience,
@@ -163,8 +133,17 @@ export async function createArchitect(formData: FormData) {
     spouseBirthdate,
     marriageAnniversary,
     children,
-
   });
+
+  // Verification PDFs/images → MongoDB GridFS (never Cloudinary)
+  try {
+    await applyVerificationUploadsFromFormData(architect, formData);
+  } catch (err) {
+    console.error("Verification document upload failed:", err);
+    throw new Error(
+      err instanceof Error ? err.message : "Failed to upload verification document. Please try again."
+    );
+  }
 
   // Send the email if they provided an email address
   if (email) {
@@ -210,45 +189,19 @@ export async function updateArchitect(id: string, formData: FormData) {
     .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
     .filter(c => c.birthdate !== "");
 
-  const coaNumber = formData.get("coaNumber") as string;
+  const coaNumber = requireCoaNumber(formData.get("coaNumber"));
 
 
 
   const latestProjectName = formData.get("latestProjectName") as string;
 
-  // Handle Profile Image Upload
   const imageFile = formData.get("image") as File;
-  let updateData: any = {
+  let updateData: Record<string, unknown> = {
     name, studio, email, phone,
     officeLocation, residentialAddress, latestProjectName, coaNumber,
     pincode, employmentType, organizationName, university, graduationYear,
     dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
   };
-
-  // Handle Identity Documents Upload
-  const aadharFile = formData.get("aadhar") as File;
-  if (aadharFile && aadharFile.size > 0) {
-    const arrayBuffer = await aadharFile.arrayBuffer();
-    updateData.aadhar = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", aadharFile.name);
-  }
-
-  const panCardFile = formData.get("panCard") as File;
-  if (panCardFile && panCardFile.size > 0) {
-    const arrayBuffer = await panCardFile.arrayBuffer();
-    updateData.panCard = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", panCardFile.name);
-  }
-
-  const coaRegistrationFile = formData.get("coaRegistration") as File;
-  if (coaRegistrationFile && coaRegistrationFile.size > 0) {
-    const arrayBuffer = await coaRegistrationFile.arrayBuffer();
-    updateData.coaRegistration = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", coaRegistrationFile.name);
-  }
-
-  const academicDegreeFile = formData.get("academicDegree") as File;
-  if (academicDegreeFile && academicDegreeFile.size > 0) {
-    const arrayBuffer = await academicDegreeFile.arrayBuffer();
-    updateData.academicDegree = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", academicDegreeFile.name);
-  }
 
   if (imageFile && imageFile.size > 0) {
     const arrayBuffer = await imageFile.arrayBuffer();
@@ -256,7 +209,6 @@ export async function updateArchitect(id: string, formData: FormData) {
     updateData.image = await uploadImageToCloudinary(buffer, "architects");
   }
 
-  // Handle Latest Project Image Upload
   const latestProjectImageFile = formData.get("latestProjectImage") as File;
   if (latestProjectImageFile && latestProjectImageFile.size > 0) {
     const arrayBuffer = await latestProjectImageFile.arrayBuffer();
@@ -265,6 +217,18 @@ export async function updateArchitect(id: string, formData: FormData) {
   }
 
   await Architect.findByIdAndUpdate(id, updateData);
+
+  const architect = await Architect.findById(id);
+  if (architect) {
+    try {
+      await applyVerificationUploadsFromFormData(architect, formData);
+    } catch (err) {
+      console.error("Verification document upload failed:", err);
+      throw new Error(
+        err instanceof Error ? err.message : "Failed to upload verification document. Please try again."
+      );
+    }
+  }
 
   revalidatePath("/");
   revalidatePath("/admin");
@@ -282,6 +246,12 @@ export async function deleteArchitect(id: string) {
     }
     if (arch.latestProjectImage) {
       await deleteImageFromCloudinary(arch.latestProjectImage);
+    }
+    for (const type of VERIFICATION_DOCUMENT_TYPES) {
+      const doc = arch.verificationDocuments?.[type];
+      if (doc?.fileId) {
+        await removeVerificationFile(String(doc.fileId));
+      }
     }
   }
   await Architect.findByIdAndDelete(id);
@@ -323,43 +293,18 @@ export async function updateArchitectProfile(formData: FormData) {
     .map((b, i) => ({ name: `Child ${i + 1}`, birthdate: b.trim() }))
     .filter(c => c.birthdate !== "");
 
-  const coaNumber = formData.get("coaNumber") as string;
+  const coaNumber = requireCoaNumber(formData.get("coaNumber"));
 
   const latestProjectName = formData.get("latestProjectName") as string;
 
-  let updateData: any = {
+  let updateData: Record<string, unknown> = {
     name, studio, phone,
     officeLocation, residentialAddress, latestProjectName, coaNumber,
     pincode, employmentType, organizationName, university, graduationYear,
     dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
   };
 
-  // Handle Secure Identity Documents Uploads
-  const coaRegistrationFile = formData.get("coaRegistration") as File;
-  if (coaRegistrationFile && coaRegistrationFile.size > 0) {
-    const arrayBuffer = await coaRegistrationFile.arrayBuffer();
-    updateData.coaRegistration = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", coaRegistrationFile.name);
-  }
-
-  const aadharFile = formData.get("aadhar") as File;
-  if (aadharFile && aadharFile.size > 0) {
-    const arrayBuffer = await aadharFile.arrayBuffer();
-    updateData.aadhar = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", aadharFile.name);
-  }
-
-  const panCardFile = formData.get("panCard") as File;
-  if (panCardFile && panCardFile.size > 0) {
-    const arrayBuffer = await panCardFile.arrayBuffer();
-    updateData.panCard = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", panCardFile.name);
-  }
-
-  const academicDegreeFile = formData.get("academicDegree") as File;
-  if (academicDegreeFile && academicDegreeFile.size > 0) {
-    const arrayBuffer = await academicDegreeFile.arrayBuffer();
-    updateData.academicDegree = await uploadImageToCloudinary(Buffer.from(arrayBuffer), "documents", academicDegreeFile.name);
-  }
-
-  // Handle Profile Image Upload
+  // Profile + project images stay on Cloudinary
   const imageFile = formData.get("image") as File;
   if (imageFile && imageFile.size > 0) {
     const arrayBuffer = await imageFile.arrayBuffer();
@@ -367,7 +312,6 @@ export async function updateArchitectProfile(formData: FormData) {
     updateData.image = await uploadImageToCloudinary(buffer, "architects");
   }
 
-  // Handle Latest Project Image Upload
   const latestProjectImageFile = formData.get("latestProjectImage") as File;
   if (latestProjectImageFile && latestProjectImageFile.size > 0) {
     const arrayBuffer = await latestProjectImageFile.arrayBuffer();
@@ -376,6 +320,12 @@ export async function updateArchitectProfile(formData: FormData) {
   }
 
   await Architect.findByIdAndUpdate(id, updateData);
+
+  // Members may also upload verification docs → GridFS
+  const architect = await Architect.findById(id);
+  if (architect) {
+    await applyVerificationUploadsFromFormData(architect, formData);
+  }
 
   revalidatePath("/");
   revalidatePath("/membership");

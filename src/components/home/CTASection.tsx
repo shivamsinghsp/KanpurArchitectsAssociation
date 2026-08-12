@@ -22,7 +22,7 @@ export function CTASection() {
 
           <div className="relative z-10 shrink-0 md:ml-8">
             <Link
-              href="/membership/register"
+              href="/membership#registration-form"
               className="bg-white hover:bg-beige transition-all duration-300 hover:scale-[1.02] rounded-full px-10 py-4 text-charcoal text-xs font-bold tracking-[0.2em] uppercase shadow-lg inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bronze"
             >
               Register Now &rarr;

@@ -7,6 +7,14 @@ import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 
 type ApplicationChild = string | { name?: string; birthdate?: string };
 
+type StoredVerificationDoc = {
+  fileId: string;
+  filename: string;
+  mimeType: string;
+  size: number;
+  uploadedAt: string;
+};
+
 type ApplicationRecord = {
   id: string;
   name: string;
@@ -32,6 +40,7 @@ type ApplicationRecord = {
   aadhar?: string;
   panCard?: string;
   academicDegree?: string;
+  verificationDocuments?: Partial<Record<"aadhar" | "panCard" | "coaRegistration" | "academicDegree", StoredVerificationDoc>>;
   latestProjectImage?: string;
   latestProjectName?: string;
   createdAt?: string;
@@ -47,11 +56,6 @@ export default function ApplicationsPage() {
     type: "approve" | "reject" | "delete";
   } | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
-
-  const getDownloadUrl = (url: string) => {
-    if (!url) return '';
-    return `/api/download?url=${encodeURIComponent(url)}`;
-  };
 
   useEffect(() => {
     let cancelled = false;
@@ -176,15 +180,9 @@ export default function ApplicationsPage() {
                       <div className="flex items-center gap-2"><Phone size={16} className="text-[#B78B5A]"/> {app.phone}</div>
                       {app.coaNumber ? (
                         <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA No: <span className="font-bold text-charcoal">{app.coaNumber}</span>
-                          {app.coaRegistration && app.coaRegistration.startsWith('http') && (
+                          {app.verificationDocuments?.coaRegistration?.fileId && (
                             <span className="text-green-700 font-bold ml-1">(Doc Uploaded)</span>
                           )}
-                        </div>
-                      ) : app.coaRegistration && app.coaRegistration.startsWith('http') ? (
-                        <div className="flex items-center gap-2">
-                          <Hash size={16} className="text-[#B78B5A]"/> 
-                          COA: 
-                          <span className="text-green-700 font-bold ml-1">Uploaded</span>
                         </div>
                       ) : (
                         <div className="flex items-center gap-2"><Hash size={16} className="text-[#B78B5A]"/> COA: N/A</div>
@@ -238,50 +236,42 @@ export default function ApplicationsPage() {
                     <div>
                       <strong>COA No:</strong> <span className="font-bold">{app.coaNumber || 'N/A'}</span>
                     </div>
-                    <div>
-                      <strong>COA Doc:</strong> {app.coaRegistration && app.coaRegistration.startsWith('http') ? (
-                        <div className="inline-flex gap-2 ml-1">
-                          <span className="text-green-700 font-bold">Uploaded</span>
-                          <span className="text-gray-300">|</span>
-                          <a href={`/document-preview?url=${encodeURIComponent(app.coaRegistration)}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Preview</a>
-                          <span className="text-gray-300">|</span>
-                          <a href={`/api/download?url=${encodeURIComponent(app.coaRegistration)}`} className="text-blue-600 hover:underline">Download</a>
+                    {([
+                      ["coaRegistration", "COA Doc"],
+                      ["aadhar", "Aadhar"],
+                      ["panCard", "PAN"],
+                      ["academicDegree", "Degree"],
+                    ] as const).map(([key, label]) => {
+                      const doc = app.verificationDocuments?.[key];
+                      return (
+                        <div key={key}>
+                          <strong>{label}:</strong>{" "}
+                          {doc?.fileId ? (
+                            <div className="inline-flex gap-2 ml-1">
+                              <span className="text-green-700 font-bold">Uploaded</span>
+                              <span className="text-gray-300">|</span>
+                              <a
+                                href={`/document-preview?applicationId=${encodeURIComponent(app.id)}&fileId=${encodeURIComponent(doc.fileId)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-blue-600 hover:underline"
+                              >
+                                Preview
+                              </a>
+                              <span className="text-gray-300">|</span>
+                              <a
+                                href={`/api/admin/applications/${app.id}/documents/${doc.fileId}/download`}
+                                className="text-blue-600 hover:underline"
+                              >
+                                Download
+                              </a>
+                            </div>
+                          ) : (
+                            "N/A"
+                          )}
                         </div>
-                      ) : 'N/A'}
-                    </div>
-                    <div>
-                      <strong>Aadhar:</strong> {app.aadhar && app.aadhar.startsWith('http') ? (
-                        <div className="inline-flex gap-2 ml-1">
-                          <span className="text-green-700 font-bold">Uploaded</span>
-                          <span className="text-gray-300">|</span>
-                          <a href={`/document-preview?url=${encodeURIComponent(app.aadhar)}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Preview</a>
-                          <span className="text-gray-300">|</span>
-                          <a href={`/api/download?url=${encodeURIComponent(app.aadhar)}`} className="text-blue-600 hover:underline">Download</a>
-                        </div>
-                      ) : (app.aadhar || 'N/A')}
-                    </div>
-                    <div>
-                      <strong>PAN:</strong> {app.panCard && app.panCard.startsWith('http') ? (
-                        <div className="inline-flex gap-2 ml-1">
-                          <span className="text-green-700 font-bold">Uploaded</span>
-                          <span className="text-gray-300">|</span>
-                          <a href={`/document-preview?url=${encodeURIComponent(app.panCard)}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Preview</a>
-                          <span className="text-gray-300">|</span>
-                          <a href={`/api/download?url=${encodeURIComponent(app.panCard)}`} className="text-blue-600 hover:underline">Download</a>
-                        </div>
-                      ) : (app.panCard || 'N/A')}
-                    </div>
-                    <div>
-                      <strong>Degree:</strong> {app.academicDegree && app.academicDegree.startsWith('http') ? (
-                        <div className="inline-flex gap-2 ml-1">
-                          <span className="text-green-700 font-bold">Uploaded</span>
-                          <span className="text-gray-300">|</span>
-                          <a href={`/document-preview?url=${encodeURIComponent(app.academicDegree)}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Preview</a>
-                          <span className="text-gray-300">|</span>
-                          <a href={`/api/download?url=${encodeURIComponent(app.academicDegree)}`} className="text-blue-600 hover:underline">Download</a>
-                        </div>
-                      ) : (app.academicDegree || 'N/A')}
-                    </div>
+                      );
+                    })}
                   </div>
                 </div>
                 

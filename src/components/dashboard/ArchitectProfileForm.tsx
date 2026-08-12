@@ -5,8 +5,17 @@ import { motion } from 'framer-motion';
 import { Send, UploadCloud, Loader2 } from 'lucide-react';
 import { updateArchitectProfile } from '@/app/actions/architectActions';
 import ImageCropperModal from '@/components/ui/ImageCropperModal';
+import type { VerificationDocumentType } from '@/lib/verificationDocuments';
 
 type ArchitectChild = string | { name?: string; birthdate?: string };
+
+type StoredVerificationDoc = {
+  fileId: string;
+  filename: string;
+  mimeType: string;
+  size: number;
+  uploadedAt: string;
+};
 
 type ArchitectFormData = {
   _id?: string;
@@ -30,6 +39,7 @@ type ArchitectFormData = {
   panCard?: string;
   coaRegistration?: string;
   academicDegree?: string;
+  verificationDocuments?: Partial<Record<VerificationDocumentType, StoredVerificationDoc>>;
   latestProjectName?: string;
   image?: string | null;
   latestProjectImage?: string | null;
@@ -50,6 +60,28 @@ export function ArchitectProfileForm({ architect }: { architect: ArchitectFormDa
   const [panCardFileName, setPanCardFileName] = useState<string | null>(null);
   const [academicDegreeFileName, setAcademicDegreeFileName] = useState<string | null>(null);
   const [coaFileName, setCoaFileName] = useState<string | null>(null);
+  const docs = architect.verificationDocuments || {};
+
+  const renderDocUploaded = (type: VerificationDocumentType, pendingName: string | null) => {
+    if (docs[type]?.fileId) {
+      return (
+        <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
+          <span className="text-green-600">✓ Document Uploaded</span>
+          {pendingName && (
+            <span className="text-[#B78B5A] font-medium normal-case tracking-normal">New file selected — save to replace</span>
+          )}
+        </div>
+      );
+    }
+    if (pendingName) {
+      return (
+        <p className="text-[10px] text-[#B78B5A] mt-2 font-medium">
+          Selected: {pendingName} — save profile to upload
+        </p>
+      );
+    }
+    return null;
+  };
   
   // Cropper states
   const [uncroppedImageSrc, setUncroppedImageSrc] = useState<string | null>(null);
@@ -190,6 +222,10 @@ export function ArchitectProfileForm({ architect }: { architect: ArchitectFormDa
                   </div>
                 </div>
               </div>
+              <div>
+                <label className="input-label">COA No. *</label>
+                <input type="text" name="coaNumber" required defaultValue={architect.coaNumber} placeholder="e.g. CA/2021/12345" className="input-field" />
+              </div>
             </div>
           </div>
 
@@ -317,11 +353,7 @@ export function ArchitectProfileForm({ architect }: { architect: ArchitectFormDa
                     onChange={(e) => setAcademicDegreeFileName(e.target.files?.[0]?.name || null)}
                   />
                 </div>
-                {architect.academicDegree && architect.academicDegree.startsWith('http') && (
-                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
-                    <span className="text-green-600">✓ Document Uploaded</span>
-                  </div>
-                )}
+                {renderDocUploaded("academicDegree", academicDegreeFileName)}
               </div>
             </div>
             <div>
@@ -352,11 +384,7 @@ export function ArchitectProfileForm({ architect }: { architect: ArchitectFormDa
                     onChange={(e) => setAadharFileName(e.target.files?.[0]?.name || null)}
                   />
                 </div>
-                {architect.aadhar && architect.aadhar.startsWith('http') && (
-                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
-                    <span className="text-green-600">✓ Document Uploaded</span>
-                  </div>
-                )}
+                {renderDocUploaded("aadhar", aadharFileName)}
               </div>
               
               <div>
@@ -372,11 +400,7 @@ export function ArchitectProfileForm({ architect }: { architect: ArchitectFormDa
                     onChange={(e) => setPanCardFileName(e.target.files?.[0]?.name || null)}
                   />
                 </div>
-                {architect.panCard && architect.panCard.startsWith('http') && (
-                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
-                    <span className="text-green-600">✓ Document Uploaded</span>
-                  </div>
-                )}
+                {renderDocUploaded("panCard", panCardFileName)}
               </div>
 
               <div>
@@ -392,11 +416,7 @@ export function ArchitectProfileForm({ architect }: { architect: ArchitectFormDa
                     onChange={(e) => setCoaFileName(e.target.files?.[0]?.name || null)}
                   />
                 </div>
-                {architect.coaRegistration && architect.coaRegistration.startsWith('http') && (
-                  <div className="flex items-center gap-2 mt-2 text-[10px] font-bold">
-                    <span className="text-green-600">✓ Document Uploaded</span>
-                  </div>
-                )}
+                {renderDocUploaded("coaRegistration", coaFileName)}
               </div>
 
 

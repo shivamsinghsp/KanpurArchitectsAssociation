@@ -6,6 +6,7 @@ import Architect from '@/models/Architect';
 import { AdBanner } from "@/components/home/AdBanner";
 import { getActiveAdsForPage } from "@/app/actions/adActions";
 import { createPageMetadata } from '@/lib/metadata';
+import { resolveCoaNumber } from '@/lib/coa';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = createPageMetadata({
@@ -14,17 +15,31 @@ export const metadata: Metadata = createPageMetadata({
   path: '/members',
 });
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function MembersPage() {
   await connectToDatabase();
-  const ads = await getActiveAdsForPage('members');
 
-  // Fetch all other Members (Architects)
-  const rawArchitects = await Architect.find().collation({ locale: 'en', strength: 2 }).sort({ name: 1 }).lean();
+  const [ads, rawArchitects] = await Promise.all([
+    getActiveAdsForPage("members"),
+    Architect.find()
+      .collation({ locale: "en", strength: 2 })
+      .sort({ name: 1 })
+      .select(
+        "name studio role initials avatarColor image email phone coaNumber coaRegistration officeLocation experience latestProjectName latestProjectImage"
+      )
+      .lean(),
+  ]);
+
   const members = rawArchitects.map((doc) => {
     const { _id, ...rest } = doc as typeof doc & { _id: { toString(): string } };
-    return { ...rest, id: _id.toString() };
+    return {
+      ...rest,
+      id: _id.toString(),
+      displayCoa: resolveCoaNumber(rest) || "Not provided",
+      displayEmail: rest.email?.trim() || "Not provided",
+      displayPhone: rest.phone?.trim() || "Not provided",
+    };
   });
 
   // Group members by first letter
@@ -152,15 +167,21 @@ export default async function MembersPage() {
                             <p className="text-[#867C7D] text-[12px] uppercase tracking-[1.5px] font-semibold mb-4">{member.studio}</p>
 
                             <div className="space-y-2 text-[13px] text-charcoal/80 mt-auto pt-4 border-t border-[#867C7D]/10">
-                              {(member.experience ?? 0) > 0 && (
-                                <div className="flex items-center gap-3">
-                                  <svg className="w-4 h-4 text-[#B78B5A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                                  <span>{member.experience}+ Years Exp.</span>
-                                </div>
-                              )}
+                              <div className="flex items-center gap-3">
+                                <svg className="w-4 h-4 text-[#B78B5A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path></svg>
+                                <span className="truncate">{member.displayCoa}</span>
+                              </div>
+                              <div className="flex items-center gap-3">
+                                <svg className="w-4 h-4 text-[#B78B5A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                <span className="truncate">{member.displayEmail}</span>
+                              </div>
+                              <div className="flex items-center gap-3">
+                                <svg className="w-4 h-4 text-[#B78B5A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                <span className="truncate">{member.displayPhone}</span>
+                              </div>
                               {member.officeLocation && (
                                 <div className="flex items-center gap-3">
-                                  <svg className="w-4 h-4 text-[#B78B5A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                  <svg className="w-4 h-4 text-[#B78B5A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                                   <span className="truncate">{member.officeLocation}</span>
                                 </div>
                               )}

@@ -27,6 +27,7 @@ export default function AddArchitectPage() {
     organizationName: "",
     university: "",
     graduationYear: "",
+    coaNumber: "",
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -64,6 +65,13 @@ export default function AddArchitectPage() {
     setLoading(true);
     setErrorMsg("");
     const formData = new FormData(e.currentTarget);
+
+    const coaNumber = String(formData.get("coaNumber") || "").trim();
+    if (!coaNumber) {
+      setLoading(false);
+      setErrorMsg("COA No. is required.");
+      return;
+    }
     
     if (croppedImageFile) {
       formData.set("image", croppedImageFile);
@@ -75,7 +83,12 @@ export default function AddArchitectPage() {
       if ((error as Error).message === "NEXT_REDIRECT") throw error;
       console.error(error);
       setLoading(false);
-      setErrorMsg("Failed to create member. Please try again.");
+      const msg = (error as Error).message || "";
+      setErrorMsg(
+        msg.includes("COA") || msg.includes("upload") || msg.includes("Body exceeded")
+          ? msg
+          : "Failed to create member. If you attached several PDFs, try uploading fewer/smaller files, then edit to add the rest."
+      );
     }
   };
 
@@ -152,8 +165,8 @@ export default function AddArchitectPage() {
                     <input type="text" name="phone" required placeholder="Mobile Number" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA No.</label>
-                    <input type="text" name="coaNumber" placeholder="e.g. CA/2021/12345" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA No. *</label>
+                    <input type="text" name="coaNumber" required placeholder="e.g. CA/2021/12345" value={formValues.coaNumber} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
                   </div>
                 </div>
               </div>
@@ -421,9 +434,11 @@ export default function AddArchitectPage() {
                     </span>
                     <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">University</span>
                   </div>
-                  <div className="flex flex-col items-center text-center">
-                    <span className="text-charcoal text-[11px] font-bold">Verified</span>
-                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">COA Status</span>
+                  <div className="flex flex-col items-center text-center max-w-[50%]">
+                    <span className="text-charcoal text-[11px] font-bold truncate w-full" title={formValues.coaNumber || "COA No."}>
+                      {formValues.coaNumber || "—"}
+                    </span>
+                    <span className="text-[#A0A0A0] text-[9px] font-semibold uppercase tracking-[1px] mt-1">COA No.</span>
                   </div>
                 </div>
 

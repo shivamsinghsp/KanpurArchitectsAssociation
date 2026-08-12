@@ -18,26 +18,39 @@ function isValidLink(url?: string) {
   return Boolean(url && url !== '#' && url.trim().length > 0);
 }
 
+function shouldHideSiteChrome(pathname: string | null) {
+  return Boolean(
+    pathname?.startsWith('/admin') || pathname?.startsWith('/document-preview')
+  );
+}
+
 export function Footer() {
   const pathname = usePathname();
+  if (shouldHideSiteChrome(pathname)) {
+    return null;
+  }
+  return <FooterContent />;
+}
+
+function FooterContent() {
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     async function loadSettings() {
       try {
         const data = await getSettings();
-        setSettings(data);
+        if (!cancelled) setSettings(data);
       } finally {
-        setLoaded(true);
+        if (!cancelled) setLoaded(true);
       }
     }
     loadSettings();
+    return () => {
+      cancelled = true;
+    };
   }, []);
-
-  if (pathname?.startsWith('/admin')) {
-    return null;
-  }
 
   const activeSocials = socialConfig.filter(({ key }) =>
     isValidLink(settings[key])

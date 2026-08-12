@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
 import { ArrowLeft, Mail, Phone, MapPin, Hash, Calendar, Heart, Users, GraduationCap, Building2, Cake } from 'lucide-react';
 import { connectToDatabase } from '@/lib/db';
 import Architect from '@/models/Architect';
+import { resolveCoaNumber } from '@/lib/coa';
 import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
@@ -44,6 +45,8 @@ export default async function ArchitectProfile({ params }: { params: Promise<{ s
   if (!architect) {
     notFound();
   }
+
+  const displayCoa = resolveCoaNumber(architect);
 
   return (
     <div className="pt-32 pb-24 min-h-screen bg-surface-alt selection:bg-bronze selection:text-white">
@@ -90,27 +93,27 @@ export default async function ArchitectProfile({ params }: { params: Promise<{ s
                     </div>
                   </div>
                 )}
-                {architect.email && (
-                  <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
-                    <Mail className="text-[#B78B5A] shrink-0" size={18} />
-                    <span>{architect.email}</span>
+                <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
+                  <Mail className="text-[#B78B5A] shrink-0" size={18} />
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Email</p>
+                    <p>{architect.email?.trim() || "Not provided"}</p>
                   </div>
-                )}
-                {architect.phone && (
-                  <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
-                    <Phone className="text-[#B78B5A] shrink-0" size={18} />
-                    <span>{architect.phone}</span>
+                </div>
+                <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
+                  <Phone className="text-[#B78B5A] shrink-0" size={18} />
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Phone</p>
+                    <p>{architect.phone?.trim() || "Not provided"}</p>
                   </div>
-                )}
-                {(architect.coaNumber || architect.coaRegistration) && (
-                  <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
-                    <Hash className="text-[#B78B5A] shrink-0" size={18} />
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">COA No.</p>
-                      <p className="font-bold text-charcoal">{architect.coaNumber || architect.coaRegistration}</p>
-                    </div>
+                </div>
+                <div className="flex items-center gap-3 pb-4 border-b border-charcoal/5">
+                  <Hash className="text-[#B78B5A] shrink-0" size={18} />
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">COA No.</p>
+                    <p className="font-bold text-charcoal">{displayCoa || "Not provided"}</p>
                   </div>
-                )}
+                </div>
                 {architect.dateOfBirth && (
                   <div className="flex items-center gap-3">
                     <Calendar className="text-[#B78B5A] shrink-0" size={18} />

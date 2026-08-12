@@ -6,25 +6,54 @@ import Architect from '@/models/Architect';
 import { ArchitectProfileForm } from '@/components/dashboard/ArchitectProfileForm';
 import Link from 'next/link';
 import { LogOut, ArrowLeft } from 'lucide-react';
+import { serializeVerificationDocuments } from '@/lib/services/architectVerificationDocs';
+import { resolveCoaNumber } from '@/lib/coa';
 
 export default async function DashboardPage() {
-  let architect: ComponentProps<typeof ArchitectProfileForm>['architect'] | null = null;
-
+  let payload: Awaited<ReturnType<typeof verifyArchitectAuth>> | null = null;
   try {
-    const payload = await verifyArchitectAuth();
-    await connectToDatabase();
-    const doc = await Architect.findById(payload.id).lean();
-    if (!doc) throw new Error("Not found");
+    payload = await verifyArchitectAuth();
+  } catch {
+    payload = null;
+  }
 
-    architect = {
-      ...doc,
-      _id: doc._id.toString(),
-      createdAt: doc.createdAt?.toISOString(),
-      updatedAt: doc.updatedAt?.toISOString(),
-    } as ComponentProps<typeof ArchitectProfileForm>['architect'];
-  } catch (err) {
+  if (!payload?.id) {
     redirect('/login');
   }
+
+  await connectToDatabase();
+  const doc = await Architect.findById(payload.id).lean();
+  if (!doc) {
+    redirect('/login');
+  }
+
+  const architect: ComponentProps<typeof ArchitectProfileForm>['architect'] = {
+    _id: String(doc._id),
+    name: doc.name,
+    email: doc.email,
+    phone: doc.phone,
+    dateOfBirth: doc.dateOfBirth,
+    coaNumber: resolveCoaNumber({ coaNumber: doc.coaNumber, coaRegistration: doc.coaRegistration }) || "",
+    marriageAnniversary: doc.marriageAnniversary,
+    spouseBirthdate: doc.spouseBirthdate,
+    children: (doc.children || []).map((c) =>
+      typeof c === "string" ? c : { name: c.name || "", birthdate: c.birthdate || "" }
+    ),
+    officeLocation: doc.officeLocation,
+    residentialAddress: doc.residentialAddress,
+    pincode: doc.pincode,
+    employmentType: doc.employmentType,
+    organizationName: doc.organizationName,
+    studio: doc.studio,
+    university: doc.university,
+    graduationYear: doc.graduationYear,
+    verificationDocuments: serializeVerificationDocuments(doc.verificationDocuments),
+    latestProjectName: doc.latestProjectName,
+    image: doc.image?.startsWith("http") ? doc.image : null,
+    latestProjectImage: doc.latestProjectImage?.startsWith("http") ? doc.latestProjectImage : null,
+    maritalStatus: doc.maritalStatus,
+    tags: doc.tags || [],
+  };
 
   return (
     <main className="min-h-screen bg-surface-alt selection:bg-bronze selection:text-white pb-20 pt-32">
