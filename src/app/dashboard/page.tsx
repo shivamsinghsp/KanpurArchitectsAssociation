@@ -40,6 +40,7 @@ export default async function DashboardPage() {
       typeof c === "string" ? c : { name: c.name || "", birthdate: c.birthdate || "" }
     ),
     officeLocation: doc.officeLocation,
+    googleMapsUrl: doc.googleMapsUrl,
     residentialAddress: doc.residentialAddress,
     pincode: doc.pincode,
     employmentType: doc.employmentType,

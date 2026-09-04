@@ -46,6 +46,7 @@ function serializeArchitect(architect: Record<string, unknown>, fallbackId: stri
     spouseBirthdate: (architect.spouseBirthdate as string) || "",
     children,
     officeLocation: (architect.officeLocation as string) || "",
+    googleMapsUrl: (architect.googleMapsUrl as string) || "",
     residentialAddress: (architect.residentialAddress as string) || "",
     pincode: (architect.pincode as string) || "",
     employmentType: (architect.employmentType as string) || "",

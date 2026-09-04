@@ -21,6 +21,7 @@ export interface IApplication extends Document {
   coaNumber: string;
   firmName?: string;
   officeLocation: string;
+  googleMapsUrl?: string;
   residentialAddress?: string;
   image?: string;
   latestProjectName?: string;
@@ -68,6 +69,7 @@ const ApplicationSchema: Schema = new Schema(
     coaNumber: { type: String, required: true, trim: true },
     firmName: { type: String },
     officeLocation: { type: String, required: true },
+    googleMapsUrl: { type: String },
     residentialAddress: { type: String },
     image: { type: String },
     latestProjectName: { type: String },

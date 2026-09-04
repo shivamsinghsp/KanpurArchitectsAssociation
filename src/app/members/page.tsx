@@ -26,7 +26,7 @@ export default async function MembersPage() {
       .collation({ locale: "en", strength: 2 })
       .sort({ name: 1 })
       .select(
-        "name studio role initials avatarColor image email phone coaNumber coaRegistration officeLocation experience latestProjectName latestProjectImage"
+        "name studio role initials avatarColor image email phone coaNumber coaRegistration officeLocation googleMapsUrl experience latestProjectName latestProjectImage"
       )
       .lean(),
   ]);
@@ -138,10 +138,11 @@ export default async function MembersPage() {
 
                     <div className="flex flex-col gap-8">
                       {groupedMembers[letter].map((member) => (
-                        <Link href={`/members/${member.id}`} key={member.id} className="group relative bg-[#F5F0EB] rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 flex flex-col md:flex-row min-h-[240px] cursor-pointer ring-1 ring-black/5">
+                        <div key={member.id} className="group relative bg-[#F5F0EB] rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 flex flex-col md:flex-row min-h-[240px] ring-1 ring-black/5">
 
                           {/* Left Side - Architect Profile */}
-                          <div className="p-6 md:p-8 md:w-[35%] flex flex-col relative z-10 bg-[#F5F0EB]">
+                          <div className="md:w-[35%] flex flex-col relative z-10 bg-[#F5F0EB]">
+                            <Link href={`/members/${member.id}`} className="p-6 md:p-8 flex flex-col grow cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bronze/50 rounded-l-2xl">
                             <div className="flex justify-between items-start mb-4">
                               {member.image ? (
                                 <div className="w-20 h-20 rounded-xl overflow-hidden shadow-md relative">
@@ -186,10 +187,20 @@ export default async function MembersPage() {
                                 </div>
                               )}
                             </div>
+                            </Link>
+
+                            {member.googleMapsUrl && (
+                              <div className="relative px-6 pb-6 md:px-8 md:pb-8 pt-0 flex">
+                                <a href={member.googleMapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${member.name}'s office on Google Maps`} className="relative z-10 inline-flex items-center gap-2 text-[12px] font-bold text-[#B78B5A] hover:text-charcoal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50 rounded-sm">
+                                  📍 View on Google Maps
+                                </a>
+                                <Link href={`/members/${member.id}`} className="absolute inset-0 z-0 outline-none rounded-bl-2xl cursor-pointer" aria-hidden="true" tabIndex={-1} />
+                              </div>
+                            )}
                           </div>
 
                           {/* Right Side - Latest Project */}
-                          <div className="md:w-[65%] bg-white relative p-6 md:p-8 flex flex-col justify-center border-t md:border-t-0 md:border-l border-[#867C7D]/10">
+                          <Link href={`/members/${member.id}`} className="md:w-[65%] bg-white relative p-6 md:p-8 flex flex-col justify-center border-t md:border-t-0 md:border-l border-[#867C7D]/10 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bronze/50">
                             <h4 className="text-[10px] font-bold text-[#867C7D] tracking-[2px] uppercase mb-3">Latest Featured Work</h4>
                             {member.latestProjectImage ? (
                               <div className="relative w-full h-[200px] md:h-[240px] rounded-xl overflow-hidden shadow-sm group-hover:shadow-md transition-shadow">
@@ -213,8 +224,8 @@ export default async function MembersPage() {
                                 <p className="text-xs font-medium uppercase tracking-widest group-hover:text-[#B78B5A] transition-colors">View Full Profile</p>
                               </div>
                             )}
-                          </div>
-                        </Link>
+                          </Link>
+                        </div>
                       ))}
                     </div>
                   </div>

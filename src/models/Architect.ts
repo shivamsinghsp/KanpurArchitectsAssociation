@@ -23,6 +23,7 @@ export interface IArchitect extends Document {
   coaNumber?: string;
   studio: string;
   officeLocation?: string;
+  googleMapsUrl?: string;
   residentialAddress?: string;
   initials: string;
   avatarColor: string;
@@ -82,6 +83,7 @@ const ArchitectSchema: Schema = new Schema(
     coaNumber: { type: String, trim: true },
     studio: { type: String, required: true },
     officeLocation: { type: String },
+    googleMapsUrl: { type: String },
     residentialAddress: { type: String },
     initials: { type: String, required: true },
     avatarColor: { type: String, required: true },
