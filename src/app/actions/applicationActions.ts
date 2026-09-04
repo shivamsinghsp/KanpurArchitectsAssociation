@@ -13,6 +13,7 @@ import {
   deleteApplicationVerificationFiles,
   serializeApplicationVerificationDocuments,
 } from '@/lib/services/applicationVerificationDocs';
+import { validateGoogleMapsUrl } from '@/lib/googleMaps';
 import { VERIFICATION_DOCUMENT_TYPES } from '@/lib/verificationDocuments';
 import { Types } from 'mongoose';
 
@@ -53,6 +54,7 @@ export async function submitApplication(formData: FormData) {
 
     const firmName = formData.get("studio") as string || formData.get("organizationName") as string || formData.get("firmName") as string;
     const officeLocation = formData.get("officeLocation") as string;
+    const googleMapsUrl = validateGoogleMapsUrl(formData.get("googleMapsUrl") as string | null);
     const residentialAddress = formData.get("residentialAddress") as string;
     const latestProjectName = formData.get("latestProjectName") as string;
     const coaNumber = requireCoaNumber(formData.get("coaNumber"));
@@ -105,6 +107,7 @@ export async function submitApplication(formData: FormData) {
       coaNumber,
       firmName,
       officeLocation,
+      googleMapsUrl,
       residentialAddress,
       latestProjectName,
       latestProjectImage: latestProjectImageUrl,
@@ -227,6 +230,7 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
         coaRegistration: "",
         coaNumber: app.coaNumber,
         officeLocation: app.officeLocation,
+        googleMapsUrl: app.googleMapsUrl || "",
         residentialAddress: app.residentialAddress,
         role: "Member",
         latestProjectName: app.latestProjectName,

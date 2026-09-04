@@ -11,6 +11,7 @@ import { requireCoaNumber } from "@/lib/coa";
 import { applyVerificationUploadsFromFormData } from "@/lib/services/architectVerificationDocs";
 import { removeVerificationFile } from "@/lib/services/verificationDocumentStorage";
 import { VERIFICATION_DOCUMENT_TYPES } from "@/lib/verificationDocuments";
+import { validateGoogleMapsUrl } from "@/lib/googleMaps";
 
 function getInitials(name: string) {
   return name
@@ -49,6 +50,7 @@ export async function createArchitect(formData: FormData) {
   const phone = formData.get("phone") as string;
 
   const officeLocation = formData.get("officeLocation") as string;
+  const googleMapsUrl = validateGoogleMapsUrl(formData.get("googleMapsUrl") as string | null);
   const residentialAddress = formData.get("residentialAddress") as string;
   const experience = parseInt(formData.get("experience") as string) || 0;
   const projects = parseInt(formData.get("projects") as string) || 0;
@@ -112,6 +114,7 @@ export async function createArchitect(formData: FormData) {
     phone,
     coaNumber,
     officeLocation,
+    googleMapsUrl,
     residentialAddress,
     experience,
     projects,
@@ -166,6 +169,7 @@ export async function updateArchitect(id: string, formData: FormData) {
   const phone = formData.get("phone") as string;
 
   const officeLocation = formData.get("officeLocation") as string;
+  const googleMapsUrl = validateGoogleMapsUrl(formData.get("googleMapsUrl") as string | null);
   const residentialAddress = formData.get("residentialAddress") as string;
   const experience = parseInt(formData.get("experience") as string) || 0;
   const projects = parseInt(formData.get("projects") as string) || 0;
@@ -198,7 +202,7 @@ export async function updateArchitect(id: string, formData: FormData) {
   const imageFile = formData.get("image") as File;
   let updateData: Record<string, unknown> = {
     name, studio, email, phone,
-    officeLocation, residentialAddress, latestProjectName, coaNumber,
+    officeLocation, googleMapsUrl, residentialAddress, latestProjectName, coaNumber,
     pincode, employmentType, organizationName, university, graduationYear,
     dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
   };
@@ -270,6 +274,7 @@ export async function updateArchitectProfile(formData: FormData) {
   const phone = formData.get("phone") as string;
 
   const officeLocation = formData.get("officeLocation") as string;
+  const googleMapsUrl = validateGoogleMapsUrl(formData.get("googleMapsUrl") as string | null);
   const residentialAddress = formData.get("residentialAddress") as string;
   const experience = parseInt(formData.get("experience") as string) || 0;
   const projects = parseInt(formData.get("projects") as string) || 0;
@@ -299,7 +304,7 @@ export async function updateArchitectProfile(formData: FormData) {
 
   let updateData: Record<string, unknown> = {
     name, studio, phone,
-    officeLocation, residentialAddress, latestProjectName, coaNumber,
+    officeLocation, googleMapsUrl, residentialAddress, latestProjectName, coaNumber,
     pincode, employmentType, organizationName, university, graduationYear,
     dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
   };

@@ -28,6 +28,7 @@ type ArchitectFormData = {
   spouseBirthdate?: string;
   children?: ArchitectChild[];
   officeLocation?: string;
+  googleMapsUrl?: string;
   residentialAddress?: string;
   pincode?: string;
   employmentType?: string;
@@ -304,6 +305,10 @@ export function ArchitectProfileForm({ architect }: { architect: ArchitectFormDa
             <div>
               <label className="input-label">Office Location *</label>
               <input type="text" name="officeLocation" required defaultValue={architect.officeLocation} className="input-field" />
+            </div>
+            <div>
+              <label className="input-label">Google Maps Location (Optional)</label>
+              <input type="url" name="googleMapsUrl" defaultValue={architect.googleMapsUrl} placeholder="https://maps.app.goo.gl/..." className="input-field" />
             </div>
             <div>
               <label className="input-label">Residential Address</label>

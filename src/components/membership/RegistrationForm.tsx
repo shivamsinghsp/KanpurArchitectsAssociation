@@ -276,6 +276,10 @@ export function RegistrationForm() {
                   <input type="text" name="officeLocation" required placeholder="Office Address" className="input-field" />
                 </div>
                 <div>
+                  <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Google Maps Location (Optional)</label>
+                  <input type="url" name="googleMapsUrl" placeholder="https://maps.app.goo.gl/..." className="input-field" />
+                </div>
+                <div>
                   <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Residential Address</label>
                   <input type="text" name="residentialAddress" placeholder="Residential Address" className="input-field" />
                 </div>

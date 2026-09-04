@@ -182,6 +182,10 @@ export default function AddArchitectPage() {
                 <input type="text" name="officeLocation" placeholder="Office Address" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
               </div>
               <div className="md:col-span-2">
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Google Maps Location (Optional)</label>
+                <input type="url" name="googleMapsUrl" placeholder="https://maps.app.goo.gl/..." className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+              <div className="md:col-span-2">
                 <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Address (Resi.)</label>
                 <input type="text" name="residentialAddress" placeholder="Residential Address" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
               </div>

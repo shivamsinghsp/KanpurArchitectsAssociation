@@ -84,6 +84,11 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
                       <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Office Location</p>
                       <p>{architect.officeLocation}</p>
                       {architect.pincode && <p className="text-[11px] text-[#867C7D] mt-1">PIN: {architect.pincode}</p>}
+                      {architect.googleMapsUrl && (
+                        <a href={architect.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-2 text-[10px] font-bold tracking-wide uppercase text-[#B78B5A] hover:text-charcoal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B78B5A]/50 rounded-sm">
+                          📍 View on Google Maps
+                        </a>
+                      )}
                     </div>
                   </div>
                 )}
