@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Plus, Edit, Trash2 } from "lucide-react";
 import { DeleteArchitectButton } from "@/components/admin/DeleteArchitectButton";
 import { resolveCoaNumber } from "@/lib/coa";
+import { isExecutiveRole } from "@/lib/designations";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +65,11 @@ export default async function ArchitectsAdminPage() {
                   <td className="p-4 text-sm text-charcoal font-medium">{arch.phone?.trim() || '—'}</td>
                   <td className="p-4 text-sm text-charcoal font-medium">{arch.studio}</td>
                   <td className="p-4">
-                    <span className="bg-[#F5F0EB] text-[#867C7D] text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider border border-[#867C7D]/10">
+                    <span className={`inline-block whitespace-nowrap text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider border ${
+                      isExecutiveRole(arch.role)
+                        ? 'bg-[#B78B5A]/10 text-[#B78B5A] border-[#B78B5A]/20'
+                        : 'bg-[#F5F0EB] text-[#867C7D] border-[#867C7D]/10'
+                    }`}>
                       {arch.role}
                     </span>
                   </td>

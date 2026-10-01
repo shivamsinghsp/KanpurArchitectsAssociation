@@ -44,6 +44,7 @@ export interface IApplication extends Document {
   academicDegree?: string;
   verificationDocuments?: IVerificationDocuments;
   marriageAnniversary?: string;
+  role?: string;
   status: 'pending' | 'approved' | 'rejected';
   createdAt: Date;
 }
@@ -94,6 +95,7 @@ const ApplicationSchema: Schema = new Schema(
       academicDegree: { type: VerificationDocumentSchema, required: false },
     },
     marriageAnniversary: { type: String },
+    role: { type: String, default: "Member" },
     status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
   },
   { timestamps: true }

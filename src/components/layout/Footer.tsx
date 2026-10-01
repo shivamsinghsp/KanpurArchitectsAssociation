@@ -150,6 +150,7 @@ function FooterContent() {
               <div>
                 <h4 className="label-caps text-[9px] tracking-[2px] mb-4">Platform</h4>
                 <ul className="space-y-3">
+                  <li><Link href="/our-executives" className="text-charcoal/80 text-xs hover:text-rose transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm">Our Executives</Link></li>
                   <li><Link href="/members" className="text-charcoal/80 text-xs hover:text-rose transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm">Our Members</Link></li>
                   <li><Link href="/membership" className="text-charcoal/80 text-xs hover:text-rose transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm">Membership</Link></li>
                   <li><Link href="/events" className="text-charcoal/80 text-xs hover:text-rose transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm">Architecture Events</Link></li>

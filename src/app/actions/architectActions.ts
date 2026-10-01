@@ -12,6 +12,7 @@ import { applyVerificationUploadsFromFormData } from "@/lib/services/architectVe
 import { removeVerificationFile } from "@/lib/services/verificationDocumentStorage";
 import { VERIFICATION_DOCUMENT_TYPES } from "@/lib/verificationDocuments";
 import { validateGoogleMapsUrl } from "@/lib/googleMaps";
+import { isValidDesignation, DEFAULT_DESIGNATION, isExecutiveRole } from "@/lib/designations";
 
 function getInitials(name: string) {
   return name
@@ -60,7 +61,8 @@ export async function createArchitect(formData: FormData) {
     .map(t => t.trim())
     .filter(t => t !== "");
   const latestProjectName = formData.get("latestProjectName") as string;
-  const role = formData.get("role") as string || "Member";
+  const roleRaw = formData.get("role") as string || DEFAULT_DESIGNATION;
+  const role = isValidDesignation(roleRaw) ? roleRaw : DEFAULT_DESIGNATION;
 
   const pincode = formData.get("pincode") as string;
   const employmentType = formData.get("employmentType") as string;
@@ -156,6 +158,8 @@ export async function createArchitect(formData: FormData) {
   revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/membership");
+  revalidatePath("/members");
+  revalidatePath("/our-executives");
   redirect("/admin/architects");
 }
 
@@ -200,11 +204,16 @@ export async function updateArchitect(id: string, formData: FormData) {
   const latestProjectName = formData.get("latestProjectName") as string;
 
   const imageFile = formData.get("image") as File;
-  let updateData: Record<string, unknown> = {
+  // Only admins (verifyAuth passed above) can set executive designations.
+  const roleRaw = formData.get("role") as string;
+  const role = roleRaw && isValidDesignation(roleRaw) ? roleRaw : undefined;
+
+  const updateData: Record<string, unknown> = {
     name, studio, email, phone,
     officeLocation, googleMapsUrl, residentialAddress, latestProjectName, coaNumber,
     pincode, employmentType, organizationName, university, graduationYear,
-    dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children
+    dateOfBirth, maritalStatus, spouseBirthdate, marriageAnniversary, children,
+    ...(role !== undefined && { role }),
   };
 
   if (imageFile && imageFile.size > 0) {
@@ -237,6 +246,8 @@ export async function updateArchitect(id: string, formData: FormData) {
   revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/membership");
+  revalidatePath("/members");
+  revalidatePath("/our-executives");
   redirect("/admin/architects");
 }
 
@@ -262,6 +273,8 @@ export async function deleteArchitect(id: string) {
   revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/membership");
+  revalidatePath("/members");
+  revalidatePath("/our-executives");
 }
 
 export async function updateArchitectProfile(formData: FormData) {

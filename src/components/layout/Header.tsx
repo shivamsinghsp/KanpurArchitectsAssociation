@@ -9,6 +9,7 @@ import { useFocusTrap } from '@/lib/hooks/useFocusTrap';
 
 const navLinks = [
   { name: 'HOME', href: '/' },
+  { name: 'OUR EXECUTIVES', href: '/our-executives' },
   { name: 'OUR MEMBERS', href: '/members' },
   { name: 'MEMBERSHIP', href: '/membership' },
   { name: 'EVENTS', href: '/events' },
@@ -102,6 +103,7 @@ export function Header() {
 
   const isTransparentTop =
     pathname === '/' ||
+    pathname === '/our-executives' ||
     pathname === '/members' ||
     pathname === '/events' ||
     pathname === '/membership' ||
@@ -109,6 +111,7 @@ export function Header() {
 
   const hasDarkHero =
     pathname === '/' ||
+    pathname === '/our-executives' ||
     pathname === '/members' ||
     pathname === '/events' ||
     pathname?.startsWith('/events/');

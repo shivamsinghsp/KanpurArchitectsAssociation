@@ -58,6 +58,7 @@ export async function submitApplication(formData: FormData) {
     const residentialAddress = formData.get("residentialAddress") as string;
     const latestProjectName = formData.get("latestProjectName") as string;
     const coaNumber = requireCoaNumber(formData.get("coaNumber"));
+    const role = formData.get("role") as string;
 
     const pincode = formData.get("pincode") as string;
     const university = formData.get("university") as string;
@@ -109,6 +110,7 @@ export async function submitApplication(formData: FormData) {
       officeLocation,
       googleMapsUrl,
       residentialAddress,
+      role,
       latestProjectName,
       latestProjectImage: latestProjectImageUrl,
       image: imageUrl,
@@ -232,7 +234,7 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
         officeLocation: app.officeLocation,
         googleMapsUrl: app.googleMapsUrl || "",
         residentialAddress: app.residentialAddress,
-        role: "Member",
+        role: app.role || "Member",
         latestProjectName: app.latestProjectName,
         latestProjectImage: app.latestProjectImage,
         image: app.image,
@@ -268,6 +270,7 @@ export async function updateApplicationStatus(id: string, status: 'approved' | '
     revalidatePath('/');
     revalidatePath('/membership');
     revalidatePath('/members');
+    revalidatePath('/our-executives');
     return { success: true };
   } catch (error: unknown) {
     console.error("Error updating application status:", error);

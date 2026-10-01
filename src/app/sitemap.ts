@@ -6,6 +6,7 @@ import { absoluteUrl } from '@/lib/site';
 
 const staticPaths = [
   '',
+  '/our-executives',
   '/members',
   '/membership',
   '/membership/register',

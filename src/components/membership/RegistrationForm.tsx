@@ -3,9 +3,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Send, UploadCloud, Loader2, CheckCircle2 } from 'lucide-react';
+import { Send, UploadCloud, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 import { submitApplication } from '@/app/actions/applicationActions';
 import ImageCropperModal from '@/components/ui/ImageCropperModal';
+import { ACTIVE_DESIGNATIONS, DEFAULT_DESIGNATION } from '@/lib/designations';
 
 export function RegistrationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -215,6 +216,23 @@ export function RegistrationForm() {
                   <div>
                     <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA No. *</label>
                     <input type="text" name="coaNumber" required placeholder="e.g. CA/2021/12345" className="input-field" />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Designation / Association Role *</label>
+                    <div className="relative">
+                      <select
+                        name="role"
+                        defaultValue={DEFAULT_DESIGNATION}
+                        className="input-field appearance-none pr-10 cursor-pointer"
+                      >
+                        {ACTIVE_DESIGNATIONS.map((d) => (
+                          <option key={d.value} value={d.value}>
+                            {d.label}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#867C7D] pointer-events-none" />
+                    </div>
                   </div>
                 </div>
               </div>

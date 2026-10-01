@@ -60,6 +60,7 @@ function serializeArchitect(architect: Record<string, unknown>, fallbackId: stri
     latestProjectImage: asImageUrl(architect.latestProjectImage) || null,
     maritalStatus: (architect.maritalStatus as string) || "Single",
     tags: Array.isArray(architect.tags) ? (architect.tags as string[]) : [],
+    role: (architect.role as string) || "Member",
   };
 }
 

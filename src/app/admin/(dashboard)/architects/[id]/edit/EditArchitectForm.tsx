@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { UploadCloud, ArrowLeft, Loader2 } from "lucide-react";
+import { UploadCloud, ArrowLeft, Loader2, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { updateArchitect } from "@/app/actions/architectActions";
 import ImageCropperModal from "@/components/ui/ImageCropperModal";
 import type { VerificationDocumentType } from "@/lib/verificationDocuments";
+import { ACTIVE_DESIGNATIONS, DEFAULT_DESIGNATION } from "@/lib/designations";
 
 type ArchitectChild = string | { name?: string; birthdate?: string };
 
@@ -42,6 +43,7 @@ type ArchitectFormData = {
   latestProjectImage?: string | null;
   maritalStatus?: string;
   tags?: string[];
+  role?: string;
 };
 
 export default function EditArchitectForm({ architect }: { architect: ArchitectFormData }) {
@@ -245,6 +247,24 @@ export default function EditArchitectForm({ architect }: { architect: ArchitectF
               <div>
                 <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">COA No. *</label>
                 <input type="text" name="coaNumber" required defaultValue={architect.coaNumber} placeholder="e.g. CA/2021/12345" className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors" />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-[#867C7D] tracking-[1.5px] uppercase mb-2">Designation / Association Role</label>
+                <div className="relative">
+                  <select
+                    name="role"
+                    defaultValue={architect.role || DEFAULT_DESIGNATION}
+                    className="w-full px-4 py-3 bg-[#F5F0EB] border border-transparent rounded-xl text-charcoal focus:outline-none focus:border-[#867C7D]/30 transition-colors appearance-none cursor-pointer pr-10"
+                  >
+                    {ACTIVE_DESIGNATIONS.map((d) => (
+                      <option key={d.value} value={d.value}>
+                        {d.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#867C7D] pointer-events-none" />
+                </div>
               </div>
             </div>
           </div>

@@ -7,6 +7,7 @@ import { AdBanner } from "@/components/home/AdBanner";
 import { getActiveAdsForPage } from "@/app/actions/adActions";
 import { createPageMetadata } from '@/lib/metadata';
 import { resolveCoaNumber } from '@/lib/coa';
+import { EXECUTIVE_ROLE_VALUES } from '@/lib/designations';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = createPageMetadata({
@@ -22,7 +23,7 @@ export default async function MembersPage() {
 
   const [ads, rawArchitects] = await Promise.all([
     getActiveAdsForPage("members"),
-    Architect.find()
+    Architect.find({ role: { $nin: [...EXECUTIVE_ROLE_VALUES] } })
       .collation({ locale: "en", strength: 2 })
       .sort({ name: 1 })
       .select(
