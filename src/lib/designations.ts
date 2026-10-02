@@ -36,6 +36,8 @@ export const DESIGNATIONS: readonly Designation[] = [
   { value: 'Secretary',        label: 'Secretary',        classification: 'executive', displayOrder: 3,  active: true },
   { value: 'Joint Secretary',  label: 'Joint Secretary',  classification: 'executive', displayOrder: 4,  active: true },
   { value: 'Treasurer',        label: 'Treasurer',        classification: 'executive', displayOrder: 5,  active: true },
+  { value: 'Executive Member', label: 'Executive Member', classification: 'executive', displayOrder: 6,  active: true },
+  { value: 'Coordinator',      label: 'Coordinator',      classification: 'executive', displayOrder: 7,  active: true },
   { value: 'Member',           label: 'Member',           classification: 'member',    displayOrder: 99, active: true },
 ] as const;
 

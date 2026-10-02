@@ -25,6 +25,9 @@ const WelcomeSection = dynamic(() =>
 const VisionaryArchitects = dynamic(() =>
   import("@/components/home/VisionaryArchitects").then((mod) => mod.VisionaryArchitects)
 );
+const OurExecutivesCTA = dynamic(() =>
+  import("@/components/home/OurExecutivesCTA").then((mod) => mod.OurExecutivesCTA)
+);
 const CTASection = dynamic(() =>
   import("@/components/home/CTASection").then((mod) => mod.CTASection)
 );
@@ -101,6 +104,7 @@ export default async function Home() {
       <LeadershipShowcase leaders={leadershipProfiles} />
       <AdBanner ads={ads} />
       <WelcomeSection />
+      <OurExecutivesCTA />
       <VisionaryArchitects />
       <CTASection />
       <EventsCalendar events={serializedEvents} standalone />

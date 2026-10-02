@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export function VisionaryArchitects() {
   return (
-    <section className="bg-beige section-padding-sm w-full">
+    <section className="bg-beige pb-8 pt-4 w-full">
       <div className="section-container">
         <div className="w-full rounded-[28px] relative overflow-hidden flex flex-col md:flex-row items-center justify-between px-8 py-8 md:px-16 md:py-12 lg:px-24 bg-gradient-to-br from-charcoal via-charcoal to-graphite shadow-xl">
           <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-white/[0.04] rounded-full translate-x-1/3 pointer-events-none" />
