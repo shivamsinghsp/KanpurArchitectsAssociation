@@ -98,24 +98,25 @@ export default async function MembersPage() {
             <AdBanner ads={ads} />
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
-            <div>
-              <div className="flex items-center gap-4 mb-4">
-                <span className="w-12 h-[1px] bg-[#B78B5A]"></span>
-                <p className="text-[#B78B5A] text-[11px] font-bold tracking-[0.3em] uppercase">
-                  Esteemed Professionals
-                </p>
-              </div>
-              <h2 className="font-display text-[40px] md:text-[56px] leading-[1.05] uppercase text-charcoal tracking-tight">
-                Association <span className="text-[#867C7D] font-light italic">Members</span>
-              </h2>
-            </div>
-
-            <div className="md:max-w-md border-l border-[#1A1A1A]/10 pl-6">
-              <p className="text-[#867C7D] text-[14px] leading-[1.6] font-light">
-                Browse through our comprehensive directory of registered architects, each bringing their unique expertise and creative vision to the association.
+          <div className="mb-16">
+            <div className="flex items-center gap-4 mb-4">
+              <span className="w-12 h-[1px] bg-[#B78B5A]"></span>
+              <p className="text-[#B78B5A] text-[11px] font-bold tracking-[0.3em] uppercase">
+                Esteemed Professionals
               </p>
             </div>
+            <h2 className="font-display text-[40px] md:text-[56px] leading-[1.05] uppercase text-charcoal tracking-tight mb-8">
+              Association <span className="text-[#867C7D] font-light italic">Members</span>
+            </h2>
+
+            <ul className="list-disc pl-5 space-y-3 text-[#867C7D] text-[15px] leading-[1.6] font-light max-w-3xl marker:text-[#B78B5A]">
+              <li>
+                Members listed here are the qualified Architects duly registered with COA and possess right to practice architecture anywhere in India.
+              </li>
+              <li>
+                The members listed will have voting rights in KAA only after getting their name approved by Registrar, society &amp; Chit funds kanpur.
+              </li>
+            </ul>
           </div>
 
           {/* Members List & Index */}

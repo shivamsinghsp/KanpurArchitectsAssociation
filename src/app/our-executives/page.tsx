@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { connectToDatabase } from '@/lib/db';
 import Architect from '@/models/Architect';
 import { EXECUTIVE_ROLE_VALUES, getDesignationOrder } from '@/lib/designations';
@@ -156,9 +157,10 @@ export default async function OurExecutivesPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {executives.map((exec) => (
-                <div
+                <Link
                   key={exec.id}
-                  className="group bg-[#F5F0EB] rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 ring-1 ring-black/5"
+                  href={`/members/${exec.id}?from=executives`}
+                  className="group bg-[#F5F0EB] rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 ring-1 ring-black/5 block cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bronze/50"
                 >
                   {/* Profile Image */}
                   <div className="relative w-full aspect-[4/3] bg-charcoal overflow-hidden">
@@ -279,7 +281,7 @@ export default async function OurExecutivesPage() {
                       )}
                     </div>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           )}

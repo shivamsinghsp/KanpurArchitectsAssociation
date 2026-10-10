@@ -34,8 +34,19 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
 }
 
-export default async function MemberDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function MemberDetailPage({ 
+  params,
+  searchParams
+}: { 
+  params: Promise<{ id: string }>;
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
   const { id } = await params;
+  const resolvedSearchParams = searchParams ? await searchParams : {};
+  const isFromExecutives = resolvedSearchParams.from === 'executives';
+  const backLink = isFromExecutives ? '/our-executives' : '/members';
+  const backText = isFromExecutives ? 'Back to Executives' : 'Back to Directory';
+  
   await connectToDatabase();
   
   let architect = null;
@@ -54,8 +65,8 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
   return (
     <div className="pt-32 pb-24 min-h-screen bg-surface-alt selection:bg-bronze selection:text-white">
       <div className="container mx-auto px-6 max-w-6xl">
-        <Link href="/members" className="inline-flex items-center gap-2 text-graphite hover:text-bronze transition-colors text-[11px] font-bold tracking-[0.2em] uppercase mb-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm">
-          <ArrowLeft size={16} /> Back to Directory
+        <Link href={backLink} className="inline-flex items-center gap-2 text-graphite hover:text-bronze transition-colors text-[11px] font-bold tracking-[0.2em] uppercase mb-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/40 rounded-sm">
+          <ArrowLeft size={16} /> {backText}
         </Link>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
