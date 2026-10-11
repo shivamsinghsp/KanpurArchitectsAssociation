@@ -5,13 +5,16 @@ export const siteConfig = {
   defaultOgImage: '/Logo.png',
 } as const;
 
+const PRODUCTION_SITE_URL = 'https://www.kanpurarchitects.in';
+
 export function getSiteUrl() {
-  const url =
+  const configuredUrl =
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.NEXT_PUBLIC_BASE_URL ||
-    'http://localhost:3000';
+    PRODUCTION_SITE_URL;
 
-  return url.replace(/\/$/, '');
+  // Canonical URLs should be origins, never include a trailing slash.
+  return new URL(configuredUrl).origin;
 }
 
 export function absoluteUrl(path: string) {
