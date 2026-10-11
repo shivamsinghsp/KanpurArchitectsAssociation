@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     return createPageMetadata({
       title: architect.name,
       description: `View the professional profile of ${architect.name} at the Kanpur Architect Association.`,
-      path: `/members/${id}`,
+      // Keep the legacy ID route working, but consolidate indexing on the slug URL.
+      path: architect.slug ? `/architects/${architect.slug}` : `/members/${id}`,
       image: architect.image,
       type: 'profile',
     });
