@@ -7,6 +7,7 @@ import { AdBanner } from "@/components/home/AdBanner";
 import { getActiveAdsForPage } from "@/app/actions/adActions";
 import { createPageMetadata } from '@/lib/metadata';
 import { resolveCoaNumber } from '@/lib/coa';
+import { resolveGoogleMapsUrl } from '@/lib/googleMaps';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = createPageMetadata({
@@ -26,7 +27,7 @@ export default async function MembersPage() {
       .collation({ locale: "en", strength: 2 })
       .sort({ name: 1 })
       .select(
-        "name studio role initials avatarColor image email phone coaNumber coaRegistration officeLocation googleMapsUrl experience latestProjectName latestProjectImage"
+        "name studio role initials avatarColor image email phone coaNumber coaRegistration officeLocation pincode googleMapsUrl experience latestProjectName latestProjectImage"
       )
       .lean(),
   ]);
@@ -39,6 +40,7 @@ export default async function MembersPage() {
       displayCoa: resolveCoaNumber(rest) || "Not provided",
       displayEmail: rest.email?.trim() || "Not provided",
       displayPhone: rest.phone?.trim() || "Not provided",
+      mapsUrl: resolveGoogleMapsUrl(rest),
     };
   });
 
@@ -190,9 +192,9 @@ export default async function MembersPage() {
                             </div>
                             </Link>
 
-                            {member.googleMapsUrl && (
+                            {member.mapsUrl && (
                               <div className="relative px-6 pb-6 md:px-8 md:pb-8 pt-0 flex">
-                                <a href={member.googleMapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${member.name}'s office on Google Maps`} className="relative z-10 inline-flex items-center gap-2 text-[12px] font-bold text-[#B78B5A] hover:text-charcoal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50 rounded-sm">
+                                <a href={member.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${member.name}'s office on Google Maps`} className="relative z-10 inline-flex items-center gap-2 text-[12px] font-bold text-[#B78B5A] hover:text-charcoal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze/50 rounded-sm">
                                   📍 View on Google Maps
                                 </a>
                                 <Link href={`/members/${member.id}`} className="absolute inset-0 z-0 outline-none rounded-bl-2xl cursor-pointer" aria-hidden="true" tabIndex={-1} />
