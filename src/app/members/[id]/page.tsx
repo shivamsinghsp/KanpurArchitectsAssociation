@@ -6,6 +6,7 @@ import { ArrowLeft, Mail, Phone, MapPin, Hash, Briefcase, Award, Calendar, Heart
 import { connectToDatabase } from '@/lib/db';
 import Architect from '@/models/Architect';
 import { resolveCoaNumber } from '@/lib/coa';
+import { resolveGoogleMapsUrl } from '@/lib/googleMaps';
 import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
@@ -61,6 +62,7 @@ export default async function MemberDetailPage({
   }
 
   const displayCoa = resolveCoaNumber(architect);
+  const mapsUrl = resolveGoogleMapsUrl(architect);
 
   return (
     <div className="pt-32 pb-24 min-h-screen bg-surface-alt selection:bg-bronze selection:text-white">
@@ -88,15 +90,15 @@ export default async function MemberDetailPage({
               <p className="text-[#B78B5A] text-[10px] font-bold tracking-[2px] uppercase mb-8">{architect.organizationName || architect.studio}</p>
               
               <div className="flex flex-col gap-4 text-[13px] text-left text-charcoal/70">
-                {architect.officeLocation && (
+                {(architect.officeLocation || mapsUrl) && (
                   <div className="flex items-start gap-3 pb-4 border-b border-charcoal/5">
                     <MapPin className="text-[#B78B5A] shrink-0 mt-[2px]" size={18} />
                     <div>
                       <p className="text-[10px] uppercase tracking-[1px] text-[#867C7D] mb-1">Office Location</p>
-                      <p>{architect.officeLocation}</p>
+                      {architect.officeLocation && <p>{architect.officeLocation}</p>}
                       {architect.pincode && <p className="text-[11px] text-[#867C7D] mt-1">PIN: {architect.pincode}</p>}
-                      {architect.googleMapsUrl && (
-                        <a href={architect.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-2 text-[10px] font-bold tracking-wide uppercase text-[#B78B5A] hover:text-charcoal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B78B5A]/50 rounded-sm">
+                      {mapsUrl && (
+                        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-2 text-[10px] font-bold tracking-wide uppercase text-[#B78B5A] hover:text-charcoal transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B78B5A]/50 rounded-sm">
                           📍 View on Google Maps
                         </a>
                       )}

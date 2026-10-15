@@ -159,7 +159,7 @@ export default async function OurExecutivesPage() {
               {executives.map((exec) => (
                 <Link
                   key={exec.id}
-                  href={`/members/${exec.id}?from=executives`}
+                  href={`/our-executives/${exec.id}`}
                   className="group bg-[#F5F0EB] rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 ring-1 ring-black/5 block cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bronze/50"
                 >
                   {/* Profile Image */}

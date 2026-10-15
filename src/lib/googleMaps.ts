@@ -1,33 +1,47 @@
 export function validateGoogleMapsUrl(input: string | null | undefined): string {
   if (!input) return "";
-  const trimmed = input.trim();
+  let trimmed = input.trim();
   if (!trimmed) return "";
 
-  let url: URL;
+  // Auto-prefix https:// if user pasted without protocol
+  if (!/^https?:\/\//i.test(trimmed)) {
+    trimmed = `https://${trimmed}`;
+  }
+
   try {
-    url = new URL(trimmed);
+    const url = new URL(trimmed);
+    return url.toString();
   } catch {
     throw new Error("Invalid URL format.");
   }
+}
 
-  if (url.protocol !== "https:") {
-    throw new Error("Google Maps URL must use https://");
-  }
-
-  const hostname = url.hostname.toLowerCase();
-
-  // Allowed: maps.app.goo.gl, maps.google.com
-  if (hostname === "maps.app.goo.gl" || hostname === "maps.google.com") {
-    return url.toString();
-  }
-
-  // Allowed: google.com, www.google.com ONLY IF path starts with /maps/
-  if (hostname === "google.com" || hostname === "www.google.com") {
-    if (!url.pathname.startsWith("/maps/")) {
-      throw new Error("Google Maps URL must include /maps/ in the path.");
+export function resolveGoogleMapsUrl(item: {
+  googleMapsUrl?: string | null;
+  officeLocation?: string | null;
+  pincode?: string | null;
+  name?: string | null;
+}): string {
+  // 1. If custom link is provided, use it directly without any filters or blocking
+  if (item.googleMapsUrl && typeof item.googleMapsUrl === 'string') {
+    let trimmed = item.googleMapsUrl.trim();
+    if (trimmed) {
+      if (!/^https?:\/\//i.test(trimmed)) {
+        trimmed = `https://${trimmed}`;
+      }
+      return trimmed;
     }
-    return url.toString();
   }
 
-  throw new Error("Please provide a valid Google Maps link (e.g. https://maps.app.goo.gl/... or https://www.google.com/maps/...)");
+  // 2. Fallback to Google Maps search using office location and pincode
+  if (item.officeLocation && item.officeLocation.trim()) {
+    const parts = [item.officeLocation.trim()];
+    if (item.pincode && item.pincode.trim() && !item.officeLocation.includes(item.pincode.trim())) {
+      parts.push(item.pincode.trim());
+    }
+    const query = parts.join(', ');
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  }
+
+  return "";
 }

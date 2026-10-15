@@ -247,7 +247,10 @@ export async function updateArchitect(id: string, formData: FormData) {
   revalidatePath("/admin");
   revalidatePath("/membership");
   revalidatePath("/members");
+  revalidatePath(`/members/${id}`);
   revalidatePath("/our-executives");
+  revalidatePath(`/our-executives/${id}`);
+  revalidatePath(`/architects/${id}`);
   redirect("/admin/architects");
 }
 
@@ -346,8 +349,12 @@ export async function updateArchitectProfile(formData: FormData) {
   }
 
   revalidatePath("/");
-  revalidatePath("/membership");
+  revalidatePath("/members");
+  revalidatePath("/our-executives");
+  revalidatePath(`/members/${id}`);
+  revalidatePath(`/our-executives/${id}`);
   revalidatePath(`/architects/${id}`);
+  revalidatePath("/membership");
 
   return { success: true };
 }
