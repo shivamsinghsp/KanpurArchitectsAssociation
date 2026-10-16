@@ -263,3 +263,33 @@
     scroll-behavior: auto;
   }
 }
+
+/* Scoped sleek scrollbar for Directory Index */
+.directory-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183, 139, 90, 0.25) transparent;
+}
+.directory-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.directory-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.directory-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(183, 139, 90, 0.25);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+.directory-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(183, 139, 90, 0.7);
+}
+
+/* Hide scrollbar utility for clean mobile touch strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
